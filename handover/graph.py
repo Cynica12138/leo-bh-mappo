@@ -14,6 +14,13 @@ SERV_EDGE_DIM = 3
 COMP_EDGE_DIM = 2
 
 
+def smooth_load_norm(x: np.ndarray) -> np.ndarray:
+    """C^1-smooth non-saturating load normalization: exact x/2.5 on [0, 2.5], log1p tail above 2.5."""
+    pos = np.maximum(x, 0.0)
+    excess = np.maximum(pos - 2.5, 0.0)
+    return np.where(pos <= 2.5, pos / 2.5, 1.0 + 0.4 * np.log1p(excess)).astype(np.float32)
+
+
 @dataclass
 class CellGraphObs:
     """Fixed-shape dense local heterogeneous graph observation for a single cell m."""
@@ -136,7 +143,7 @@ def build_cell_graph_obs_batch(
         cov_table[:, :, 3] = np.clip((out.links["nominal_sinr_db"] - 8.0) / 15.0, -2.0, 2.0)
         cov_table[:, :, 4] = np.clip(out.links["nominal_rate_bps"] / 350e6, 0.0, 2.0)
         if traffic_aware:
-            cov_table[:, :, 5] = np.clip(out.d_nm / 2.5, 0.0, 2.0)
+            cov_table[:, :, 5] = smooth_load_norm(out.d_nm)
         # Edge feature 6: ping-pong risk indicator for switching back to recent previous satellite
         recent_mask = (out.t - env._last_ho_time) <= cfg.ping_pong_window_s
         pp_sids = np.where(recent_mask, env._last_ho_from_sat, -2)  # (M,)
@@ -157,8 +164,8 @@ def build_cell_graph_obs_batch(
         serv_cell_feat[:, 1] = np.clip(env.cell_hist_tput_ratio, 0.0, 1.5)
         serv_cell_feat[:, 2] = np.clip(env.cell_recent_rt_drop, 0.0, 1.0)
 
-    sat_rho_norm = np.clip(out.sat_rho / 2.5, 0.0, 2.0).astype(np.float32)
-    sat_zeta_norm = np.clip(out.sat_zeta / 2.5, 0.0, 2.0).astype(np.float32)
+    sat_rho_norm = smooth_load_norm(out.sat_rho)
+    sat_zeta_norm = smooth_load_norm(out.sat_zeta)
     sat_cnt_norm = (sat_counts / float(cfg.J)).astype(np.float32)
 
     obs_list: list[CellGraphObs] = []
@@ -236,25 +243,29 @@ def build_cell_graph_obs_batch(
         if traffic_aware:
             e_comp[:k_loc, :k_loc, 1] = j_sub * tot_bps_norm[nbr_arr][None, :]
 
-        # Dynamic action mask: action 0 = Stay, action 1+c = switch to cand_sats[c]
-        # Exclude dying candidates (RVT <= T_cov_s) whenever healthier candidates exist to prevent instant re-HO/ping-pong
+        # Dynamic action mask: action 0 = Stay, action 1+c = switch to cand_sats[c].
+        # Enforce strict alignment with online execution: non-triggered cells can ONLY Stay (action 0).
         action_mask = np.zeros(1 + c_max, dtype=np.float32)
-        has_other_cand = False
-        if n_valid_c > 0:
-            other = c_sats_v != cur_local
-            healthy_other = other & (snap.rvt_s[c_sats_v, cell_id] > cfg.T_cov_s)
-            chosen_other = healthy_other if np.any(healthy_other) else other
-            if np.any(chosen_other):
-                action_mask[1 + valid_c[chosen_other]] = 1.0
-                has_other_cand = True
+        if trig.i_trig[cell_id] == 0:
+            action_mask[0] = 1.0
+        else:
+            # Exclude dying candidates (RVT <= T_cov_s) whenever healthier candidates exist to prevent instant re-HO/ping-pong
+            has_other_cand = False
+            if n_valid_c > 0:
+                other = c_sats_v != cur_local
+                healthy_other = other & (snap.rvt_s[c_sats_v, cell_id] > cfg.T_cov_s)
+                chosen_other = healthy_other if np.any(healthy_other) else other
+                if np.any(chosen_other):
+                    action_mask[1 + valid_c[chosen_other]] = 1.0
+                    has_other_cand = True
 
-        stay_ok = bool(trig.stay_allowed[cell_id])
-        if trig.i_force[cell_id] == 1 and cur_local >= 0 and snap.rvt_s[cur_local, cell_id] <= cfg.T_cov_s and has_other_cand:
-            stay_ok = False
-        if stay_ok or (not has_other_cand and trig.stay_allowed[cell_id]):
-            action_mask[0] = 1.0
-        if action_mask.sum() < 0.5:
-            action_mask[0] = 1.0
+            stay_ok = bool(trig.stay_allowed[cell_id])
+            if trig.i_force[cell_id] == 1 and cur_local >= 0 and snap.rvt_s[cur_local, cell_id] <= cfg.T_cov_s and has_other_cand:
+                stay_ok = False
+            if stay_ok or (not has_other_cand and trig.stay_allowed[cell_id]):
+                action_mask[0] = 1.0
+            if action_mask.sum() < 0.5:
+                action_mask[0] = 1.0
 
         obs_list.append(
             CellGraphObs(

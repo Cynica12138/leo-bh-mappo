@@ -10,5 +10,21 @@
   "hyst_madqn": {
     "best_val_ret": -4.047666049882537,
     "ckpt_path": "handover/checkpoints_paper/hyst_madqn.pt"
+  },
+  "wo_risk": {
+    "best_val_ret": -6.150160498006244,
+    "ckpt_path": "handover/checkpoints_paper/wo_risk.pt"
+  },
+  "tra_hgdrl": {
+    "best_val_ret": -8.309418409517093,
+    "ckpt_path": "handover/checkpoints_paper/tra_hgdrl.pt"
+  },
+  "ma_hgdqn": {
+    "best_val_ret": -7.837291014289804,
+    "ckpt_path": "handover/checkpoints_paper/ma_hgdqn.pt"
+  },
+  "cell_rl": {
+    "best_val_ret": -11.055814591492663,
+    "ckpt_path": "handover/checkpoints_paper/cell_rl.pt"
   }
 }

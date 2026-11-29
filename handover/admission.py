@@ -168,8 +168,15 @@ class UnifiedAdmissionController:
         rt_urgency: np.ndarray,
         d_nm: np.ndarray,
         fallback_rankings: list[list[int]] | None = None,
+        atomic_batch: bool = False,
     ) -> AdmissionResult:
-        """Resolve concurrent cell handover requests and return strictly feasible Z_new."""
+        """Resolve concurrent cell handover requests and return strictly feasible Z_new.
+
+        When atomic_batch=True (used by coordinated batch matchers), the complete proposed
+        assignment is verified atomically against visibility, single-connectivity, and hard
+        satellite capacity J before committing, allowing feasible full-load swaps/chains
+        (e.g., 14 <-> 14) that sequential Make-Before-Break would falsely reject.
+        """
         n_act = len(snap.active_sat_ids)
         m_cnt = self.cfg.M
         j_cap = self.cfg.J
@@ -190,6 +197,63 @@ class UnifiedAdmissionController:
             [(prev_local[m] >= 0) and (snap.V_geo[prev_local[m], m] == 1) for m in range(m_cnt)],
             dtype=bool,
         )
+
+        # Optional atomic batch commit path for coordinated matching solvers
+        if atomic_batch:
+            cand_local = np.full(m_cnt, -1, dtype=np.int32)
+            cand_counts = np.zeros(n_act, dtype=np.int32)
+            batch_valid = True
+            for m in range(m_cnt):
+                prop = int(proposed_target_local[m])
+                if 0 <= prop < n_act:
+                    if snap.V_geo[prop, m] != 1:
+                        batch_valid = False
+                        break
+                    cand_local[m] = prop
+                    cand_counts[prop] += 1
+                elif prev_vis[m]:
+                    loc = int(prev_local[m])
+                    cand_local[m] = loc
+                    cand_counts[loc] += 1
+            if batch_valid and np.all(cand_counts <= j_cap):
+                cur_local = cand_local
+                counts = cand_counts
+                # Post-release outage recovery for any cell left unconnected with a free visible slot
+                for m in range(m_cnt):
+                    if cur_local[m] >= 0:
+                        continue
+                    if fallback_rankings is not None and len(fallback_rankings[m]) > 0:
+                        cands = [c for c in fallback_rankings[m] if 0 <= c < n_act and snap.V_geo[c, m] == 1]
+                    else:
+                        vis_c = np.flatnonzero(snap.V_geo[:, m] == 1)
+                        cands = [int(c) for c in vis_c[np.argsort(-snap.rvt_s[vis_c, m])]]
+                    for c in cands:
+                        if counts[c] < j_cap:
+                            cur_local[m] = c
+                            counts[c] += 1
+                            break
+
+                new_sat_id = np.full(m_cnt, -1, dtype=np.int32)
+                for m in range(m_cnt):
+                    loc = int(cur_local[m])
+                    if loc >= 0:
+                        Z_new[loc, m] = 1
+                        new_sat_id[m] = int(snap.active_sat_ids[loc])
+                outage_flags = (new_sat_id < 0).astype(np.int32)
+                handover_flags = (
+                    (new_sat_id >= 0) & (prev_cell_sat_id >= 0) & (new_sat_id != prev_cell_sat_id)
+                ).astype(np.int32)
+                zeros = np.zeros(m_cnt, dtype=np.int32)
+                return AdmissionResult(
+                    Z_new=Z_new,
+                    new_cell_sat_id=new_sat_id,
+                    handover_flags=handover_flags,
+                    outage_flags=outage_flags,
+                    rejected_proactive_flags=zeros,
+                    rejected_mandatory_flags=zeros.copy(),
+                    rejected_proactive=0,
+                    rejected_mandatory=0,
+                )
 
         # Step 1 (Make-Before-Break): Hold existing visible connections until switched
         for m in range(m_cnt):

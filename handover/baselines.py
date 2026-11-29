@@ -22,6 +22,7 @@ class BaseHandoverPolicy(ABC):
 
     name: str = "Base"
     bypass_trigger_gate: bool = False
+    use_atomic_batch: bool = False
 
     def reset(self) -> None:
         pass

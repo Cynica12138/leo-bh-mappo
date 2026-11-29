@@ -194,6 +194,9 @@ class DynamicLEOHandoverEnv:
             "total_served_rt_pkts": 0.0,
             "total_expired_rt_pkts": 0.0,
             "total_rt_deliv_delay_weighted_ms": 0.0,
+            "cell_served_rt_pkts": np.zeros(self.cfg.M, dtype=np.float64),
+            "cell_expired_rt_pkts": np.zeros(self.cfg.M, dtype=np.float64),
+            "step_rt_drop_rates": [],
             "load_var_sum": 0.0,
             "jain_sum": 0.0,
             "rho_mean_sum": 0.0,
@@ -289,6 +292,7 @@ class DynamicLEOHandoverEnv:
         fallback_rankings: list[list[int]] | None = None,
         micro_slots_override: int | None = None,
         bypass_trigger_gate: bool = False,
+        atomic_batch: bool = False,
     ) -> EnvStepOutput:
         """Execute one 1 s macro handover step:
         admission -> handover pause -> service execution -> advance to t+1 topology & trigger.
@@ -314,6 +318,7 @@ class DynamicLEOHandoverEnv:
             rt_urgency=self.cell_rt_urg,
             d_nm=self.d_nm,
             fallback_rankings=fallback_rankings,
+            atomic_batch=atomic_batch,
         )
         self.update_association(adm.Z_new, self.snap.active_sat_ids)
         self.trigger.update_dwell(prev_sat_id, self.cell_sat_id)
@@ -351,8 +356,14 @@ class DynamicLEOHandoverEnv:
         self.ep_stats["total_ping_pongs"] += int(ping_pong.sum())
         self.ep_stats["total_outage_cell_steps"] += int(adm.outage_flags.sum())
         self.ep_stats["total_delivered_bits"] += float(srv.cell_delivered_bits.sum())
-        self.ep_stats["total_served_rt_pkts"] += float(srv.cell_served_rt_pkts.sum())
-        self.ep_stats["total_expired_rt_pkts"] += float(srv.cell_expired_rt_pkts.sum())
+        step_served = float(srv.cell_served_rt_pkts.sum())
+        step_expired = float(srv.cell_expired_rt_pkts.sum())
+        self.ep_stats["total_served_rt_pkts"] += step_served
+        self.ep_stats["total_expired_rt_pkts"] += step_expired
+        self.ep_stats["cell_served_rt_pkts"] += srv.cell_served_rt_pkts
+        self.ep_stats["cell_expired_rt_pkts"] += srv.cell_expired_rt_pkts
+        if step_served + step_expired > 0.0:
+            self.ep_stats["step_rt_drop_rates"].append(step_expired / (step_served + step_expired))
         self.ep_stats["total_rt_deliv_delay_weighted_ms"] += float(
             np.dot(srv.cell_served_rt_pkts, srv.cell_rt_deliv_delay_ms)
         )
@@ -421,17 +432,42 @@ class DynamicLEOHandoverEnv:
         )
 
     def get_episode_summary(self) -> dict[str, float]:
-        """Return the 8 core Chapter 4 paper evaluation metrics for the finished episode."""
+        """Return the core Chapter 4 paper evaluation metrics (including exact RT tail-risk metrics)."""
         s = self.ep_stats
         steps = max(s["steps"], 1)
         u_cnt = self.traffic.U if self.traffic is not None else self.cfg.num_users
         ho = s["total_handovers"]
         rt_exit = s["total_served_rt_pkts"] + s["total_expired_rt_pkts"]
+
+        # Exact per-cell episode RT drop rate over active cells with RT packet exits > 0
+        cell_exit = s["cell_served_rt_pkts"] + s["cell_expired_rt_pkts"]
+        active_cells = cell_exit > 0.0
+        if np.any(active_cells):
+            cell_drops = s["cell_expired_rt_pkts"][active_cells] / cell_exit[active_cells]
+            rt_drop_cell_p95 = float(np.percentile(cell_drops, 95))
+            k5 = max(1, int(np.ceil(0.05 * len(cell_drops))))
+            rt_drop_cell_cvar05 = float(np.sort(cell_drops)[-k5:].mean())
+        else:
+            rt_drop_cell_p95 = 0.0
+            rt_drop_cell_cvar05 = 0.0
+
+        step_rates = s["step_rt_drop_rates"]
+        if step_rates:
+            sr_arr = np.sort(np.asarray(step_rates, dtype=np.float64))
+            k10 = max(1, int(np.ceil(0.10 * len(sr_arr))))
+            rt_drop_step_cvar10 = float(sr_arr[-k10:].mean())
+        else:
+            rt_drop_step_cvar10 = 0.0
+
         return {
             "total_handovers": float(ho),
             "ping_pong_rate": float(s["total_ping_pongs"]) / max(ho, 1),
             "outage_rate": float(s["total_outage_cell_steps"]) / float(steps * self.cfg.M),
+            "total_outage_cell_steps": float(s["total_outage_cell_steps"]),
             "rt_drop_rate": float(s["total_expired_rt_pkts"]) / max(rt_exit, 1.0),
+            "rt_drop_cell_p95": rt_drop_cell_p95,
+            "rt_drop_cell_cvar05": rt_drop_cell_cvar05,
+            "rt_drop_step_cvar10": rt_drop_step_cvar10,
             "rt_delivered_delay_ms": (
                 float(s["total_rt_deliv_delay_weighted_ms"]) / max(s["total_served_rt_pkts"], 1.0)
             ),

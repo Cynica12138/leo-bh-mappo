@@ -81,9 +81,10 @@ ALGO_MARKERS = {
     "TRA-HGDRL": "o",
 }
 
-ABL_ORDER = ["TRA-HGDRL", "w/o Risk", "w/o DistRL", "w/o HGAT", "w/o Traffic", "w/o Trigger"]
+ABL_ORDER = ["TRA-HGDRL", "w/o Coord", "w/o Risk", "w/o DistRL", "w/o HGAT", "w/o Traffic", "w/o Trigger"]
 ABL_COLORS = {
     "TRA-HGDRL": "#D62728",
+    "w/o Coord": "#FF7F0E",
     "w/o Risk": "#E377C2",
     "w/o DistRL": "#9467BD",
     "w/o HGAT": "#2CA02C",
@@ -329,7 +330,7 @@ def plot_fig3_ablation(out_dir: str, fig_dir: str) -> dict | None:
     with open(p) as f:
         data = json.load(f)
 
-    fig, axes = plt.subplots(2, 3, figsize=(13.5, 7.6))
+    fig, axes = plt.subplots(2, 3, figsize=(14.4, 7.8))
     scenarios = [("standard", "Standard (U=200, 28 Mbps)"), ("stress", "Drift + 1.5x Shadowing (U=220, 32 Mbps)")]
     metrics = [
         ("outage_rate", "Outage Rate (%)", 100.0, "{:.2f}%"),
@@ -348,11 +349,11 @@ def plot_fig3_ablation(out_dir: str, fig_dir: str) -> dict | None:
             bars = ax.bar(x, means, yerr=cis, capsize=3, color=colors, alpha=0.9, edgecolor="black", linewidth=0.6)
             ymax = max(m + c for m, c in zip(means, cis))
             ymin = 0.0 if m_key != "effective_tput_mbps" else min(means) * 0.92
-            ax.set_ylim(ymin, ymax + (ymax - ymin) * 0.20)
+            ax.set_ylim(ymin, ymax + (ymax - ymin) * 0.22)
             for bar, m, c in zip(bars, means, cis):
-                ax.text(bar.get_x() + bar.get_width() / 2.0, m + c + (ymax - ymin) * 0.02, fmt.format(m), ha="center", va="bottom", fontsize=7.8)
+                ax.text(bar.get_x() + bar.get_width() / 2.0, m + c + (ymax - ymin) * 0.025, fmt.format(m), ha="center", va="bottom", fontsize=7.2)
             ax.set_xticks(x)
-            ax.set_xticklabels(abls, rotation=22, ha="right")
+            ax.set_xticklabels(abls, rotation=26, ha="right")
             ax.set_title(f"{sc_title}\n{m_title}", fontsize=9.8)
     fig.suptitle("Ablation Study of TRA-HGDRL Components (600 s, 5 Seeds, 95% CI)", fontsize=13, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.96])
@@ -548,9 +549,10 @@ def plot_fig6_closed_loop(out_dir: str, fig_dir: str) -> dict | None:
         ax.set_xticks(x)
         ax.set_xticklabels(algos, rotation=32, ha="right")
         ax.set_title(title)
+    slots_per_s = data.get("micro_slots_per_s", 500)
     fig.suptitle(
-        f"Cross-Timescale Verification Coupled with Frozen Chapter 3 MAPPO-APG-Local (2 ms Slots, {len(data['seeds'])} Seeds, All {len(algos)} Methods)",
-        fontsize=12.5,
+        f"Cross-Timescale Verification Coupled with Frozen Chapter 3 MAPPO-APG-Local (2 ms, {slots_per_s} slots/s, {len(data['seeds'])} Seeds, All {len(algos)} Methods)",
+        fontsize=12.0,
         fontweight="bold",
         y=1.01,
     )
@@ -564,18 +566,21 @@ def write_markdown_summary(out_dir: str, d1, d2, d3, d4, d5, d6) -> None:
 
     def _table(title: str, res_dict: dict, order: list[str]) -> None:
         lines.append(f"## {title}\n")
-        lines.append("| Algorithm | HO | Ping-Pong (%) | Outage (%) | RT Drop (%) | RT Delay (ms) | Tput (Mbps) | Load Var | Jain | Dec (ms) |")
-        lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+        lines.append("| Algorithm | HO | Ping-Pong (%) | Outage (%) | RT Drop (%) | P95 Drop (%) | C5 Tail (%) | RT Delay (ms) | Tput (Mbps) | Load Var | Jain | Dec (ms) |")
+        lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
         for a in order:
             if a not in res_dict:
                 continue
             m = res_dict[a]["mean"]
             c = res_dict[a]["ci95"]
+            p95 = m.get("rt_drop_cell_p95", 0.0) * 100.0
+            c5 = m.get("rt_drop_cell_cvar05", 0.0) * 100.0
             lines.append(
                 f"| {a} | {m['total_handovers']:.1f} ± {c['total_handovers']:.1f} | "
                 f"{m['ping_pong_rate']*100:.2f} ± {c['ping_pong_rate']*100:.2f} | "
                 f"{m['outage_rate']*100:.2f} ± {c['outage_rate']*100:.2f} | "
                 f"{m['rt_drop_rate']*100:.2f} ± {c['rt_drop_rate']*100:.2f} | "
+                f"{p95:.2f} | {c5:.2f} | "
                 f"{m['rt_delivered_delay_ms']:.2f} | "
                 f"{m['effective_tput_mbps']:.2f} ± {c['effective_tput_mbps']:.2f} | "
                 f"{m['load_variance']:.3f} | {m['jain_fairness']:.3f} | {m['decision_ms_per_step']:.2f} |"
@@ -598,10 +603,12 @@ def write_markdown_summary(out_dir: str, d1, d2, d3, d4, d5, d6) -> None:
         for pr in d5["presets"]:
             _table(f"5. Constellation Generalization — {pr} (600 s, 3 Seeds)", d5["by_preset"][pr], ALL_11_ORDER)
     if d6 is not None:
+        slots_s6 = d6.get("micro_slots_per_s", 500)
+        s6_order = ALL_11_ORDER + ["MA-HGDQN+Coord", "TRA-HGDRL(w/o Coord)"]
         _table(
-            f"6. Cross-Timescale Frozen Chapter 3 MAPPO-APG-Local Closed-Loop ({d6['duration']}s, {len(d6['seeds'])} Seeds)",
+            f"6. Cross-Timescale Frozen Chapter 3 MAPPO-APG-Local Closed-Loop ({d6['duration']}s, {slots_s6} slots/s = exact 1.0 s alignment, {len(d6['seeds'])} Seeds)",
             d6["results"],
-            ALL_11_ORDER,
+            s6_order,
         )
 
     out_md = os.path.join(out_dir, "PAPER_SUMMARY.md")

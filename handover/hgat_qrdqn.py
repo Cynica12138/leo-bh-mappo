@@ -64,8 +64,18 @@ def compute_approx_cvar(quantiles: torch.Tensor, alpha: torch.Tensor) -> torch.T
     return (q_sorted * weights).sum(dim=-1) / a_nq.squeeze(-1).clamp(min=1e-6)
 
 
-def quantile_huber_loss(pred_q: torch.Tensor, target_q: torch.Tensor, kappa: float = 1.0) -> torch.Tensor:
-    """QR-DQN Quantile Huber Loss between predicted (B, N_q) and target (B, N_q) quantiles."""
+def quantile_huber_loss(
+    pred_q: torch.Tensor,
+    target_q: torch.Tensor,
+    kappa: float = 1.0,
+    reduction_mode: str = "mean_both",
+) -> torch.Tensor:
+    """QR-DQN Quantile Huber Loss between predicted (B, N_q) and target (B, N_q) quantiles.
+
+    reduction_mode:
+      - "sum_pred":  Dabney et al. (AAAI 2018) standard — mean over target quantiles, sum over predicted quantiles.
+      - "mean_both": mean over both target and predicted quantiles (legacy).
+    """
     nq = pred_q.shape[-1]
     taus = (torch.arange(nq, device=pred_q.device, dtype=pred_q.dtype) + 0.5) / float(nq)  # (N_q,)
     # Pairwise TD error u_{i,j} = target_j - pred_i -> (B, N_q_pred, N_q_target)
@@ -73,8 +83,13 @@ def quantile_huber_loss(pred_q: torch.Tensor, target_q: torch.Tensor, kappa: flo
     abs_u = td_err.abs()
     huber = torch.where(abs_u <= kappa, 0.5 * td_err * td_err, kappa * (abs_u - 0.5 * kappa))
     weight = (taus.view(1, nq, 1) - (td_err.detach() < 0.0).to(pred_q.dtype)).abs()
-    # Normalize over both target and predicted quantiles for stable gradient scale independent of N_q
-    loss = (weight * huber).mean(dim=-1).mean(dim=-1)
+    per_pred = (weight * huber).mean(dim=-1)  # (B, N_q_pred)
+    if reduction_mode == "sum_pred":
+        loss = per_pred.sum(dim=-1)
+    elif reduction_mode == "mean_both":
+        loss = per_pred.mean(dim=-1)
+    else:
+        raise ValueError(f"Unknown reduction_mode: {reduction_mode}")
     return loss.mean()
 
 
@@ -159,7 +174,8 @@ class TRAHGDRLNet(nn.Module):
     """Unified network for TRA-HGDRL, MA-HGDQN, Cell-RL, and all ablations.
 
     Uses a permutation-equivariant per-candidate scoring head so candidate satellite
-    ordering changes never cause action-slot semantic drift.
+    ordering changes never cause action-slot semantic drift. Optionally supports
+    masked Dueling quantile decomposition V(s) + (A(s,a) - mean_{valid} A).
     """
 
     def __init__(
@@ -170,6 +186,7 @@ class TRAHGDRLNet(nn.Module):
         use_hgat: bool = True,
         distributional: bool = True,
         twin: bool = False,
+        dueling: bool = False,
     ):
         super().__init__()
         self.hidden_dim = hidden_dim
@@ -177,6 +194,7 @@ class TRAHGDRLNet(nn.Module):
         self.distributional = distributional
         self.num_quantiles = num_quantiles if distributional else 1
         self.twin = twin
+        self.dueling = dueling
 
         self.sat_enc = nn.Sequential(nn.Linear(SAT_FEAT_DIM, hidden_dim), nn.LayerNorm(hidden_dim), nn.ReLU())
         self.cell_enc = nn.Sequential(nn.Linear(CELL_FEAT_DIM, hidden_dim), nn.LayerNorm(hidden_dim), nn.ReLU())
@@ -204,10 +222,19 @@ class TRAHGDRLNet(nn.Module):
                 nn.Linear(hidden_dim, self.num_quantiles),
             )
 
+        def _make_v_head():
+            return nn.Sequential(
+                nn.Linear(hidden_dim, hidden_dim),
+                nn.ReLU(),
+                nn.Linear(hidden_dim, self.num_quantiles),
+            )
+
         self.q_head_1 = _make_head()
         self.q_head_2 = _make_head() if twin else None
+        self.v_head_1 = _make_v_head() if dueling else None
+        self.v_head_2 = _make_v_head() if (dueling and twin) else None
 
-    def _encode_actions(self, batch: dict[str, torch.Tensor]) -> torch.Tensor:
+    def _encode_actions(self, batch: dict[str, torch.Tensor]) -> tuple[torch.Tensor, torch.Tensor]:
         x_sat = batch["x_sat"]            # (B, C, F_s)
         sat_mask = batch["sat_mask"]      # (B, C)
         x_cell = batch["x_cell"]          # (B, K, F_c)
@@ -249,12 +276,24 @@ class TRAHGDRLNet(nn.Module):
         flag_stay = torch.ones((B, 1), device=x_sat.device, dtype=x_sat.dtype)
         stay_in = torch.cat([h_self, h_cur_sat, cov_cur, serv_cur, flag_stay], dim=-1).unsqueeze(1)  # (B, 1, head_in)
 
-        return torch.cat([stay_in, cand_in], dim=1)  # (B, 1 + C, head_in)
+        return torch.cat([stay_in, cand_in], dim=1), h_self  # (B, 1 + C, head_in), (B, D)
+
+    def _combine_dueling(self, a: torch.Tensor, v_head: nn.Module, h_self: torch.Tensor, action_mask: torch.Tensor) -> torch.Tensor:
+        v = v_head(h_self).unsqueeze(1)                         # (B, 1, N_q)
+        m = action_mask.unsqueeze(-1).to(a.dtype)               # (B, 1+C, 1)
+        a_mean = (a * m).sum(dim=1, keepdim=True) / m.sum(dim=1, keepdim=True).clamp(min=1.0)
+        return v + (a - a_mean)
 
     def forward(self, batch: dict[str, torch.Tensor]) -> tuple[torch.Tensor, torch.Tensor | None]:
-        act_feat = self._encode_actions(batch)
+        act_feat, h_self = self._encode_actions(batch)
         q1 = self.q_head_1(act_feat)  # (B, 1 + C, N_q)
-        q2 = self.q_head_2(act_feat) if self.q_head_2 is not None else None
+        if self.dueling and self.v_head_1 is not None:
+            q1 = self._combine_dueling(q1, self.v_head_1, h_self, batch["action_mask"])
+        q2 = None
+        if self.q_head_2 is not None:
+            q2 = self.q_head_2(act_feat)
+            if self.dueling and self.v_head_2 is not None:
+                q2 = self._combine_dueling(q2, self.v_head_2, h_self, batch["action_mask"])
         return q1, q2
 
 
@@ -270,7 +309,11 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         use_cvar: bool = True,
         traffic_aware: bool = True,
         twin: bool = False,
+        dueling: bool = False,
         hysteretic_beta: float | None = None,
+        qr_loss_mode: str = "mean_both",
+        twin_eval_mode: str = "min",
+        fixed_alpha: float | None = None,
         device: str = "cpu",
     ):
         self.cfg = cfg
@@ -280,9 +323,15 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         self.use_cvar = use_cvar and distributional
         self.traffic_aware = traffic_aware
         self.twin = twin
+        self.dueling = dueling
         self.hysteretic_beta = hysteretic_beta
+        self.qr_loss_mode = qr_loss_mode
+        self.twin_eval_mode = twin_eval_mode
+        self.fixed_alpha = fixed_alpha
         self.device = torch.device(device)
         self.bypass_trigger_gate = False
+        self.last_grad_norm = 0.0
+        self.last_param_delta = 0.0
 
         self.net = TRAHGDRLNet(
             hidden_dim=cfg.hgat_hidden_dim,
@@ -291,6 +340,7 @@ class DRLHandoverAgent(BaseHandoverPolicy):
             use_hgat=use_hgat,
             distributional=distributional,
             twin=twin,
+            dueling=dueling,
         ).to(self.device)
         self.target_net = copy.deepcopy(self.net).to(self.device)
         self.target_net.eval()
@@ -307,27 +357,57 @@ class DRLHandoverAgent(BaseHandoverPolicy):
             out[k] = t
         return out
 
+    def _combine_twin(self, s1: torch.Tensor, s2: torch.Tensor | None, eval_mode: bool = False) -> torch.Tensor:
+        if s2 is None:
+            return s1
+        if eval_mode and self.twin_eval_mode == "mean":
+            return 0.5 * (s1 + s2)
+        return torch.minimum(s1, s2)
+
     def _action_scores(
         self,
         q1: torch.Tensor,
         q2: torch.Tensor | None,
         rt_frac: torch.Tensor,
         rt_urg: torch.Tensor,
+        eval_mode: bool = False,
     ) -> torch.Tensor:
-        """Compute scalar decision scores (B, 1+C) via mean or traffic-adaptive CVaR."""
+        """Compute scalar decision scores (B, 1+C) via mean, fixed-alpha CVaR, or traffic-adaptive CVaR."""
+        if self.distributional and self.fixed_alpha is not None:
+            alpha = torch.full_like(rt_frac, float(self.fixed_alpha))
+            s1 = compute_approx_cvar(q1, alpha)
+            s2 = compute_approx_cvar(q2, alpha) if q2 is not None else None
+            return self._combine_twin(s1, s2, eval_mode=eval_mode)
         if self.use_cvar and self.cvar_blend > 0.0 and self.traffic_aware:
             alpha = compute_adaptive_alpha(
                 rt_frac, rt_urg, self.cfg.beta_rt_share, self.cfg.beta_rt_urg, self.cfg.alpha_min, self.cvar_blend
             )
             s1 = compute_approx_cvar(q1, alpha)
-            if q2 is not None:
-                s2 = compute_approx_cvar(q2, alpha)
-                return torch.minimum(s1, s2)
-            return s1
+            s2 = compute_approx_cvar(q2, alpha) if q2 is not None else None
+            return self._combine_twin(s1, s2, eval_mode=eval_mode)
         s1 = q1.mean(dim=-1)
-        if q2 is not None:
-            return torch.minimum(s1, q2.mean(dim=-1))
-        return s1
+        s2 = q2.mean(dim=-1) if q2 is not None else None
+        return self._combine_twin(s1, s2, eval_mode=eval_mode)
+
+    @torch.no_grad()
+    def score_triggered_cells(
+        self,
+        out: EnvStepOutput,
+        env: DynamicLEOHandoverEnv,
+    ) -> tuple[np.ndarray, list[CellGraphObs], np.ndarray]:
+        """Compute masked action scores (B, 1+C) for all triggered cells (shared by independent & coordinated execution)."""
+        trig_cells = np.flatnonzero(out.trigger.i_trig > 0)
+        if len(trig_cells) == 0:
+            return trig_cells, [], np.zeros((0, 1 + self.cfg.C_MAX), dtype=np.float32)
+
+        obs_list = build_cell_graph_obs_batch(trig_cells, out, env, traffic_aware=self.traffic_aware)
+        batch_t = self._to_tensors(collate_cell_graphs(obs_list))
+        self.net.eval()
+        q1, q2 = self.net(batch_t)
+        scores = self._action_scores(q1, q2, batch_t["rt_frac"], batch_t["rt_urg"], eval_mode=True)
+        mask = batch_t["action_mask"]
+        masked_scores = scores.masked_fill(mask < 0.5, -1e9).cpu().numpy()
+        return trig_cells, obs_list, masked_scores
 
     @torch.no_grad()
     def select_actions_with_obs(
@@ -342,17 +422,9 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         fallbacks: list[list[int]] = [[] for _ in range(m_cnt)]
         decisions: dict[int, tuple[CellGraphObs, int]] = {}
 
-        trig_cells = np.flatnonzero(out.trigger.i_trig > 0)
+        trig_cells, obs_list, masked_scores = self.score_triggered_cells(out, env)
         if len(trig_cells) == 0:
             return prop, fallbacks, decisions
-
-        obs_list = build_cell_graph_obs_batch(trig_cells, out, env, traffic_aware=self.traffic_aware)
-        batch_t = self._to_tensors(collate_cell_graphs(obs_list))
-        self.net.eval()
-        q1, q2 = self.net(batch_t)
-        scores = self._action_scores(q1, q2, batch_t["rt_frac"], batch_t["rt_urg"])  # (B, 1+C)
-        mask = batch_t["action_mask"]
-        masked_scores = scores.masked_fill(mask < 0.5, -1e9).cpu().numpy()
 
         for idx, m in enumerate(trig_cells):
             m = int(m)
@@ -406,11 +478,8 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         q2_a = q2_all[b_idx, act_t] if q2_all is not None else None
 
         with torch.no_grad():
-            # Double Q-learning: select next action a* using online network under next_action_mask.
-            # For QR-DQN stability (Dabney et al.), blend unbiased expectation (0.7) + adaptive CVaR (0.3)
-            # in Bellman bootstrapping so quantile estimates stay well-calibrated without recursive pessimism.
             nq1_on, nq2_on = self.net(next_obs_t)
-            cvar_scores = self._action_scores(nq1_on, nq2_on, next_obs_t["rt_frac"], next_obs_t["rt_urg"])
+            cvar_scores = self._action_scores(nq1_on, nq2_on, next_obs_t["rt_frac"], next_obs_t["rt_urg"], eval_mode=False)
             mean_scores = nq1_on.mean(dim=-1)
             if nq2_on is not None:
                 mean_scores = torch.minimum(mean_scores, nq2_on.mean(dim=-1))
@@ -421,7 +490,6 @@ class DRLHandoverAgent(BaseHandoverPolicy):
             tq1_all, tq2_all = self.target_net(next_obs_t)
             tq1 = tq1_all[b_idx, a_star]  # (B, N_q)
             if tq2_all is not None:
-                # Strict whole-distribution conservative selection (NEVER elementwise min across quantiles!)
                 tq2 = tq2_all[b_idx, a_star]
                 pick_q1 = (tq1.mean(dim=-1, keepdim=True) <= tq2.mean(dim=-1, keepdim=True))
                 tq_next = torch.where(pick_q1, tq1, tq2)
@@ -429,13 +497,12 @@ class DRLHandoverAgent(BaseHandoverPolicy):
                 tq_next = tq1
 
             disc = (self.cfg.gamma ** dt_t).unsqueeze(-1) * (1.0 - done_t.unsqueeze(-1))
-            # Bounded distributional value support [V_min, V_max] prevents outage bootstrap cliffs
             target_q = (rew_t.unsqueeze(-1) + disc * tq_next).clamp(min=-12.0, max=6.0)  # (B, N_q)
 
         if self.distributional:
-            loss = quantile_huber_loss(q1_a, target_q, kappa=self.cfg.huber_kappa)
+            loss = quantile_huber_loss(q1_a, target_q, kappa=self.cfg.huber_kappa, reduction_mode=self.qr_loss_mode)
             if q2_a is not None:
-                loss = loss + quantile_huber_loss(q2_a, target_q, kappa=self.cfg.huber_kappa)
+                loss = loss + quantile_huber_loss(q2_a, target_q, kappa=self.cfg.huber_kappa, reduction_mode=self.qr_loss_mode)
         elif self.hysteretic_beta is not None:
             def _hyst_huber(pred: torch.Tensor, tgt: torch.Tensor) -> torch.Tensor:
                 td = tgt - pred
@@ -453,7 +520,8 @@ class DRLHandoverAgent(BaseHandoverPolicy):
 
         self.optimizer.zero_grad()
         loss.backward()
-        nn.utils.clip_grad_norm_(self.net.parameters(), 5.0)
+        grad_norm = nn.utils.clip_grad_norm_(self.net.parameters(), 5.0)
+        self.last_grad_norm = float(grad_norm.item()) if torch.is_tensor(grad_norm) else float(grad_norm)
         self.optimizer.step()
 
         # Polyak soft update of target network
@@ -472,7 +540,9 @@ class DRLHandoverAgent(BaseHandoverPolicy):
             "use_cvar": self.use_cvar,
             "traffic_aware": self.traffic_aware,
             "twin": self.twin,
+            "dueling": self.dueling,
             "hysteretic_beta": self.hysteretic_beta,
+            "qr_loss_mode": self.qr_loss_mode,
             "cvar_blend": self.cvar_blend,
             "net_state_dict": self.net.state_dict(),
         }
@@ -485,6 +555,7 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         self.net.load_state_dict(ckpt["net_state_dict"])
         self.target_net.load_state_dict(ckpt["net_state_dict"])
         self.hysteretic_beta = ckpt.get("hysteretic_beta", self.hysteretic_beta)
+        self.qr_loss_mode = ckpt.get("qr_loss_mode", self.qr_loss_mode)
         self.cvar_blend = float(ckpt.get("cvar_blend", 1.0 if self.use_cvar else 0.0))
         self.net.eval()
         return ckpt

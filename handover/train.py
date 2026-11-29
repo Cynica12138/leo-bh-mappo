@@ -19,6 +19,7 @@ from handover.hgat_qrdqn import DRLHandoverAgent
 
 ALGO_SPECS: dict[str, dict] = {
     "tra_hgdrl": dict(display="TRA-HGDRL", use_hgat=True, distributional=True, use_cvar=True, traffic_aware=True, force_only=False),
+    "tra_hgdrl_dueling": dict(display="TRA-HGDRL-Duel", use_hgat=True, distributional=True, use_cvar=True, traffic_aware=True, force_only=False, dueling=True),
     "ma_hgdqn": dict(display="MA-HGDQN", use_hgat=True, distributional=False, use_cvar=False, traffic_aware=True, force_only=False),
     "cell_rl": dict(display="Cell-RL", use_hgat=False, distributional=False, use_cvar=False, traffic_aware=True, force_only=False),
     "hyst_madqn": dict(
@@ -38,10 +39,18 @@ ALGO_SPECS: dict[str, dict] = {
 }
 
 
-def build_agent(algo_key: str, cfg: HandoverConfig, twin: bool = False, device: str = "cpu") -> tuple[DRLHandoverAgent, dict]:
+def build_agent(
+    algo_key: str,
+    cfg: HandoverConfig,
+    twin: bool = False,
+    dueling: bool | None = None,
+    qr_loss_mode: str = "mean_both",
+    device: str = "cpu",
+) -> tuple[DRLHandoverAgent, dict]:
     if algo_key not in ALGO_SPECS:
         raise ValueError(f"Unknown algo '{algo_key}'. Available: {list(ALGO_SPECS)}")
     spec = ALGO_SPECS[algo_key]
+    use_duel = spec.get("dueling", False) if dueling is None else bool(dueling)
     agent = DRLHandoverAgent(
         cfg=cfg,
         name=spec["display"],
@@ -50,7 +59,9 @@ def build_agent(algo_key: str, cfg: HandoverConfig, twin: bool = False, device: 
         use_cvar=spec["use_cvar"],
         traffic_aware=spec["traffic_aware"],
         twin=twin,
+        dueling=use_duel,
         hysteretic_beta=spec.get("hysteretic_beta", None),
+        qr_loss_mode=qr_loss_mode,
         device=device,
     )
     return agent, spec
@@ -60,7 +71,7 @@ def evaluate_agent(
     agent: DRLHandoverAgent,
     cfg: HandoverConfig,
     spec: dict,
-    seeds: tuple[int, ...] = (9001, 9002),
+    seeds: tuple[int, ...] = (9001, 9002, 9003, 9004),
     duration_s: int = 300,
 ) -> tuple[float, dict[str, float]]:
     """Run deterministic validation episodes and return (mean_reward_sum, averaged_metrics)."""
@@ -100,29 +111,34 @@ def train_algo(
     save_dir: str = "handover/checkpoints",
     seed: int = 42,
     twin: bool = False,
+    dueling: bool | None = None,
+    qr_loss_mode: str = "sum_pred",
+    smdp_max_step: int | None = None,
+    finalize_on_done: bool = False,
+    val_seeds: tuple[int, ...] = (9001, 9002, 9003, 9004),
     device: str = "cpu",
     verbose: bool = True,
 ) -> dict:
-    """Train a DRL handover algorithm with two-stage risk-neutral -> adaptive CVaR schedule."""
+    """Train a DRL handover algorithm with event-to-event SMDP replay and two-stage CVaR schedule."""
     torch.manual_seed(seed)
     np.random.seed(seed)
     rng = np.random.default_rng(seed)
 
-    agent, spec = build_agent(algo_key, cfg, twin=twin, device=device)
+    agent, spec = build_agent(algo_key, cfg, twin=twin, dueling=dueling, qr_loss_mode=qr_loss_mode, device=device)
     env = DynamicLEOHandoverEnv(
         cfg,
         service_mode="surrogate",
         force_only_trigger=spec["force_only"],
         traffic_aware_trigger=spec["traffic_aware"],
     )
-    tracker = SMDPTracker(cfg.M, gamma=cfg.gamma, max_step=cfg.smdp_max_step)
+    tracker = SMDPTracker(cfg.M, gamma=cfg.gamma, max_step=smdp_max_step, finalize_on_done=finalize_on_done)
     replay = StratifiedSMDPReplayBuffer(capacity=80000, ho_sample_frac=0.55)
 
     # Two-stage CVaR schedule: first 35% episodes risk-neutral warmup (blend=0), next 25% linear anneal -> 1.0
     warmup_eps = max(1, int(round(episodes * 0.35)))
     anneal_eps = max(1, int(round(episodes * 0.25)))
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
-        agent.optimizer, T_max=max(1, episodes), eta_min=cfg.lr * 0.20
+        agent.optimizer, T_max=max(1, episodes), eta_min=cfg.lr * 0.15
     )
 
     best_val_ret = -1e18
@@ -165,7 +181,7 @@ def train_algo(
             ep_rew_sum += float(r_tot.mean())
             tracker.accumulate_step_rewards(r_tot)
 
-            # Finalize SMDP transitions for cells that triggered again, hit max_step, or finished episode
+            # Finalize SMDP transitions strictly on real trigger events (or explicit max_step/done if configured)
             ready_cells = tracker.pop_ready_cells(out.trigger.i_trig, out.done)
             if ready_cells:
                 next_obs_list = build_cell_graph_obs_batch(ready_cells, out, env, traffic_aware=spec["traffic_aware"])
@@ -176,18 +192,22 @@ def train_algo(
 
         # Off-policy gradient updates
         losses = []
+        grad_norms = []
         if len(replay) >= cfg.batch_size:
             for _ in range(updates_per_ep):
                 batch_np = replay.sample(cfg.batch_size, rng)
                 losses.append(agent.update(batch_np))
+                grad_norms.append(agent.last_grad_norm)
         scheduler.step()
 
         mean_loss = float(np.mean(losses)) if losses else 0.0
+        mean_gn = float(np.mean(grad_norms)) if grad_norms else 0.0
         ep_sum = env.get_episode_summary()
         rec = {
             "episode": ep,
             "train_ret": ep_rew_sum,
             "loss": mean_loss,
+            "grad_norm": mean_gn,
             "epsilon": agent.epsilon,
             "cvar_blend": agent.cvar_blend,
             "buffer_size": len(replay),
@@ -198,9 +218,15 @@ def train_algo(
             "load_var": ep_sum["load_variance"],
         }
 
-        val_interval = episodes if episodes <= 5 else (10 if episodes >= 20 else max(1, episodes // 5))
-        if ep % val_interval == 0 or ep == episodes:
-            val_ret, val_m = evaluate_agent(agent, cfg, spec, seeds=(9001, 9002), duration_s=val_duration_s)
+        if episodes <= 5:
+            do_val = (ep == episodes)
+        elif episodes >= 40:
+            do_val = (ep % 10 == 0) or (ep >= episodes // 2 and ep % 5 == 0) or (ep == episodes)
+        else:
+            do_val = (ep % max(1, episodes // 5) == 0) or (ep == episodes)
+
+        if do_val:
+            val_ret, val_m = evaluate_agent(agent, cfg, spec, seeds=val_seeds, duration_s=val_duration_s)
             rec["val_ret"] = val_ret
             rec["val_metrics"] = val_m
             # Save best after CVaR annealing reaches >= 0.8 (or anytime if not CVaR)
@@ -210,12 +236,12 @@ def train_algo(
                 best_state = copy.deepcopy(agent.net.state_dict())
             if verbose:
                 print(
-                    f"[{spec['display']:11s}] ep {ep:3d}/{episodes} | loss={mean_loss:6.3f} | "
+                    f"[{spec['display']:14s}] ep {ep:3d}/{episodes} | loss={mean_loss:6.3f} gn={mean_gn:5.2f} | "
                     f"cvar={agent.cvar_blend:.2f} | val_ret={val_ret:6.1f} | "
                     f"HO={val_m['total_handovers']:4.0f} PP={val_m['ping_pong_rate']*100:4.1f}% "
                     f"Out={val_m['outage_rate']*100:4.2f}% Drop={val_m['rt_drop_rate']*100:4.1f}% "
-                    f"Tput={val_m['effective_tput_mbps']:5.2f} Var={val_m['load_variance']:.3f} | "
-                    f"{time.perf_counter()-t0:.1f}s",
+                    f"C5={val_m['rt_drop_cell_cvar05']*100:4.1f}% Tput={val_m['effective_tput_mbps']:5.2f} "
+                    f"Var={val_m['load_variance']:.3f} | {time.perf_counter()-t0:.1f}s",
                     flush=True,
                 )
         history.append(rec)
@@ -224,7 +250,17 @@ def train_algo(
     ckpt_path = os.path.join(save_dir, f"{algo_key}.pt")
     agent.net.load_state_dict(best_state)
     agent.cvar_blend = 1.0 if agent.use_cvar else 0.0
-    agent.save(ckpt_path, extra={"algo_key": algo_key, "best_val_ret": best_val_ret, "history": history})
+    agent.save(
+        ckpt_path,
+        extra={
+            "algo_key": algo_key,
+            "best_val_ret": best_val_ret,
+            "smdp_max_step": smdp_max_step,
+            "finalize_on_done": finalize_on_done,
+            "val_seeds": list(val_seeds),
+            "history": history,
+        },
+    )
     hist_path = os.path.join(save_dir, f"{algo_key}_history.json")
     with open(hist_path, "w") as hf:
         json.dump({"algo_key": algo_key, "display": spec["display"], "best_val_ret": best_val_ret, "history": history}, hf, indent=2)
@@ -249,6 +285,10 @@ def main():
     parser.add_argument("--num-users", type=int, default=200)
     parser.add_argument("--rate", type=float, default=28.0)
     parser.add_argument("--no-twin", action="store_true", help="Disable clipped Twin Q-heads (enabled by default)")
+    parser.add_argument("--dueling", action="store_true", help="Enable masked Dueling quantile/value decomposition")
+    parser.add_argument("--qr-loss-mode", type=str, default="sum_pred", choices=["sum_pred", "mean_both"])
+    parser.add_argument("--smdp-max-step", type=int, default=0, help="0 = true event-to-event SMDP; >0 = legacy step cap")
+    parser.add_argument("--val-seeds", nargs="+", type=int, default=[9001, 9002, 9003, 9004])
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--save-dir", type=str, default="handover/checkpoints")
@@ -260,6 +300,7 @@ def main():
         num_users=args.num_users,
         input_rate_mbps=args.rate,
     )
+    max_step = None if args.smdp_max_step <= 0 else int(args.smdp_max_step)
     summaries = {}
     for i, algo in enumerate(args.algos):
         if algo == "mappo_ho":
@@ -284,6 +325,11 @@ def main():
                 save_dir=args.save_dir,
                 seed=args.seed + i,
                 twin=not args.no_twin,
+                dueling=True if args.dueling else None,
+                qr_loss_mode=args.qr_loss_mode,
+                smdp_max_step=max_step,
+                finalize_on_done=False,
+                val_seeds=tuple(args.val_seeds),
             )
 
     out_json = os.path.join(args.save_dir, "train_summary.json")

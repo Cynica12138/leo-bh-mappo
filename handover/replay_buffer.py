@@ -21,12 +21,25 @@ class SMDPTransition:
 
 
 class SMDPTracker:
-    """Tracks per-cell pending triggered decisions and emits SMDP multi-step transitions."""
+    """Tracks per-cell pending triggered decisions and emits SMDP multi-step transitions.
 
-    def __init__(self, num_cells: int, gamma: float, max_step: int = 20):
+    When max_step is None (true event-to-event SMDP), discounted rewards accumulate until the
+    cell's next real triggered decision epoch (i_trig == 1). When finalize_on_done is False,
+    incomplete trailing intervals at the episode time limit are discarded so every replay
+    transition connects two real triggered decision states without time-limit truncation bias.
+    """
+
+    def __init__(
+        self,
+        num_cells: int,
+        gamma: float,
+        max_step: int | None = None,
+        finalize_on_done: bool = False,
+    ):
         self.num_cells = num_cells
         self.gamma = float(gamma)
-        self.max_step = int(max_step)
+        self.max_step = None if max_step is None else int(max_step)
+        self.finalize_on_done = bool(finalize_on_done)
         self._pending: list[dict | None] = [None] * num_cells
 
     def reset(self) -> None:
@@ -57,8 +70,14 @@ class SMDPTracker:
             pend = self._pending[m]
             if pend is None or pend["steps"] == 0:
                 continue
-            if done or (triggered_mask[m] > 0) or (pend["steps"] >= self.max_step):
-                ready.append(m)
+            if done:
+                if self.finalize_on_done:
+                    ready.append(m)
+            else:
+                hit_trig = triggered_mask[m] > 0
+                hit_cap = (self.max_step is not None) and (pend["steps"] >= self.max_step)
+                if hit_trig or hit_cap:
+                    ready.append(m)
         return ready
 
     def finalize(self, cell_id: int, next_obs: CellGraphObs, done: bool) -> SMDPTransition | None:

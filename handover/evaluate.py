@@ -57,6 +57,7 @@ def run_policy_episodes(
                 fallback_rankings=fb,
                 micro_slots_override=micro_slots_override,
                 bypass_trigger_gate=policy.bypass_trigger_gate,
+                atomic_batch=getattr(policy, "use_atomic_batch", False),
             )
         m = env.get_episode_summary()
         m["decision_ms_per_step"] = t_dec / max(n_dec_steps, 1)
