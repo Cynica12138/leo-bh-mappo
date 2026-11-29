@@ -1,30 +1,47 @@
 {
-  "wo_traffic": {
-    "best_val_ret": -36.79491731131566,
-    "ckpt_path": "handover/checkpoints_paper/wo_traffic.pt"
-  },
-  "mappo_ho": {
-    "best_val_ret": -7.581699580064196,
-    "ckpt_path": "handover/checkpoints_paper/mappo_ho.pt"
+  "cell_rl": {
+    "best_val_ret": -11.126745175862197,
+    "ckpt_path": "handover/checkpoints_paper/cell_rl.pt",
+    "episodes": 600
   },
   "hyst_madqn": {
-    "best_val_ret": -4.047666049882537,
-    "ckpt_path": "handover/checkpoints_paper/hyst_madqn.pt"
-  },
-  "wo_risk": {
-    "best_val_ret": -6.150160498006244,
-    "ckpt_path": "handover/checkpoints_paper/wo_risk.pt"
-  },
-  "tra_hgdrl": {
-    "best_val_ret": -8.309418409517093,
-    "ckpt_path": "handover/checkpoints_paper/tra_hgdrl.pt"
+    "best_val_ret": -8.585601229169697,
+    "ckpt_path": "handover/checkpoints_paper/hyst_madqn.pt",
+    "episodes": 600
   },
   "ma_hgdqn": {
-    "best_val_ret": -7.837291014289804,
-    "ckpt_path": "handover/checkpoints_paper/ma_hgdqn.pt"
+    "best_val_ret": -9.517542501147773,
+    "ckpt_path": "handover/checkpoints_paper/ma_hgdqn.pt",
+    "episodes": 600
   },
-  "cell_rl": {
-    "best_val_ret": -11.055814591492663,
-    "ckpt_path": "handover/checkpoints_paper/cell_rl.pt"
+  "mappo_ho": {
+    "best_val_ret": -12.154427056513669,
+    "ckpt_path": "handover/checkpoints_paper/mappo_ho.pt",
+    "episodes": 600
+  },
+  "tra_hgdrl": {
+    "best_val_ret": -10.61630924179417,
+    "ckpt_path": "handover/checkpoints_paper/tra_hgdrl.pt",
+    "episodes": 600
+  },
+  "wo_hgat": {
+    "best_val_ret": -11.982971533470845,
+    "ckpt_path": "handover/checkpoints_paper/wo_hgat.pt",
+    "episodes": 600
+  },
+  "wo_risk": {
+    "best_val_ret": -9.392982469636536,
+    "ckpt_path": "handover/checkpoints_paper/wo_risk.pt",
+    "episodes": 600
+  },
+  "wo_traffic": {
+    "best_val_ret": -39.00665124642728,
+    "ckpt_path": "handover/checkpoints_paper/wo_traffic.pt",
+    "episodes": 600
+  },
+  "wo_trigger": {
+    "best_val_ret": -157.38239737553158,
+    "ckpt_path": "handover/checkpoints_paper/wo_trigger.pt",
+    "episodes": 600
   }
 }
