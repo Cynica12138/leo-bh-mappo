@@ -3,3 +3,4 @@ __pycache__/
 *.py[cod]
 .DS_Store
 *.log
+handover/checkpoints_paper_backup_*/

@@ -457,6 +457,10 @@ def train_mappo_ho(
     train_duration_s: int = 240,
     val_duration_s: int = 300,
     ppo_epochs: int = 4,
+    lr_actor: float = 3e-4,
+    lr_critic: float = 5e-4,
+    val_every: int = 0,
+    val_seeds: tuple[int, ...] = (9001, 9002, 9003, 9004),
     save_dir: str = "handover/checkpoints_paper",
     seed: int = 42,
     device: str = "cpu",
@@ -467,10 +471,14 @@ def train_mappo_ho(
     np.random.seed(seed)
     rng = np.random.default_rng(seed)
 
-    agent = MAPPOHOAgent(cfg=cfg, device=device)
+    agent = MAPPOHOAgent(cfg=cfg, lr_actor=lr_actor, lr_critic=lr_critic, device=device)
     env = DynamicLEOHandoverEnv(cfg, service_mode="surrogate", force_only_trigger=False, traffic_aware_trigger=True)
-    actor_sched = torch.optim.lr_scheduler.CosineAnnealingLR(agent.actor_opt, T_max=max(1, episodes), eta_min=6e-5)
-    critic_sched = torch.optim.lr_scheduler.CosineAnnealingLR(agent.critic_opt, T_max=max(1, episodes), eta_min=1e-4)
+    actor_sched = torch.optim.lr_scheduler.CosineAnnealingLR(
+        agent.actor_opt, T_max=max(1, episodes), eta_min=lr_actor * 0.2
+    )
+    critic_sched = torch.optim.lr_scheduler.CosineAnnealingLR(
+        agent.critic_opt, T_max=max(1, episodes), eta_min=lr_critic * 0.2
+    )
 
     best_val_ret = -1e18
     best_actor_state = copy.deepcopy(agent.actor.state_dict())
@@ -570,9 +578,12 @@ def train_mappo_ho(
             "load_var": ep_sum["load_variance"],
         }
 
-        val_interval = episodes if episodes <= 5 else (10 if episodes >= 20 else max(1, episodes // 5))
+        if val_every > 0:
+            val_interval = int(val_every)
+        else:
+            val_interval = episodes if episodes <= 5 else (10 if episodes >= 20 else max(1, episodes // 5))
         if ep % val_interval == 0 or ep == episodes:
-            val_ret, val_m = evaluate_mappo_ho(agent, cfg, seeds=(9001, 9002), duration_s=val_duration_s)
+            val_ret, val_m = evaluate_mappo_ho(agent, cfg, seeds=tuple(val_seeds), duration_s=val_duration_s)
             rec["val_ret"] = val_ret
             rec["val_metrics"] = val_m
             if val_ret > best_val_ret:

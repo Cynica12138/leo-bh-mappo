@@ -174,7 +174,10 @@ def plot_fig1b_reward_curves(ckpt_dir: str, fig_dir: str) -> None:
         return
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.8))
-    win = 10
+    max_ep = int(max(max(r["episode"] for r in hist) for _, hist, _, _ in loaded))
+    win = 10 if max_ep <= 150 else max(15, int(round(max_ep / 24)))
+    warmup_ep = int(round(max_ep * 0.35))
+    full_ep = int(round(max_ep * 0.60))
     all_ma_vals = []
     for label, hist, color, ls in loaded:
         eps = np.array([r["episode"] for r in hist], dtype=np.float64)
@@ -198,22 +201,22 @@ def plot_fig1b_reward_curves(ckpt_dir: str, fig_dir: str) -> None:
             linewidth=lw,
         )
 
-    # Mark two-stage CVaR annealing phases for TRA-HGDRL (ep 42 warmup end, ep 72 full CVaR)
+    # Mark two-stage CVaR annealing phases dynamically based on total episodes
     for ax in (ax1, ax2):
-        ax.axvline(42, color="#555555", linestyle=":", linewidth=1.1, alpha=0.8)
-        ax.axvline(72, color="#555555", linestyle=":", linewidth=1.1, alpha=0.8)
+        ax.axvline(warmup_ep, color="#555555", linestyle=":", linewidth=1.1, alpha=0.8)
+        ax.axvline(full_ep, color="#555555", linestyle=":", linewidth=1.1, alpha=0.8)
 
     y_lo, y_hi = ax1.get_ylim()
     y_top = y_hi + 0.16 * (y_hi - y_lo)
     ax1.set_ylim(y_lo, y_top)
     txt_y = y_top - 0.03 * (y_top - y_lo)
-    ax1.text(21, txt_y, "Stage 1\nRisk-Neutral", ha="center", va="top", fontsize=8, color="#444444")
-    ax1.text(57, txt_y, "CVaR\nAnneal", ha="center", va="top", fontsize=8, color="#444444")
-    ax1.text(96, txt_y, "Stage 2\nFull Adaptive CVaR", ha="center", va="top", fontsize=8, color="#444444")
+    ax1.text(0.5 * warmup_ep, txt_y, "Stage 1\nRisk-Neutral", ha="center", va="top", fontsize=8, color="#444444")
+    ax1.text(0.5 * (warmup_ep + full_ep), txt_y, "CVaR\nAnneal", ha="center", va="top", fontsize=8, color="#444444")
+    ax1.text(0.5 * (full_ep + max_ep), txt_y, "Stage 2\nFull Adaptive CVaR", ha="center", va="top", fontsize=8, color="#444444")
 
     ax1.set_xlabel("Training Episode")
-    ax1.set_ylabel("Training Episode Return (10-ep MA)")
-    ax1.set_title("(a) Training Reward Curve (240 s Randomized Load)")
+    ax1.set_ylabel(f"Training Episode Return ({win}-ep MA)")
+    ax1.set_title("(a) Training Reward Curve (Randomized Load)")
 
     ax2.set_xlabel("Training Episode")
     ax2.set_ylabel("Validation Episode Return (300 s Fixed Seeds)")
@@ -221,7 +224,7 @@ def plot_fig1b_reward_curves(ckpt_dir: str, fig_dir: str) -> None:
 
     handles, labels = ax2.get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=len(labels), frameon=True, fontsize=9)
-    fig.suptitle("Training & Validation Reward Convergence (120 Episodes, tight_45n)", fontsize=13, fontweight="bold", y=1.01)
+    fig.suptitle(f"Training & Validation Reward Convergence ({max_ep} Episodes, tight_45n)", fontsize=13, fontweight="bold", y=1.01)
     fig.tight_layout(rect=[0, 0, 1, 0.88])
     _save_fig(fig, fig_dir, "fig1b_reward_curves")
 

@@ -115,6 +115,11 @@ def train_algo(
     qr_loss_mode: str = "sum_pred",
     smdp_max_step: int | None = None,
     finalize_on_done: bool = False,
+    eps_start: float = 0.60,
+    eps_end: float = 0.04,
+    eps_decay_frac: float = 1.0,
+    buffer_capacity: int = 80000,
+    val_every: int = 0,
     val_seeds: tuple[int, ...] = (9001, 9002, 9003, 9004),
     device: str = "cpu",
     verbose: bool = True,
@@ -132,7 +137,7 @@ def train_algo(
         traffic_aware_trigger=spec["traffic_aware"],
     )
     tracker = SMDPTracker(cfg.M, gamma=cfg.gamma, max_step=smdp_max_step, finalize_on_done=finalize_on_done)
-    replay = StratifiedSMDPReplayBuffer(capacity=80000, ho_sample_frac=0.55)
+    replay = StratifiedSMDPReplayBuffer(capacity=int(buffer_capacity), ho_sample_frac=0.55)
 
     # Two-stage CVaR schedule: first 35% episodes risk-neutral warmup (blend=0), next 25% linear anneal -> 1.0
     warmup_eps = max(1, int(round(episodes * 0.35)))
@@ -149,11 +154,13 @@ def train_algo(
     # Diverse training load & user-count sampling for robust generalization
     train_rates = [22.0, 26.0, 28.0, 32.0, 35.0]
     train_users = [180, 200, 220, 240]
+    decay_steps = max(1, int(round(max(episodes - 1, 1) * max(float(eps_decay_frac), 1e-6))))
+    eps_ratio = max(float(eps_end) / max(float(eps_start), 1e-6), 1e-4)
 
     for ep in range(1, episodes + 1):
-        # Epsilon exponential decay: 0.60 -> 0.04
-        frac = (ep - 1) / max(episodes - 1, 1)
-        agent.epsilon = float(max(0.04, 0.60 * (0.06 ** frac)))
+        # Epsilon exponential decay: eps_start -> eps_end over eps_decay_frac of episodes
+        frac = min(1.0, (ep - 1) / float(decay_steps))
+        agent.epsilon = float(max(eps_end, eps_start * (eps_ratio ** frac)))
 
         # Two-stage CVaR annealing
         if agent.use_cvar:
@@ -218,7 +225,9 @@ def train_algo(
             "load_var": ep_sum["load_variance"],
         }
 
-        if episodes <= 5:
+        if val_every > 0:
+            do_val = (ep % int(val_every) == 0) or (ep == episodes)
+        elif episodes <= 5:
             do_val = (ep == episodes)
         elif episodes >= 40:
             do_val = (ep % 10 == 0) or (ep >= episodes // 2 and ep % 5 == 0) or (ep == episodes)
@@ -288,6 +297,14 @@ def main():
     parser.add_argument("--dueling", action="store_true", help="Enable masked Dueling quantile/value decomposition")
     parser.add_argument("--qr-loss-mode", type=str, default="sum_pred", choices=["sum_pred", "mean_both"])
     parser.add_argument("--smdp-max-step", type=int, default=0, help="0 = true event-to-event SMDP; >0 = legacy step cap")
+    parser.add_argument("--lr", type=float, default=None, help="Override learning rate (default: HandoverConfig.lr)")
+    parser.add_argument("--target-tau", type=float, default=None, help="Override soft target Polyak tau")
+    parser.add_argument("--eps-start", type=float, default=0.60, help="Initial epsilon-greedy exploration")
+    parser.add_argument("--eps-end", type=float, default=0.04, help="Final epsilon-greedy exploration")
+    parser.add_argument("--eps-decay-frac", type=float, default=1.0, help="Fraction of episodes over which epsilon decays")
+    parser.add_argument("--buffer-capacity", type=int, default=80000, help="Stratified SMDP replay buffer capacity")
+    parser.add_argument("--val-every", type=int, default=0, help="Validation cadence in episodes (0 = auto)")
+    parser.add_argument("--ppo-epochs", type=int, default=4, help="PPO update epochs per episode for MAPPO-HO")
     parser.add_argument("--val-seeds", nargs="+", type=int, default=[9001, 9002, 9003, 9004])
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--threads", type=int, default=4)
@@ -300,17 +317,28 @@ def main():
         num_users=args.num_users,
         input_rate_mbps=args.rate,
     )
+    if args.lr is not None:
+        cfg.lr = float(args.lr)
+    if args.target_tau is not None:
+        cfg.target_tau = float(args.target_tau)
     max_step = None if args.smdp_max_step <= 0 else int(args.smdp_max_step)
     summaries = {}
     for i, algo in enumerate(args.algos):
         if algo == "mappo_ho":
             from handover.mappo_ho import train_mappo_ho
 
+            lr_a = float(args.lr) * 1.5 if args.lr is not None else 3e-4
+            lr_c = float(args.lr) * 2.5 if args.lr is not None else 5e-4
             summaries[algo] = train_mappo_ho(
                 cfg=cfg,
                 episodes=args.episodes,
                 train_duration_s=args.train_duration,
                 val_duration_s=args.val_duration,
+                ppo_epochs=args.ppo_epochs,
+                lr_actor=lr_a,
+                lr_critic=lr_c,
+                val_every=args.val_every,
+                val_seeds=tuple(args.val_seeds),
                 save_dir=args.save_dir,
                 seed=args.seed + i,
             )
@@ -329,6 +357,11 @@ def main():
                 qr_loss_mode=args.qr_loss_mode,
                 smdp_max_step=max_step,
                 finalize_on_done=False,
+                eps_start=args.eps_start,
+                eps_end=args.eps_end,
+                eps_decay_frac=args.eps_decay_frac,
+                buffer_capacity=args.buffer_capacity,
+                val_every=args.val_every,
                 val_seeds=tuple(args.val_seeds),
             )
 
