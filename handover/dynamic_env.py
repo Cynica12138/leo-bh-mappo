@@ -31,6 +31,8 @@ class EnvStepOutput:
     Z: np.ndarray               # (N_act, M) current binary association
     ping_pong_flags: np.ndarray # (M,) int32 {0, 1}
     cell_ho_cost: np.ndarray    # (M,) float64 normalized signaling cost
+    sinr_trend_db: np.ndarray | None = None  # (N_act, M) EMA 1s link SINR trend (dB/s)
+    rt_urg_trend: np.ndarray | None = None   # (M,) EMA 1s RT HOL urgency trend (/s)
 
 
 class DynamicLEOHandoverEnv:
@@ -86,11 +88,16 @@ class DynamicLEOHandoverEnv:
         self.sat_zeta: np.ndarray | None = None
         self.current_trigger: TriggerOutput | None = None
 
-        # Per-cell rolling service stats & ping-pong history
+        # Per-cell rolling service stats, temporal trends, & ping-pong history
         self.cell_recent_rt_drop = np.zeros(self.cfg.M, dtype=np.float64)
         self.cell_hist_tput_ratio = np.ones(self.cfg.M, dtype=np.float64)
         self.cell_rt_urg = np.zeros(self.cfg.M, dtype=np.float64)
+        self.cell_rt_urg_trend = np.zeros(self.cfg.M, dtype=np.float64)
         self.cell_queue_bits = np.zeros(self.cfg.M, dtype=np.float64)
+        self.sinr_trend_db: np.ndarray = np.zeros((0, self.cfg.M), dtype=np.float64)
+        self._prev_sat_sinr: dict[int, np.ndarray] = {}
+        self._prev_sat_vis: dict[int, np.ndarray] = {}
+        self._prev_sat_trend: dict[int, np.ndarray] = {}
         self._last_ho_from_sat = np.full(self.cfg.M, -1, dtype=np.int32)
         self._last_ho_time = np.full(self.cfg.M, -1000, dtype=np.int32)
 
@@ -122,10 +129,36 @@ class DynamicLEOHandoverEnv:
         return d_nm, sat_rho, sat_zeta
 
     def update_topology(self, t: int) -> tuple[TopologySnapshot, dict[str, np.ndarray]]:
-        """Core Interface 1: advance orbital geometry & link-level AR(1) shadowing to macro step t."""
+        """Core Interface 1: advance orbital geometry, link-level AR(1) shadowing, & per-sat SINR trend."""
         self.t = int(t)
         self.snap = self.geom.get_snapshot(self.t, current_cell_sat_id=self.cell_sat_id)
         self.links = self.channel.update_nominal_links(self.snap, self.rng)
+
+        n_act = len(self.snap.active_sat_ids)
+        cur_sinr = self.links["nominal_sinr_db"]
+        trend = np.zeros((n_act, self.cfg.M), dtype=np.float64)
+        new_sinr_map: dict[int, np.ndarray] = {}
+        new_vis_map: dict[int, np.ndarray] = {}
+        new_trend_map: dict[int, np.ndarray] = {}
+        for i, raw_sid in enumerate(self.snap.active_sat_ids):
+            sid = int(raw_sid)
+            vis_i = self.snap.V_geo[i] == 1
+            sinr_i = cur_sinr[i]
+            if sid in self._prev_sat_sinr:
+                both_vis = vis_i & self._prev_sat_vis[sid]
+                diff = np.where(both_vis, sinr_i - self._prev_sat_sinr[sid], 0.0)
+                prev_tr = self._prev_sat_trend[sid]
+                tr_i = np.where(both_vis, 0.6 * diff + 0.4 * prev_tr, 0.0)
+            else:
+                tr_i = np.zeros(self.cfg.M, dtype=np.float64)
+            trend[i] = tr_i
+            new_sinr_map[sid] = sinr_i.copy()
+            new_vis_map[sid] = vis_i.copy()
+            new_trend_map[sid] = tr_i.copy()
+        self._prev_sat_sinr = new_sinr_map
+        self._prev_sat_vis = new_vis_map
+        self._prev_sat_trend = new_trend_map
+        self.sinr_trend_db = trend
         return self.snap, self.links
 
     def update_association(self, Z_new: np.ndarray, active_sat_ids: np.ndarray) -> None:
@@ -180,7 +213,11 @@ class DynamicLEOHandoverEnv:
         self.cell_recent_rt_drop.fill(0.0)
         self.cell_hist_tput_ratio.fill(1.0)
         self.cell_rt_urg.fill(0.0)
+        self.cell_rt_urg_trend.fill(0.0)
         self.cell_queue_bits.fill(0.0)
+        self._prev_sat_sinr.clear()
+        self._prev_sat_vis.clear()
+        self._prev_sat_trend.clear()
         self._last_ho_from_sat.fill(-1)
         self._last_ho_time.fill(-1000)
 
@@ -250,6 +287,8 @@ class DynamicLEOHandoverEnv:
             Z=self.Z.copy(),
             ping_pong_flags=np.zeros(self.cfg.M, dtype=np.int32),
             cell_ho_cost=self._normalized_ho_cost(),
+            sinr_trend_db=self.sinr_trend_db.copy(),
+            rt_urg_trend=self.cell_rt_urg_trend.copy(),
         )
 
     def _run_service(self, t: int, micro_slots_override: int | None = None) -> MacroServiceMetrics:
@@ -277,8 +316,10 @@ class DynamicLEOHandoverEnv:
             )
 
         self.channel.update_ema_interference(metrics.cell_measured_interf_w)
+        prev_urg = self.cell_rt_urg.copy()
         self.cell_queue_bits = metrics.cell_total_queue_bits
         self.cell_rt_urg = metrics.cell_rt_urg
+        self.cell_rt_urg_trend = 0.6 * (self.cell_rt_urg - prev_urg) + 0.4 * self.cell_rt_urg_trend
         self.cell_recent_rt_drop = 0.5 * self.cell_recent_rt_drop + 0.5 * metrics.cell_rt_drop_rate
 
         tot_bps, _, _ = self.traffic_model.get_offered_rates_bps(t)
@@ -429,6 +470,8 @@ class DynamicLEOHandoverEnv:
             Z=self.Z.copy(),
             ping_pong_flags=ping_pong,
             cell_ho_cost=self._normalized_ho_cost(),
+            sinr_trend_db=self.sinr_trend_db.copy(),
+            rt_urg_trend=self.cell_rt_urg_trend.copy(),
         )
 
     def get_episode_summary(self) -> dict[str, float]:

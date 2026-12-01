@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 *.log
 handover/checkpoints_paper_backup_*/
+handover/checkpoints_paper_v2/
+handover/results/paper_v2/

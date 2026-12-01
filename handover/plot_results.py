@@ -620,6 +620,175 @@ def write_markdown_summary(out_dir: str, d1, d2, d3, d4, d5, d6) -> None:
     print(f"Saved summary report -> {out_md}")
 
 
+def plot_fig7_quantile_cvar_mechanism(ckpt_dir: str, fig_dir: str) -> None:
+    """Plot micro-level 32-quantile return distributions & traffic-adaptive CVaR risk mechanism."""
+    ckpt_path = os.path.join(ckpt_dir, "tra_hgdrl.pt")
+    if not os.path.exists(ckpt_path):
+        print(f"[Skip Fig 7] Missing {ckpt_path}")
+        return
+
+    import torch
+    from handover.config import HandoverConfig
+    from handover.coordination import CoordinatedValuePolicy
+    from handover.dynamic_env import DynamicLEOHandoverEnv
+    from handover.graph import build_cell_graph_obs_batch, collate_cell_graphs
+    from handover.hgat_qrdqn import compute_adaptive_alpha, compute_approx_cvar
+    from handover.train import build_agent
+
+    cfg = HandoverConfig(
+        constellation_name="tight_45n",
+        episode_duration_s=180,
+        num_users=220,
+        input_rate_mbps=32.0,
+        shadow_sigma_scale=1.5,
+    )
+    meta = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    agent, _ = build_agent(
+        "tra_hgdrl",
+        cfg,
+        twin=bool(meta.get("twin", True)),
+        dueling=bool(meta.get("dueling", False)),
+        num_heads=int(meta.get("num_heads", 1)),
+        use_trend_feats=bool(meta.get("use_trend_feats", False)),
+    )
+    agent.load(ckpt_path)
+    agent.epsilon = 0.0
+    agent.twin_eval_mode = "mean"
+    pol = CoordinatedValuePolicy(agent, name="TRA-HGDRL")
+
+    env = DynamicLEOHandoverEnv(cfg, service_mode="surrogate")
+    out = env.reset(seed=1001, duration_s=180)
+    best_case = None
+    best_score = -1e9
+
+    for _ in range(180):
+        trig_cells = np.flatnonzero(out.trigger.i_trig > 0)
+        if len(trig_cells) > 0:
+            obs_list = build_cell_graph_obs_batch(
+                trig_cells, out, env, traffic_aware=True, use_trend_feats=agent.use_trend_feats
+            )
+            batch_t = agent._to_tensors(collate_cell_graphs(obs_list))
+            with torch.no_grad():
+                q1, q2 = agent.net(batch_t)
+                q_avg = 0.5 * (q1 + q2) if q2 is not None else q1
+                q_sorted, _ = torch.sort(q_avg, dim=-1)
+                alpha_t = compute_adaptive_alpha(
+                    batch_t["rt_frac"], batch_t["rt_urg"], cfg.beta_rt_share, cfg.beta_rt_urg, cfg.alpha_min, 1.0
+                )
+                mean_s = q_sorted.mean(dim=-1)
+                cvar_s = compute_approx_cvar(q_sorted, alpha_t)
+
+            for i, obs_m in enumerate(obs_list):
+                valid_acts = np.flatnonzero(obs_m.action_mask > 0.5)
+                if len(valid_acts) < 2 or obs_m.rt_frac < 0.22:
+                    continue
+                ms = mean_s[i, valid_acts].cpu().numpy()
+                cs = cvar_s[i, valid_acts].cpu().numpy()
+                a_mean = int(valid_acts[int(np.argmax(ms))])
+                a_cvar = int(valid_acts[int(np.argmax(cs))])
+                al_val = float(alpha_t[i].item())
+                flip_bonus = 10.0 if a_mean != a_cvar else 0.0
+                # Favor clear risk-aversion cases (strong RT urgency + distinct left-tail spread)
+                q_np = q_sorted[i].cpu().numpy()
+                tail_gap = float(abs((q_np[a_cvar, :8].mean() - q_np[a_mean, :8].mean())))
+                cand_score = flip_bonus + tail_gap + (1.0 - al_val) * 2.0
+                if cand_score > best_score:
+                    best_score = cand_score
+                    best_case = (int(out.t), obs_m.copy(), q_np.copy(), al_val, valid_acts.copy(), a_mean, a_cvar, out.snap.active_sat_ids.copy())
+        prop, fb = pol.select_actions(out, env)
+        out = env.step(prop, fallback_rankings=fb, atomic_batch=True)
+        if out.done:
+            break
+
+    if best_case is None:
+        print("[Skip Fig 7] No multi-candidate triggered high-RT step found.")
+        return
+
+    t_sel, obs_sel, q_mat, alpha_sel, valid_acts, a_mean, a_cvar, act_sids = best_case
+    nq = q_mat.shape[-1]
+    taus = (np.arange(nq, dtype=np.float64) + 0.5) / float(nq)
+
+    def _act_label(a: int) -> str:
+        if a == 0:
+            sid = int(act_sids[obs_sel.cur_sat_local]) if obs_sel.cur_sat_local >= 0 else -1
+            return f"Stay (Sat #{sid})"
+        loc = int(obs_sel.cand_local_sats[a - 1])
+        sid = int(act_sids[loc]) if loc >= 0 else -1
+        return f"Switch -> Sat #{sid}"
+
+    # Pick up to 3 representative valid actions to plot clearly
+    chosen_acts = [a_cvar]
+    if a_mean not in chosen_acts:
+        chosen_acts.append(a_mean)
+    cvar_all = np.array([
+        float(compute_approx_cvar(torch.from_numpy(q_mat[None, [a], :]), torch.tensor([alpha_sel])).item())
+        for a in valid_acts
+    ])
+    for idx_ord in np.argsort(-cvar_all):
+        cand_a = int(valid_acts[int(idx_ord)])
+        if cand_a not in chosen_acts and len(chosen_acts) < 3:
+            chosen_acts.append(cand_a)
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 4.9))
+    palette = ["#D62728", "#1F77B4", "#2CA02C"]
+    markers = ["o", "s", "^"]
+
+    ax1.axvspan(0.0, alpha_sel, color="#FFD6D6", alpha=0.38, label=rf"CVaR Left-Tail Region ($\tau \leq \alpha={alpha_sel:.2f}$)")
+    ax1.axvline(alpha_sel, color="#B22222", linestyle="--", linewidth=1.2)
+
+    for idx_p, a in enumerate(chosen_acts):
+        qs = q_mat[a]
+        m_val = float(qs.mean())
+        cv_val = float(compute_approx_cvar(torch.from_numpy(qs[None, None, :]), torch.tensor([alpha_sel])).item())
+        tag = ""
+        if a == a_cvar and a != a_mean:
+            tag = " [CVaR Choice]"
+        elif a == a_mean and a != a_cvar:
+            tag = " [Mean Choice]"
+        elif a == a_cvar:
+            tag = " [Optimal]"
+        lbl = f"{_act_label(a)}{tag}\n(E={m_val:.2f}, CVaR={cv_val:.2f})"
+        lw = 2.4 if a == a_cvar else 1.75
+        ax1.plot(taus, qs, color=palette[idx_p], marker=markers[idx_p], markersize=3.8, markevery=3, linewidth=lw, label=lbl)
+
+    ax1.set_xlim(0.0, 1.0)
+    ax1.set_xlabel(r"Quantile Fraction $\tau$")
+    ax1.set_ylabel("Predicted Return Quantile Value $Z_\\theta(s, a; \\tau)$")
+    ax1.set_title(f"(a) 32-Quantile Left-Tail Risk Discrimination (Cell #{obs_sel.cell_id}, t={t_sel}s)")
+    ax1.legend(loc="lower right", fontsize=8.0, frameon=True)
+
+    # Panel (b): Traffic-adaptive alpha_m(t) contour over (p_RT, u_RT)
+    p_grid = np.linspace(0.05, 0.45, 100)
+    u_grid = np.linspace(0.0, 1.0, 100)
+    P, U = np.meshgrid(p_grid, u_grid)
+    A_grid = np.clip(1.0 - cfg.beta_rt_share * P - cfg.beta_rt_urg * U, cfg.alpha_min, 1.0)
+    im = ax2.contourf(P * 100.0, U, A_grid, levels=16, cmap="RdYlBu")
+    cs = ax2.contour(P * 100.0, U, A_grid, levels=[0.60, 0.70, 0.80, 0.90], colors="#333333", linewidths=0.9, linestyles="--")
+    ax2.clabel(cs, inline=True, fontsize=8, fmt=r"$\alpha=%.2f$")
+    ax2.scatter(
+        [obs_sel.rt_frac * 100.0],
+        [obs_sel.rt_urg],
+        s=130,
+        marker="*",
+        color="#D62728",
+        edgecolor="black",
+        linewidth=0.9,
+        zorder=5,
+        label=f"Cell #{obs_sel.cell_id} (p_RT={obs_sel.rt_frac*100:.0f}%, u_RT={obs_sel.rt_urg:.2f}, α={alpha_sel:.2f})",
+    )
+    cbar = fig.colorbar(im, ax=ax2, pad=0.02)
+    cbar.set_label(r"Adaptive Risk Level $\alpha_m(t)$")
+    ax2.set_xlabel("Cell RT Traffic Share $p_m^{\\mathrm{RT}}$ (%)")
+    ax2.set_ylabel("Normalized RT HOL Urgency $u_m^{\\mathrm{RT}}(t)$")
+    ax2.set_title(r"(b) Traffic-Adaptive CVaR Risk Schedule $\alpha_m(t)$")
+    ax2.legend(loc="upper right", fontsize=8.0, frameon=True)
+    ax2.grid(False)
+
+    fig.suptitle("Micro-Level Distributional Quantile Prediction & Traffic-Adaptive CVaR Mechanism", fontsize=13, fontweight="bold", y=1.01)
+    fig.tight_layout()
+    _save_fig(fig, fig_dir, "fig7_quantile_cvar_mechanism")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Generate Chapter 4 paper figures and summary tables")
     parser.add_argument("--ckpt-dir", type=str, default="handover/checkpoints_paper")
@@ -634,6 +803,7 @@ def main():
     d3 = plot_fig4_load_drift(args.results_dir, fig_dir)
     d4, d5 = plot_fig5_robustness_constellation(args.results_dir, fig_dir)
     d6 = plot_fig6_closed_loop(args.results_dir, fig_dir)
+    plot_fig7_quantile_cvar_mechanism(args.ckpt_dir, fig_dir)
     write_markdown_summary(args.results_dir, d1, d2, d3, d4, d5, d6)
 
 

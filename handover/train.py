@@ -44,6 +44,8 @@ def build_agent(
     cfg: HandoverConfig,
     twin: bool = False,
     dueling: bool | None = None,
+    num_heads: int = 1,
+    use_trend_feats: bool = False,
     qr_loss_mode: str = "mean_both",
     device: str = "cpu",
 ) -> tuple[DRLHandoverAgent, dict]:
@@ -51,6 +53,7 @@ def build_agent(
         raise ValueError(f"Unknown algo '{algo_key}'. Available: {list(ALGO_SPECS)}")
     spec = ALGO_SPECS[algo_key]
     use_duel = spec.get("dueling", False) if dueling is None else bool(dueling)
+    eff_heads = int(num_heads) if spec["use_hgat"] else 1
     agent = DRLHandoverAgent(
         cfg=cfg,
         name=spec["display"],
@@ -60,6 +63,8 @@ def build_agent(
         traffic_aware=spec["traffic_aware"],
         twin=twin,
         dueling=use_duel,
+        num_heads=eff_heads,
+        use_trend_feats=bool(use_trend_feats),
         hysteretic_beta=spec.get("hysteretic_beta", None),
         qr_loss_mode=qr_loss_mode,
         device=device,
@@ -73,10 +78,22 @@ def evaluate_agent(
     spec: dict,
     seeds: tuple[int, ...] = (9001, 9002, 9003, 9004),
     duration_s: int = 300,
+    coord_eval: bool = False,
 ) -> tuple[float, dict[str, float]]:
     """Run deterministic validation episodes and return (mean_reward_sum, averaged_metrics)."""
     old_eps = agent.epsilon
+    old_twin_mode = agent.twin_eval_mode
     agent.epsilon = 0.0
+    if coord_eval:
+        from handover.coordination import CoordinatedValuePolicy
+
+        agent.twin_eval_mode = "mean"
+        eval_policy = CoordinatedValuePolicy(agent, name=agent.name)
+        use_atomic = True
+    else:
+        eval_policy = agent
+        use_atomic = False
+
     env = DynamicLEOHandoverEnv(
         cfg,
         service_mode="surrogate",
@@ -86,17 +103,19 @@ def evaluate_agent(
     tot_rews = []
     metric_list = []
     for sd in seeds:
+        eval_policy.reset()
         out = env.reset(seed=sd, duration_s=duration_s)
         ep_r = 0.0
         while not out.done:
             prev_out = out
-            prop, fb = agent.select_actions(out, env)
-            out = env.step(prop, fallback_rankings=fb)
+            prop, fb = eval_policy.select_actions(out, env)
+            out = env.step(prop, fallback_rankings=fb, atomic_batch=use_atomic)
             r_tot, _, _ = compute_step_rewards(prev_out, out, env)
             ep_r += float(r_tot.mean())
         tot_rews.append(ep_r)
         metric_list.append(env.get_episode_summary())
     agent.epsilon = old_eps
+    agent.twin_eval_mode = old_twin_mode
     avg_m = {k: float(np.mean([m[k] for m in metric_list])) for k in metric_list[0]}
     return float(np.mean(tot_rews)), avg_m
 
@@ -112,6 +131,9 @@ def train_algo(
     seed: int = 42,
     twin: bool = False,
     dueling: bool | None = None,
+    num_heads: int = 1,
+    use_trend_feats: bool = False,
+    coord_val: bool = False,
     qr_loss_mode: str = "sum_pred",
     smdp_max_step: int | None = None,
     finalize_on_done: bool = False,
@@ -129,7 +151,16 @@ def train_algo(
     np.random.seed(seed)
     rng = np.random.default_rng(seed)
 
-    agent, spec = build_agent(algo_key, cfg, twin=twin, dueling=dueling, qr_loss_mode=qr_loss_mode, device=device)
+    agent, spec = build_agent(
+        algo_key,
+        cfg,
+        twin=twin,
+        dueling=dueling,
+        num_heads=num_heads,
+        use_trend_feats=use_trend_feats,
+        qr_loss_mode=qr_loss_mode,
+        device=device,
+    )
     env = DynamicLEOHandoverEnv(
         cfg,
         service_mode="surrogate",
@@ -191,7 +222,13 @@ def train_algo(
             # Finalize SMDP transitions strictly on real trigger events (or explicit max_step/done if configured)
             ready_cells = tracker.pop_ready_cells(out.trigger.i_trig, out.done)
             if ready_cells:
-                next_obs_list = build_cell_graph_obs_batch(ready_cells, out, env, traffic_aware=spec["traffic_aware"])
+                next_obs_list = build_cell_graph_obs_batch(
+                    ready_cells,
+                    out,
+                    env,
+                    traffic_aware=spec["traffic_aware"],
+                    use_trend_feats=agent.use_trend_feats,
+                )
                 for m, next_obs_m in zip(ready_cells, next_obs_list):
                     tr = tracker.finalize(m, next_obs_m, out.done)
                     if tr is not None:
@@ -235,7 +272,9 @@ def train_algo(
             do_val = (ep % max(1, episodes // 5) == 0) or (ep == episodes)
 
         if do_val:
-            val_ret, val_m = evaluate_agent(agent, cfg, spec, seeds=val_seeds, duration_s=val_duration_s)
+            val_ret, val_m = evaluate_agent(
+                agent, cfg, spec, seeds=val_seeds, duration_s=val_duration_s, coord_eval=bool(coord_val)
+            )
             rec["val_ret"] = val_ret
             rec["val_metrics"] = val_m
             # Save best after CVaR annealing reaches >= 0.8 (or anytime if not CVaR)
@@ -295,6 +334,9 @@ def main():
     parser.add_argument("--rate", type=float, default=28.0)
     parser.add_argument("--no-twin", action="store_true", help="Disable clipped Twin Q-heads (enabled by default)")
     parser.add_argument("--dueling", action="store_true", help="Enable masked Dueling quantile/value decomposition")
+    parser.add_argument("--num-heads", type=int, default=1, help="Number of edge-conditioned HGAT attention heads")
+    parser.add_argument("--trend-feats", action="store_true", help="Enable 1s EMA link SINR & RT urgency trend features")
+    parser.add_argument("--coord-val", action="store_true", help="Evaluate validation episodes with CoordinatedValuePolicy")
     parser.add_argument("--qr-loss-mode", type=str, default="sum_pred", choices=["sum_pred", "mean_both"])
     parser.add_argument("--smdp-max-step", type=int, default=0, help="0 = true event-to-event SMDP; >0 = legacy step cap")
     parser.add_argument("--lr", type=float, default=None, help="Override learning rate (default: HandoverConfig.lr)")
@@ -354,6 +396,9 @@ def main():
                 seed=args.seed + i,
                 twin=not args.no_twin,
                 dueling=True if args.dueling else None,
+                num_heads=args.num_heads,
+                use_trend_feats=args.trend_feats,
+                coord_val=args.coord_val,
                 qr_loss_mode=args.qr_loss_mode,
                 smdp_max_step=max_step,
                 finalize_on_done=False,

@@ -61,7 +61,14 @@ def _load_drl_agent(ckpt_dir: str, cfg: HandoverConfig, key: str, twin_eval_mode
         agent.load(ckpt_path)
         return agent, {"display": "MAPPO-HO", "force_only": False, "traffic_aware": True}
     meta = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    agent, spec = build_agent(key, cfg, twin=bool(meta.get("twin", True)))
+    agent, spec = build_agent(
+        key,
+        cfg,
+        twin=bool(meta.get("twin", True)),
+        dueling=bool(meta.get("dueling", False)),
+        num_heads=int(meta.get("num_heads", 1)),
+        use_trend_feats=bool(meta.get("use_trend_feats", False)),
+    )
     agent.load(ckpt_path)
     agent.epsilon = 0.0
     agent.twin_eval_mode = twin_eval_mode

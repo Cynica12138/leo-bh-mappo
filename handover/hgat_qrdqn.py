@@ -21,7 +21,9 @@ from handover.baselines import BaseHandoverPolicy
 from handover.graph import (
     SAT_FEAT_DIM,
     CELL_FEAT_DIM,
+    CELL_FEAT_TREND_DIM,
     COV_EDGE_DIM,
+    COV_EDGE_TREND_DIM,
     SERV_EDGE_DIM,
     COMP_EDGE_DIM,
     CellGraphObs,
@@ -94,15 +96,26 @@ def quantile_huber_loss(
 
 
 class BipartiteEdgeGAT(nn.Module):
-    """Edge-conditioned graph attention from source nodes (B, N_src, D) to target nodes (B, N_dst, D)."""
+    """Single- or multi-head edge-conditioned graph attention from source (B, N_src, D) to target (B, N_dst, D)."""
 
-    def __init__(self, hidden_dim: int, edge_dim: int):
+    def __init__(self, hidden_dim: int, edge_dim: int, num_heads: int = 1):
         super().__init__()
+        assert hidden_dim % max(1, num_heads) == 0, "hidden_dim must be divisible by num_heads"
+        self.hidden_dim = hidden_dim
+        self.num_heads = int(num_heads)
+        self.head_dim = hidden_dim // self.num_heads
+
         self.w_dst = nn.Linear(hidden_dim, hidden_dim, bias=False)
         self.w_src = nn.Linear(hidden_dim, hidden_dim, bias=False)
         self.w_edge = nn.Linear(edge_dim, hidden_dim, bias=False)
         self.w_val = nn.Linear(hidden_dim, hidden_dim, bias=False)
-        self.attn_a = nn.Linear(hidden_dim, 1, bias=False)
+        if self.num_heads == 1:
+            # Exact parameter layout for V1 checkpoint backward compatibility
+            self.attn_a = nn.Linear(hidden_dim, 1, bias=False)
+        else:
+            self.attn_vec = nn.Parameter(torch.empty(self.num_heads, self.head_dim))
+            nn.init.xavier_uniform_(self.attn_vec)
+            self.w_out = nn.Linear(hidden_dim, hidden_dim, bias=False)
 
     def forward(
         self,
@@ -118,31 +131,52 @@ class BipartiteEdgeGAT(nn.Module):
             edge_feat: (B, N_dst, N_src, E)
             edge_mask: (B, N_dst, N_src) {0, 1}
         """
-        q = self.w_dst(h_dst).unsqueeze(2)          # (B, N_dst, 1, D)
-        k = self.w_src(h_src).unsqueeze(1)          # (B, 1, N_src, D)
-        e = self.w_edge(edge_feat)                  # (B, N_dst, N_src, D)
-        logits = self.attn_a(F.leaky_relu(q + k + e, negative_slope=0.2)).squeeze(-1)  # (B, N_dst, N_src)
-        has_edge = edge_mask > 0.5
-        any_edge = has_edge.any(dim=-1, keepdim=True)
+        if self.num_heads == 1:
+            q = self.w_dst(h_dst).unsqueeze(2)          # (B, N_dst, 1, D)
+            k = self.w_src(h_src).unsqueeze(1)          # (B, 1, N_src, D)
+            e = self.w_edge(edge_feat)                  # (B, N_dst, N_src, D)
+            logits = self.attn_a(F.leaky_relu(q + k + e, negative_slope=0.2)).squeeze(-1)  # (B, N_dst, N_src)
+            has_edge = edge_mask > 0.5
+            any_edge = has_edge.any(dim=-1, keepdim=True)
+            logits = logits.masked_fill(~has_edge, -1e9)
+            attn = F.softmax(logits, dim=-1) * has_edge.to(logits.dtype)
+            attn = torch.where(any_edge, attn, torch.zeros_like(attn))
+            v = self.w_val(h_src)                       # (B, N_src, D)
+            return torch.bmm(attn, v)                   # (B, N_dst, D)
+
+        B, N_dst, D = h_dst.shape
+        N_src = h_src.shape[1]
+        H, dh = self.num_heads, self.head_dim
+
+        q = self.w_dst(h_dst).view(B, N_dst, H, dh).permute(0, 2, 1, 3).unsqueeze(3)  # (B, H, N_dst, 1, dh)
+        k = self.w_src(h_src).view(B, N_src, H, dh).permute(0, 2, 1, 3).unsqueeze(2)  # (B, H, 1, N_src, dh)
+        e = self.w_edge(edge_feat).view(B, N_dst, N_src, H, dh).permute(0, 3, 1, 2, 4)  # (B, H, N_dst, N_src, dh)
+        act = F.leaky_relu(q + k + e, negative_slope=0.2)
+        logits = (act * self.attn_vec.view(1, H, 1, 1, dh)).sum(dim=-1)               # (B, H, N_dst, N_src)
+
+        has_edge = (edge_mask > 0.5).unsqueeze(1)                                     # (B, 1, N_dst, N_src)
+        any_edge = has_edge.any(dim=-1, keepdim=True)                                 # (B, 1, N_dst, 1)
         logits = logits.masked_fill(~has_edge, -1e9)
         attn = F.softmax(logits, dim=-1) * has_edge.to(logits.dtype)
-        attn = torch.where(any_edge, attn, torch.zeros_like(attn))
-        v = self.w_val(h_src)                       # (B, N_src, D)
-        return torch.bmm(attn, v)                   # (B, N_dst, D)
+        attn = torch.where(any_edge, attn, torch.zeros_like(attn))                    # (B, H, N_dst, N_src)
+
+        v = self.w_val(h_src).view(B, N_src, H, dh).permute(0, 2, 1, 3)               # (B, H, N_src, dh)
+        agg = torch.matmul(attn, v).permute(0, 2, 1, 3).contiguous().view(B, N_dst, D)
+        return self.w_out(agg)
 
 
 class HGATLayer(nn.Module):
     """Single multi-relation heterogeneous GAT layer over Coverage, Service, and Competition subgraphs."""
 
-    def __init__(self, hidden_dim: int):
+    def __init__(self, hidden_dim: int, cov_edge_dim: int = COV_EDGE_DIM, num_heads: int = 1):
         super().__init__()
         # Messages into cell nodes
-        self.cov_s2c = BipartiteEdgeGAT(hidden_dim, COV_EDGE_DIM)
-        self.serv_s2c = BipartiteEdgeGAT(hidden_dim, SERV_EDGE_DIM)
-        self.comp_c2c = BipartiteEdgeGAT(hidden_dim, COMP_EDGE_DIM)
+        self.cov_s2c = BipartiteEdgeGAT(hidden_dim, cov_edge_dim, num_heads=num_heads)
+        self.serv_s2c = BipartiteEdgeGAT(hidden_dim, SERV_EDGE_DIM, num_heads=num_heads)
+        self.comp_c2c = BipartiteEdgeGAT(hidden_dim, COMP_EDGE_DIM, num_heads=num_heads)
         # Messages into satellite nodes
-        self.cov_c2s = BipartiteEdgeGAT(hidden_dim, COV_EDGE_DIM)
-        self.serv_c2s = BipartiteEdgeGAT(hidden_dim, SERV_EDGE_DIM)
+        self.cov_c2s = BipartiteEdgeGAT(hidden_dim, cov_edge_dim, num_heads=num_heads)
+        self.serv_c2s = BipartiteEdgeGAT(hidden_dim, SERV_EDGE_DIM, num_heads=num_heads)
 
         self.norm_cell = nn.LayerNorm(hidden_dim)
         self.norm_sat = nn.LayerNorm(hidden_dim)
@@ -187,6 +221,8 @@ class TRAHGDRLNet(nn.Module):
         distributional: bool = True,
         twin: bool = False,
         dueling: bool = False,
+        num_heads: int = 1,
+        use_trend_feats: bool = False,
     ):
         super().__init__()
         self.hidden_dim = hidden_dim
@@ -195,12 +231,19 @@ class TRAHGDRLNet(nn.Module):
         self.num_quantiles = num_quantiles if distributional else 1
         self.twin = twin
         self.dueling = dueling
+        self.num_heads = int(num_heads)
+        self.use_trend_feats = bool(use_trend_feats)
+
+        cell_dim = CELL_FEAT_TREND_DIM if self.use_trend_feats else CELL_FEAT_DIM
+        cov_dim = COV_EDGE_TREND_DIM if self.use_trend_feats else COV_EDGE_DIM
 
         self.sat_enc = nn.Sequential(nn.Linear(SAT_FEAT_DIM, hidden_dim), nn.LayerNorm(hidden_dim), nn.ReLU())
-        self.cell_enc = nn.Sequential(nn.Linear(CELL_FEAT_DIM, hidden_dim), nn.LayerNorm(hidden_dim), nn.ReLU())
+        self.cell_enc = nn.Sequential(nn.Linear(cell_dim, hidden_dim), nn.LayerNorm(hidden_dim), nn.ReLU())
 
         if use_hgat:
-            self.layers = nn.ModuleList([HGATLayer(hidden_dim) for _ in range(num_layers)])
+            self.layers = nn.ModuleList(
+                [HGATLayer(hidden_dim, cov_edge_dim=cov_dim, num_heads=self.num_heads) for _ in range(num_layers)]
+            )
         else:
             # Flat MLP baseline (Cell-RL / w/o HGAT): aggregates local context without heterogeneous attention
             self.layers = nn.ModuleList()
@@ -211,7 +254,7 @@ class TRAHGDRLNet(nn.Module):
             )
 
         # Shared permutation-equivariant scoring head for every candidate action (and Stay)
-        head_in = hidden_dim * 2 + COV_EDGE_DIM + SERV_EDGE_DIM + 1
+        head_in = hidden_dim * 2 + cov_dim + SERV_EDGE_DIM + 1
 
         def _make_head():
             return nn.Sequential(
@@ -310,6 +353,8 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         traffic_aware: bool = True,
         twin: bool = False,
         dueling: bool = False,
+        num_heads: int = 1,
+        use_trend_feats: bool = False,
         hysteretic_beta: float | None = None,
         qr_loss_mode: str = "mean_both",
         twin_eval_mode: str = "min",
@@ -324,6 +369,8 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         self.traffic_aware = traffic_aware
         self.twin = twin
         self.dueling = dueling
+        self.num_heads = int(num_heads)
+        self.use_trend_feats = bool(use_trend_feats)
         self.hysteretic_beta = hysteretic_beta
         self.qr_loss_mode = qr_loss_mode
         self.twin_eval_mode = twin_eval_mode
@@ -341,6 +388,8 @@ class DRLHandoverAgent(BaseHandoverPolicy):
             distributional=distributional,
             twin=twin,
             dueling=dueling,
+            num_heads=self.num_heads,
+            use_trend_feats=self.use_trend_feats,
         ).to(self.device)
         self.target_net = copy.deepcopy(self.net).to(self.device)
         self.target_net.eval()
@@ -400,7 +449,9 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         if len(trig_cells) == 0:
             return trig_cells, [], np.zeros((0, 1 + self.cfg.C_MAX), dtype=np.float32)
 
-        obs_list = build_cell_graph_obs_batch(trig_cells, out, env, traffic_aware=self.traffic_aware)
+        obs_list = build_cell_graph_obs_batch(
+            trig_cells, out, env, traffic_aware=self.traffic_aware, use_trend_feats=self.use_trend_feats
+        )
         batch_t = self._to_tensors(collate_cell_graphs(obs_list))
         self.net.eval()
         q1, q2 = self.net(batch_t)
@@ -541,6 +592,8 @@ class DRLHandoverAgent(BaseHandoverPolicy):
             "traffic_aware": self.traffic_aware,
             "twin": self.twin,
             "dueling": self.dueling,
+            "num_heads": self.num_heads,
+            "use_trend_feats": self.use_trend_feats,
             "hysteretic_beta": self.hysteretic_beta,
             "qr_loss_mode": self.qr_loss_mode,
             "cvar_blend": self.cvar_blend,

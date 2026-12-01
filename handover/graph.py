@@ -9,7 +9,9 @@ from handover.dynamic_env import DynamicLEOHandoverEnv, EnvStepOutput
 
 SAT_FEAT_DIM = 7
 CELL_FEAT_DIM = 7
+CELL_FEAT_TREND_DIM = 8
 COV_EDGE_DIM = 8
+COV_EDGE_TREND_DIM = 9
 SERV_EDGE_DIM = 3
 COMP_EDGE_DIM = 2
 
@@ -72,6 +74,7 @@ def build_cell_graph_obs_batch(
     out: EnvStepOutput,
     env: DynamicLEOHandoverEnv,
     traffic_aware: bool = True,
+    use_trend_feats: bool = False,
 ) -> list[CellGraphObs]:
     """Vectorized step-shared builder producing CellGraphObs for all requested cells at once."""
     if len(cell_ids) == 0:
@@ -85,6 +88,8 @@ def build_cell_graph_obs_batch(
     n_cells_loc = 1 + m_nbr
     n_act, m_cnt = snap.V_geo.shape
     half_pi = math.pi / 2.0
+    cell_dim = CELL_FEAT_TREND_DIM if use_trend_feats else CELL_FEAT_DIM
+    cov_dim = COV_EDGE_TREND_DIM if use_trend_feats else COV_EDGE_DIM
     assert env.traffic is not None
 
     # --- Precompute step-level matrices ONCE across all M=144 cells ---
@@ -120,8 +125,8 @@ def build_cell_graph_obs_batch(
     # Neighbor selection priority weight per cell (M,)
     nbr_w = (1.0 + 1.5 * trig.i_trig.astype(np.float32) + (tot_bps_norm if traffic_aware else 0.0))
 
-    # Precompute global cell node feature table (M, 7) (col 6 is_self filled per query)
-    all_cell_feat = np.zeros((m_cnt, CELL_FEAT_DIM), dtype=np.float32)
+    # Precompute global cell node feature table (M, cell_dim) (col 6 is_self filled per query)
+    all_cell_feat = np.zeros((m_cnt, cell_dim), dtype=np.float32)
     cur_rvt_all = np.zeros(m_cnt, dtype=np.float32)
     vc_idx = np.flatnonzero(cur_cell_local >= 0)
     if len(vc_idx) > 0:
@@ -133,9 +138,12 @@ def build_cell_graph_obs_batch(
         all_cell_feat[:, 1] = tot_bps_norm
         all_cell_feat[:, 2] = env.traffic.cell_rt_frac.astype(np.float32)
         all_cell_feat[:, 3] = env.cell_rt_urg.astype(np.float32)
+        if use_trend_feats:
+            urg_tr = out.rt_urg_trend if out.rt_urg_trend is not None else env.cell_rt_urg_trend
+            all_cell_feat[:, 7] = np.clip(urg_tr.astype(np.float32) * 2.5, -1.5, 1.5)
 
-    # Precompute global edge feature tables (N_act, M, 8) and per-cell service features (M, 3)
-    cov_table = np.zeros((n_act, m_cnt, COV_EDGE_DIM), dtype=np.float32)
+    # Precompute global edge feature tables (N_act, M, cov_dim) and per-cell service features (M, 3)
+    cov_table = np.zeros((n_act, m_cnt, cov_dim), dtype=np.float32)
     if n_act > 0:
         cov_table[:, :, 0] = np.clip(snap.rvt_s / 150.0, 0.0, 1.5)
         cov_table[:, :, 1] = snap.elev_rad / half_pi
@@ -157,6 +165,10 @@ def build_cell_graph_obs_batch(
             cov_table[:, :, 7] = (hard_headroom & soft_headroom).astype(np.float32)
         else:
             cov_table[:, :, 7] = hard_headroom.astype(np.float32)
+        if use_trend_feats:
+            s_tr = out.sinr_trend_db if out.sinr_trend_db is not None else env.sinr_trend_db
+            if s_tr is not None and s_tr.shape == (n_act, m_cnt):
+                cov_table[:, :, 8] = np.clip(s_tr.astype(np.float32) / 3.0, -1.5, 1.5)
 
     serv_cell_feat = np.zeros((m_cnt, SERV_EDGE_DIM), dtype=np.float32)
     serv_cell_feat[:, 0] = np.minimum(trig.dwell_s.astype(np.float32) / 60.0, 2.0)
@@ -211,15 +223,15 @@ def build_cell_graph_obs_batch(
                 x_sat[valid_c, 4] = sat_zeta_norm[c_sats_v]
                 x_sat[valid_c, 6] = sat_rt_share[c_sats_v]
 
-        # Cell node features (1 + M_nbr, 7)
-        x_cell = np.zeros((n_cells_loc, CELL_FEAT_DIM), dtype=np.float32)
+        # Cell node features (1 + M_nbr, cell_dim)
+        x_cell = np.zeros((n_cells_loc, cell_dim), dtype=np.float32)
         cell_mask = np.zeros(n_cells_loc, dtype=np.float32)
         cell_mask[:k_loc] = 1.0
         x_cell[:k_loc] = all_cell_feat[nbr_arr]
         x_cell[0, 6] = 1.0
 
         # Directed edge feature tensors via pure NumPy fancy indexing
-        e_cov = np.zeros((c_max, n_cells_loc, COV_EDGE_DIM), dtype=np.float32)
+        e_cov = np.zeros((c_max, n_cells_loc, cov_dim), dtype=np.float32)
         m_cov = np.zeros((c_max, n_cells_loc), dtype=np.float32)
         e_serv = np.zeros((c_max, n_cells_loc, SERV_EDGE_DIM), dtype=np.float32)
         m_serv = np.zeros((c_max, n_cells_loc), dtype=np.float32)
@@ -297,9 +309,12 @@ def build_cell_graph_obs(
     out: EnvStepOutput,
     env: DynamicLEOHandoverEnv,
     traffic_aware: bool = True,
+    use_trend_feats: bool = False,
 ) -> CellGraphObs:
     """Single-cell convenience wrapper around build_cell_graph_obs_batch."""
-    return build_cell_graph_obs_batch([cell_id], out, env, traffic_aware=traffic_aware)[0]
+    return build_cell_graph_obs_batch(
+        [cell_id], out, env, traffic_aware=traffic_aware, use_trend_feats=use_trend_feats
+    )[0]
 
 
 def collate_cell_graphs(obs_list: list[CellGraphObs]) -> dict[str, np.ndarray]:
