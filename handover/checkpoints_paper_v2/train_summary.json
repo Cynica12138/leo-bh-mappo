@@ -1,0 +1,52 @@
+{
+  "cell_rl": {
+    "best_val_ret": -11.126745175862197,
+    "ckpt_path": "handover/checkpoints_paper_v2/cell_rl.pt",
+    "episodes": 600
+  },
+  "hyst_madqn": {
+    "best_val_ret": -8.585601229169697,
+    "ckpt_path": "handover/checkpoints_paper_v2/hyst_madqn.pt",
+    "episodes": 600
+  },
+  "ma_hgdqn": {
+    "best_val_ret": -9.517542501147773,
+    "ckpt_path": "handover/checkpoints_paper_v2/ma_hgdqn.pt",
+    "episodes": 600
+  },
+  "mappo_ho": {
+    "best_val_ret": -12.154427056513669,
+    "ckpt_path": "handover/checkpoints_paper_v2/mappo_ho.pt",
+    "episodes": 600
+  },
+  "tra_hgdrl": {
+    "best_val_ret": 5.269823629527309,
+    "ckpt_path": "handover/checkpoints_paper_v2/tra_hgdrl.pt",
+    "episodes": 600
+  },
+  "wo_distrl": {
+    "best_val_ret": 5.620568289741641,
+    "ckpt_path": "handover/checkpoints_paper_v2/wo_distrl.pt",
+    "episodes": 600
+  },
+  "wo_hgat": {
+    "best_val_ret": 4.721551611084578,
+    "ckpt_path": "handover/checkpoints_paper_v2/wo_hgat.pt",
+    "episodes": 600
+  },
+  "wo_risk": {
+    "best_val_ret": 5.542899990876322,
+    "ckpt_path": "handover/checkpoints_paper_v2/wo_risk.pt",
+    "episodes": 600
+  },
+  "wo_traffic": {
+    "best_val_ret": -27.07143798760808,
+    "ckpt_path": "handover/checkpoints_paper_v2/wo_traffic.pt",
+    "episodes": 600
+  },
+  "wo_trigger": {
+    "best_val_ret": -133.2519405948446,
+    "ckpt_path": "handover/checkpoints_paper_v2/wo_trigger.pt",
+    "episodes": 600
+  }
+}
