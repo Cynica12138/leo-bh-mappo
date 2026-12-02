@@ -30,7 +30,7 @@
           "mean_sat_rho": 1.097240187556099,
           "rejected_proactive": 8728.333333333334,
           "rejected_mandatory": 6448.0,
-          "decision_ms_per_step": 0.08522464000887137
+          "decision_ms_per_step": 0.08049126991762832
         },
         "ci95": {
           "total_handovers": 50.59432906298228,
@@ -48,7 +48,7 @@
           "mean_sat_rho": 0.013868528924167938,
           "rejected_proactive": 164.15056882156836,
           "rejected_mandatory": 663.6937402145662,
-          "decision_ms_per_step": 0.0025721091581829766
+          "decision_ms_per_step": 0.002857955530512451
         },
         "seeds": [
           1001,
@@ -72,7 +72,7 @@
             "mean_sat_rho": 1.1051593605369392,
             "rejected_proactive": 8567.0,
             "rejected_mandatory": 7033.0,
-            "decision_ms_per_step": 0.0869424866762832
+            "decision_ms_per_step": 0.08201410142646637
           },
           {
             "total_handovers": 1776.0,
@@ -90,7 +90,7 @@
             "mean_sat_rho": 1.083123583049086,
             "rejected_proactive": 8770.0,
             "rejected_mandatory": 5860.0,
-            "decision_ms_per_step": 0.08264724332851377
+            "decision_ms_per_step": 0.07757596002193168
           },
           {
             "total_handovers": 1739.0,
@@ -108,7 +108,7 @@
             "mean_sat_rho": 1.103437619082272,
             "rejected_proactive": 8848.0,
             "rejected_mandatory": 6451.0,
-            "decision_ms_per_step": 0.08608419002181715
+            "decision_ms_per_step": 0.0818837483044869
           }
         ]
       },
@@ -129,7 +129,7 @@
           "mean_sat_rho": 1.1183945032825389,
           "rejected_proactive": 2082.6666666666665,
           "rejected_mandatory": 2866.6666666666665,
-          "decision_ms_per_step": 2.129127154998464
+          "decision_ms_per_step": 2.0421349111024436
         },
         "ci95": {
           "total_handovers": 71.21333333333334,
@@ -147,7 +147,7 @@
           "mean_sat_rho": 0.025941302899171702,
           "rejected_proactive": 67.38841179642421,
           "rejected_mandatory": 426.3534398177696,
-          "decision_ms_per_step": 0.028147398464370758
+          "decision_ms_per_step": 0.03259020633219667
         },
         "seeds": [
           1001,
@@ -171,7 +171,7 @@
             "mean_sat_rho": 1.1289097783646418,
             "rejected_proactive": 2092.0,
             "rejected_mandatory": 2831.0,
-            "decision_ms_per_step": 2.1098449899894454
+            "decision_ms_per_step": 2.012329031507155
           },
           {
             "total_handovers": 2803.0,
@@ -189,7 +189,7 @@
             "mean_sat_rho": 1.0920989025315728,
             "rejected_proactive": 2019.0,
             "rejected_mandatory": 2509.0,
-            "decision_ms_per_step": 2.1572034333515453
+            "decision_ms_per_step": 2.0698106351483148
           },
           {
             "total_handovers": 2708.0,
@@ -207,7 +207,7 @@
             "mean_sat_rho": 1.1341748289514022,
             "rejected_proactive": 2137.0,
             "rejected_mandatory": 3260.0,
-            "decision_ms_per_step": 2.1203330416544
+            "decision_ms_per_step": 2.0442650666518603
           }
         ]
       },
@@ -228,7 +228,7 @@
           "mean_sat_rho": 1.1151835237566352,
           "rejected_proactive": 497.3333333333333,
           "rejected_mandatory": 3464.3333333333335,
-          "decision_ms_per_step": 0.21018222389658248
+          "decision_ms_per_step": 0.19671675823903775
         },
         "ci95": {
           "total_handovers": 113.770079253437,
@@ -246,7 +246,7 @@
           "mean_sat_rho": 0.01059586120327231,
           "rejected_proactive": 87.94798563797684,
           "rejected_mandatory": 461.4795384894595,
-          "decision_ms_per_step": 0.01202321694129629
+          "decision_ms_per_step": 0.01125233790667113
         },
         "seeds": [
           1001,
@@ -270,7 +270,7 @@
             "mean_sat_rho": 1.1249804697258583,
             "rejected_proactive": 441.0,
             "rejected_mandatory": 3741.0,
-            "decision_ms_per_step": 0.21595069167839634
+            "decision_ms_per_step": 0.2018727866864841
           },
           {
             "total_handovers": 1880.0,
@@ -288,7 +288,7 @@
             "mean_sat_rho": 1.1063238552358277,
             "rejected_proactive": 465.0,
             "rejected_mandatory": 2996.0,
-            "decision_ms_per_step": 0.19792076832800376
+            "decision_ms_per_step": 0.18525401651762272
           },
           {
             "total_handovers": 1872.0,
@@ -306,7 +306,7 @@
             "mean_sat_rho": 1.11424624630822,
             "rejected_proactive": 586.0,
             "rejected_mandatory": 3656.0,
-            "decision_ms_per_step": 0.21667521168334739
+            "decision_ms_per_step": 0.20302347151300637
           }
         ]
       },
@@ -327,7 +327,7 @@
           "mean_sat_rho": 1.1213148089351064,
           "rejected_proactive": 629.0,
           "rejected_mandatory": 4078.3333333333335,
-          "decision_ms_per_step": 0.3019815799957036
+          "decision_ms_per_step": 0.2907435233767804
         },
         "ci95": {
           "total_handovers": 52.60449156995373,
@@ -345,7 +345,7 @@
           "mean_sat_rho": 0.020545597024379424,
           "rejected_proactive": 267.10948267205595,
           "rejected_mandatory": 353.4098556130608,
-          "decision_ms_per_step": 0.00940241655274719
+          "decision_ms_per_step": 0.00711631002200043
         },
         "seeds": [
           1001,
@@ -369,7 +369,7 @@
             "mean_sat_rho": 1.1389026243215579,
             "rejected_proactive": 806.0,
             "rejected_mandatory": 4336.0,
-            "decision_ms_per_step": 0.3043843733121321
+            "decision_ms_per_step": 0.2943515383230988
           },
           {
             "total_handovers": 1860.0,
@@ -387,7 +387,7 @@
             "mean_sat_rho": 1.1026392679359314,
             "rejected_proactive": 361.0,
             "rejected_mandatory": 3731.0,
-            "decision_ms_per_step": 0.2927360600127334
+            "decision_ms_per_step": 0.2834820299782829
           },
           {
             "total_handovers": 1922.0,
@@ -405,7 +405,7 @@
             "mean_sat_rho": 1.12240253454783,
             "rejected_proactive": 720.0,
             "rejected_mandatory": 4168.0,
-            "decision_ms_per_step": 0.30882430666224536
+            "decision_ms_per_step": 0.2943970018289595
           }
         ]
       },
@@ -426,7 +426,7 @@
           "mean_sat_rho": 1.12610943764003,
           "rejected_proactive": 16.666666666666668,
           "rejected_mandatory": 60.666666666666664,
-          "decision_ms_per_step": 1.163064613874667
+          "decision_ms_per_step": 1.1035268723248413
         },
         "ci95": {
           "total_handovers": 133.48321109579453,
@@ -444,7 +444,7 @@
           "mean_sat_rho": 0.023383438887542976,
           "rejected_proactive": 6.232402782590711,
           "rejected_mandatory": 16.333333333333332,
-          "decision_ms_per_step": 0.03236679470269108
+          "decision_ms_per_step": 0.023097399930115912
         },
         "seeds": [
           1001,
@@ -468,7 +468,7 @@
             "mean_sat_rho": 1.1227254347871891,
             "rejected_proactive": 23.0,
             "rejected_mandatory": 69.0,
-            "decision_ms_per_step": 1.190130144993115
+            "decision_ms_per_step": 1.1002183416106466
           },
           {
             "total_handovers": 2646.0,
@@ -486,7 +486,7 @@
             "mean_sat_rho": 1.1073463803700896,
             "rejected_proactive": 13.0,
             "rejected_mandatory": 69.0,
-            "decision_ms_per_step": 1.1331398766363538
+            "decision_ms_per_step": 1.0849720901993958
           },
           {
             "total_handovers": 2828.0,
@@ -504,7 +504,7 @@
             "mean_sat_rho": 1.1482564977628114,
             "rejected_proactive": 14.0,
             "rejected_mandatory": 44.0,
-            "decision_ms_per_step": 1.165923819994532
+            "decision_ms_per_step": 1.1253901851644816
           }
         ]
       },
@@ -525,7 +525,7 @@
           "mean_sat_rho": 1.138188143411445,
           "rejected_proactive": 3403.3333333333335,
           "rejected_mandatory": 4011.0,
-          "decision_ms_per_step": 1.5104231783349558
+          "decision_ms_per_step": 1.4354047338363471
         },
         "ci95": {
           "total_handovers": 73.39175733312595,
@@ -543,7 +543,7 @@
           "mean_sat_rho": 0.008090778082987473,
           "rejected_proactive": 642.8365093690446,
           "rejected_mandatory": 690.4960663175426,
-          "decision_ms_per_step": 0.08428605478034382
+          "decision_ms_per_step": 0.07417820229514946
         },
         "seeds": [
           1001,
@@ -567,7 +567,7 @@
             "mean_sat_rho": 1.1410860020489384,
             "rejected_proactive": 2795.0,
             "rejected_mandatory": 4598.0,
-            "decision_ms_per_step": 1.5739959966746635
+            "decision_ms_per_step": 1.4870252833740476
           },
           {
             "total_handovers": 2417.0,
@@ -585,7 +585,7 @@
             "mean_sat_rho": 1.130044314870328,
             "rejected_proactive": 3495.0,
             "rejected_mandatory": 3380.0,
-            "decision_ms_per_step": 1.4284703500015894
+            "decision_ms_per_step": 1.3616522730808356
           },
           {
             "total_handovers": 2427.0,
@@ -603,7 +603,7 @@
             "mean_sat_rho": 1.1434341133150683,
             "rejected_proactive": 3920.0,
             "rejected_mandatory": 4055.0,
-            "decision_ms_per_step": 1.5288031883286142
+            "decision_ms_per_step": 1.4575366450541576
           }
         ]
       },
@@ -624,7 +624,7 @@
           "mean_sat_rho": 1.1280157783121265,
           "rejected_proactive": 186.33333333333334,
           "rejected_mandatory": 3218.3333333333335,
-          "decision_ms_per_step": 1.3847832027699445
+          "decision_ms_per_step": 1.3272341761047655
         },
         "ci95": {
           "total_handovers": 36.89453798780157,
@@ -642,7 +642,7 @@
           "mean_sat_rho": 0.012258986608193564,
           "rejected_proactive": 40.01366655420509,
           "rejected_mandatory": 614.4345573325483,
-          "decision_ms_per_step": 0.06040502105531053
+          "decision_ms_per_step": 0.05275407735014768
         },
         "seeds": [
           1001,
@@ -666,7 +666,7 @@
             "mean_sat_rho": 1.13580023212845,
             "rejected_proactive": 146.0,
             "rejected_mandatory": 3840.0,
-            "decision_ms_per_step": 1.4376277116601461
+            "decision_ms_per_step": 1.3744353000583942
           },
           {
             "total_handovers": 2203.0,
@@ -684,7 +684,7 @@
             "mean_sat_rho": 1.1156435036558858,
             "rejected_proactive": 201.0,
             "rejected_mandatory": 2837.0,
-            "decision_ms_per_step": 1.3308835933382095
+            "decision_ms_per_step": 1.281220495038724
           },
           {
             "total_handovers": 2166.0,
@@ -702,7 +702,7 @@
             "mean_sat_rho": 1.132603599152044,
             "rejected_proactive": 212.0,
             "rejected_mandatory": 2978.0,
-            "decision_ms_per_step": 1.385838303311478
+            "decision_ms_per_step": 1.3260467332171781
           }
         ]
       },
@@ -723,7 +723,7 @@
           "mean_sat_rho": 1.1298917325112912,
           "rejected_proactive": 757.3333333333334,
           "rejected_mandatory": 2662.6666666666665,
-          "decision_ms_per_step": 1.3618789866687724
+          "decision_ms_per_step": 1.3029287549903124
         },
         "ci95": {
           "total_handovers": 152.0330671634007,
@@ -741,7 +741,7 @@
           "mean_sat_rho": 0.010707886514960869,
           "rejected_proactive": 193.47603790765527,
           "rejected_mandatory": 588.3672038597815,
-          "decision_ms_per_step": 0.044883061169584564
+          "decision_ms_per_step": 0.04777991779606644
         },
         "seeds": [
           1001,
@@ -765,7 +765,7 @@
             "mean_sat_rho": 1.134821654319006,
             "rejected_proactive": 907.0,
             "rejected_mandatory": 3246.0,
-            "decision_ms_per_step": 1.392985901644958
+            "decision_ms_per_step": 1.336635925072187
           },
           {
             "total_handovers": 2829.0,
@@ -783,7 +783,7 @@
             "mean_sat_rho": 1.1189821396618176,
             "rejected_proactive": 794.0,
             "rejected_mandatory": 2248.0,
-            "decision_ms_per_step": 1.3172148083503998
+            "decision_ms_per_step": 1.255568468053146
           },
           {
             "total_handovers": 2564.0,
@@ -801,7 +801,7 @@
             "mean_sat_rho": 1.1358714035530495,
             "rejected_proactive": 571.0,
             "rejected_mandatory": 2494.0,
-            "decision_ms_per_step": 1.375436250010959
+            "decision_ms_per_step": 1.3165818718456042
           }
         ]
       },
@@ -822,7 +822,7 @@
           "mean_sat_rho": 1.1321492529414943,
           "rejected_proactive": 680.3333333333334,
           "rejected_mandatory": 3289.3333333333335,
-          "decision_ms_per_step": 1.429540989449581
+          "decision_ms_per_step": 1.370395779485989
         },
         "ci95": {
           "total_handovers": 21.05923497608063,
@@ -840,7 +840,7 @@
           "mean_sat_rho": 0.02172659090981426,
           "rejected_proactive": 209.7545973539343,
           "rejected_mandatory": 700.9846523601244,
-          "decision_ms_per_step": 0.06234724318221855
+          "decision_ms_per_step": 0.053971145718477165
         },
         "seeds": [
           1001,
@@ -864,7 +864,7 @@
             "mean_sat_rho": 1.1362924502152727,
             "rejected_proactive": 772.0,
             "rejected_mandatory": 3949.0,
-            "decision_ms_per_step": 1.4756790999930065
+            "decision_ms_per_step": 1.4087354216583965
           },
           {
             "total_handovers": 2259.0,
@@ -882,7 +882,7 @@
             "mean_sat_rho": 1.1112161378279377,
             "rejected_proactive": 802.0,
             "rejected_mandatory": 2720.0,
-            "decision_ms_per_step": 1.3685371266698592
+            "decision_ms_per_step": 1.3169871333714884
           },
           {
             "total_handovers": 2237.0,
@@ -900,7 +900,7 @@
             "mean_sat_rho": 1.148939170781272,
             "rejected_proactive": 467.0,
             "rejected_mandatory": 3199.0,
-            "decision_ms_per_step": 1.4444067416858768
+            "decision_ms_per_step": 1.3854647834280815
           }
         ]
       },
@@ -921,7 +921,7 @@
           "mean_sat_rho": 1.1409391815593761,
           "rejected_proactive": 764.6666666666666,
           "rejected_mandatory": 2639.0,
-          "decision_ms_per_step": 2.7691967694434223
+          "decision_ms_per_step": 2.66400559166262
         },
         "ci95": {
           "total_handovers": 43.00601094937518,
@@ -939,7 +939,7 @@
           "mean_sat_rho": 0.017354768675706372,
           "rejected_proactive": 253.20270281162308,
           "rejected_mandatory": 372.5512675234556,
-          "decision_ms_per_step": 0.07099736011366747
+          "decision_ms_per_step": 0.05697654796454047
         },
         "seeds": [
           1001,
@@ -963,7 +963,7 @@
             "mean_sat_rho": 1.1416545750496567,
             "rejected_proactive": 535.0,
             "rejected_mandatory": 2961.0,
-            "decision_ms_per_step": 2.796608414992079
+            "decision_ms_per_step": 2.6909026800543265
           },
           {
             "total_handovers": 2481.0,
@@ -981,7 +981,7 @@
             "mean_sat_rho": 1.1252576054525596,
             "rejected_proactive": 982.0,
             "rejected_mandatory": 2303.0,
-            "decision_ms_per_step": 2.6974151383304465
+            "decision_ms_per_step": 2.6059190966528454
           },
           {
             "total_handovers": 2410.0,
@@ -999,46 +999,46 @@
             "mean_sat_rho": 1.1559053641759118,
             "rejected_proactive": 777.0,
             "rejected_mandatory": 2653.0,
-            "decision_ms_per_step": 2.8135667550077414
+            "decision_ms_per_step": 2.6951949982806886
           }
         ]
       },
       "TRA-HGDRL": {
         "mean": {
-          "total_handovers": 2496.6666666666665,
-          "ping_pong_rate": 0.09433374268710733,
-          "outage_rate": 0.000783179012345679,
-          "total_outage_cell_steps": 67.66666666666667,
-          "rt_drop_rate": 0.19287054753647803,
-          "rt_drop_cell_p95": 0.27285287144947495,
-          "rt_drop_cell_cvar05": 0.4189705645432807,
-          "rt_drop_step_cvar10": 0.2743878624484872,
-          "rt_delivered_delay_ms": 25.88027119392649,
-          "effective_tput_mbps": 18.17208969388881,
-          "load_variance": 0.9412685341402192,
-          "jain_fairness": 0.581304634501465,
-          "mean_sat_rho": 1.1243292001056284,
-          "rejected_proactive": 6.0,
-          "rejected_mandatory": 30.0,
-          "decision_ms_per_step": 3.6249759533358077
+          "total_handovers": 2486.6666666666665,
+          "ping_pong_rate": 0.10153264269799918,
+          "outage_rate": 0.0008101851851851852,
+          "total_outage_cell_steps": 70.0,
+          "rt_drop_rate": 0.192140813004361,
+          "rt_drop_cell_p95": 0.2683346217117077,
+          "rt_drop_cell_cvar05": 0.4163977728626182,
+          "rt_drop_step_cvar10": 0.27285197795373156,
+          "rt_delivered_delay_ms": 25.79435668998109,
+          "effective_tput_mbps": 18.300497540820288,
+          "load_variance": 0.9162565822706337,
+          "jain_fairness": 0.5895333299630313,
+          "mean_sat_rho": 1.1249210054977927,
+          "rejected_proactive": 2.0,
+          "rejected_mandatory": 32.0,
+          "decision_ms_per_step": 4.07572617998489
         },
         "ci95": {
-          "total_handovers": 77.95227713871552,
-          "ping_pong_rate": 0.011682256813490928,
-          "outage_rate": 0.00016165128981406873,
-          "total_outage_cell_steps": 13.96667143993554,
-          "rt_drop_rate": 0.04936339247097596,
-          "rt_drop_cell_p95": 0.11766919517136516,
-          "rt_drop_cell_cvar05": 0.04395678206130111,
-          "rt_drop_step_cvar10": 0.06781101071653063,
-          "rt_delivered_delay_ms": 3.3293256418172,
-          "effective_tput_mbps": 1.019817486025777,
-          "load_variance": 0.10072340058829507,
-          "jain_fairness": 0.03148033795074168,
-          "mean_sat_rho": 0.010906622596149685,
-          "rejected_proactive": 7.066880499909419,
-          "rejected_mandatory": 40.27947037056636,
-          "decision_ms_per_step": 0.040617488278704185
+          "total_handovers": 67.65392063862802,
+          "ping_pong_rate": 0.013888028611435468,
+          "outage_rate": 0.00023684028654473004,
+          "total_outage_cell_steps": 20.463000757464677,
+          "rt_drop_rate": 0.047672288804060284,
+          "rt_drop_cell_p95": 0.12450483992454565,
+          "rt_drop_cell_cvar05": 0.048249351671263395,
+          "rt_drop_step_cvar10": 0.0673336688105615,
+          "rt_delivered_delay_ms": 3.5175815818065637,
+          "effective_tput_mbps": 1.1027718200095216,
+          "load_variance": 0.10778120890647921,
+          "jain_fairness": 0.03133947493550796,
+          "mean_sat_rho": 0.014537028871328605,
+          "rejected_proactive": 1.1316065276116665,
+          "rejected_mandatory": 36.99851528552644,
+          "decision_ms_per_step": 0.09689241745753656
         },
         "seeds": [
           1001,
@@ -1047,58 +1047,58 @@
         ],
         "cases": [
           {
-            "total_handovers": 2576.0,
-            "ping_pong_rate": 0.09045031055900621,
-            "outage_rate": 0.000625,
-            "total_outage_cell_steps": 54.0,
-            "rt_drop_rate": 0.22553391779601348,
-            "rt_drop_cell_p95": 0.1529896952617223,
-            "rt_drop_cell_cvar05": 0.4097912029303356,
-            "rt_drop_step_cvar10": 0.32652618039590114,
-            "rt_delivered_delay_ms": 22.48385010864931,
-            "effective_tput_mbps": 19.19301057296197,
-            "load_variance": 0.8653607885959282,
-            "jain_fairness": 0.5979979375081469,
-            "mean_sat_rho": 1.128696391367546,
+            "total_handovers": 2555.0,
+            "ping_pong_rate": 0.10880626223091977,
+            "outage_rate": 0.0005902777777777778,
+            "total_outage_cell_steps": 51.0,
+            "rt_drop_rate": 0.22377789774968274,
+            "rt_drop_cell_p95": 0.14144268025100679,
+            "rt_drop_cell_cvar05": 0.40620635849053466,
+            "rt_drop_step_cvar10": 0.325039466838847,
+            "rt_delivered_delay_ms": 22.205499333593337,
+            "effective_tput_mbps": 19.424908889012848,
+            "load_variance": 0.824418463875891,
+            "jain_fairness": 0.6092065160829927,
+            "mean_sat_rho": 1.126321095224302,
             "rejected_proactive": 1.0,
-            "rejected_mandatory": 12.0,
-            "decision_ms_per_step": 3.617858604976997
+            "rejected_mandatory": 20.0,
+            "decision_ms_per_step": 4.1187292449709885
           },
           {
-            "total_handovers": 2462.0,
-            "ping_pong_rate": 0.08651502843216897,
-            "outage_rate": 0.0008217592592592593,
-            "total_outage_cell_steps": 71.0,
-            "rt_drop_rate": 0.20974642111016084,
-            "rt_drop_cell_p95": 0.3266748522014408,
-            "rt_drop_cell_cvar05": 0.4615826861872936,
-            "rt_drop_step_cvar10": 0.287716018280373,
-            "rt_delivered_delay_ms": 27.64429104926272,
-            "effective_tput_mbps": 17.487062207916445,
-            "load_variance": 1.039231986995792,
-            "jain_fairness": 0.5491902393421069,
-            "mean_sat_rho": 1.113280495214009,
-            "rejected_proactive": 13.0,
-            "rejected_mandatory": 71.0,
-            "decision_ms_per_step": 3.5931741750058186
+            "total_handovers": 2461.0,
+            "ping_pong_rate": 0.08736286062576189,
+            "outage_rate": 0.0008333333333333334,
+            "total_outage_cell_steps": 72.0,
+            "rt_drop_rate": 0.20832363354182315,
+            "rt_drop_cell_p95": 0.3263681718501558,
+            "rt_drop_cell_cvar05": 0.4632079111068847,
+            "rt_drop_step_cvar10": 0.2854612495142278,
+            "rt_delivered_delay_ms": 27.53630384366639,
+            "effective_tput_mbps": 17.700066153445047,
+            "load_variance": 1.0145794245038822,
+            "jain_fairness": 0.5578628336646841,
+            "mean_sat_rho": 1.111431947047545,
+            "rejected_proactive": 3.0,
+            "rejected_mandatory": 69.0,
+            "decision_ms_per_step": 3.977124178284915
           },
           {
-            "total_handovers": 2452.0,
-            "ping_pong_rate": 0.10603588907014681,
-            "outage_rate": 0.0009027777777777777,
-            "total_outage_cell_steps": 78.0,
-            "rt_drop_rate": 0.14333130370325975,
-            "rt_drop_cell_p95": 0.3388940668852618,
-            "rt_drop_cell_cvar05": 0.38553780451221287,
-            "rt_drop_step_cvar10": 0.2089213886691873,
-            "rt_delivered_delay_ms": 27.51267242386744,
-            "effective_tput_mbps": 17.83619630078801,
-            "load_variance": 0.9192128268289373,
-            "jain_fairness": 0.5967257266541409,
-            "mean_sat_rho": 1.1310107137353302,
-            "rejected_proactive": 4.0,
+            "total_handovers": 2444.0,
+            "ping_pong_rate": 0.10842880523731588,
+            "outage_rate": 0.0010069444444444444,
+            "total_outage_cell_steps": 87.0,
+            "rt_drop_rate": 0.14432090772157716,
+            "rt_drop_cell_p95": 0.33719301303396054,
+            "rt_drop_cell_cvar05": 0.37977904899043513,
+            "rt_drop_step_cvar10": 0.20805521750811995,
+            "rt_delivered_delay_ms": 27.64126689268354,
+            "effective_tput_mbps": 17.77651758000297,
+            "load_variance": 0.9097718584321276,
+            "jain_fairness": 0.601530640141417,
+            "mean_sat_rho": 1.137009974221531,
+            "rejected_proactive": 2.0,
             "rejected_mandatory": 7.0,
-            "decision_ms_per_step": 3.663895080024607
+            "decision_ms_per_step": 4.131325116698766
           }
         ]
       }
@@ -1121,7 +1121,7 @@
           "mean_sat_rho": 1.1431429307215735,
           "rejected_proactive": 8892.666666666666,
           "rejected_mandatory": 6833.0,
-          "decision_ms_per_step": 0.0871350450142927
+          "decision_ms_per_step": 0.083185146007357
         },
         "ci95": {
           "total_handovers": 63.1101062517812,
@@ -1139,7 +1139,7 @@
           "mean_sat_rho": 0.022452141128649218,
           "rejected_proactive": 94.57775730993932,
           "rejected_mandatory": 600.3820521412457,
-          "decision_ms_per_step": 0.004222289209167377
+          "decision_ms_per_step": 0.002868372198661639
         },
         "seeds": [
           1001,
@@ -1163,7 +1163,7 @@
             "mean_sat_rho": 1.1524330543500865,
             "rejected_proactive": 8970.0,
             "rejected_mandatory": 7368.0,
-            "decision_ms_per_step": 0.0912100016845822
+            "decision_ms_per_step": 0.08543366803981674
           },
           {
             "total_handovers": 1787.0,
@@ -1181,7 +1181,7 @@
             "mean_sat_rho": 1.1203613521677473,
             "rejected_proactive": 8804.0,
             "rejected_mandatory": 6307.0,
-            "decision_ms_per_step": 0.08388589168589533
+            "decision_ms_per_step": 0.0804381666239351
           },
           {
             "total_handovers": 1753.0,
@@ -1199,7 +1199,7 @@
             "mean_sat_rho": 1.1566343856468864,
             "rejected_proactive": 8904.0,
             "rejected_mandatory": 6824.0,
-            "decision_ms_per_step": 0.08630924167240057
+            "decision_ms_per_step": 0.08368360335831919
           }
         ]
       },
@@ -1220,7 +1220,7 @@
           "mean_sat_rho": 1.193292098484263,
           "rejected_proactive": 2133.3333333333335,
           "rejected_mandatory": 3025.0,
-          "decision_ms_per_step": 2.1076297411061913
+          "decision_ms_per_step": 2.030270828359385
         },
         "ci95": {
           "total_handovers": 79.56999211037062,
@@ -1238,7 +1238,7 @@
           "mean_sat_rho": 0.023463502333728913,
           "rejected_proactive": 69.87002154795081,
           "rejected_mandatory": 720.772067531292,
-          "decision_ms_per_step": 0.01546861175084034
+          "decision_ms_per_step": 0.03267988909821551
         },
         "seeds": [
           1001,
@@ -1262,7 +1262,7 @@
             "mean_sat_rho": 1.2045676813885662,
             "rejected_proactive": 2198.0,
             "rejected_mandatory": 3255.0,
-            "decision_ms_per_step": 2.0935188250102024
+            "decision_ms_per_step": 2.0025674682256067
           },
           {
             "total_handovers": 2690.0,
@@ -1280,7 +1280,7 @@
             "mean_sat_rho": 1.169362970534973,
             "rejected_proactive": 2075.0,
             "rejected_mandatory": 2305.0,
-            "decision_ms_per_step": 2.1208105216540694
+            "decision_ms_per_step": 2.06019736337718
           },
           {
             "total_handovers": 2639.0,
@@ -1298,7 +1298,7 @@
             "mean_sat_rho": 1.2059456435292495,
             "rejected_proactive": 2127.0,
             "rejected_mandatory": 3515.0,
-            "decision_ms_per_step": 2.108559876654302
+            "decision_ms_per_step": 2.028047653475369
           }
         ]
       },
@@ -1319,7 +1319,7 @@
           "mean_sat_rho": 1.1771424513204753,
           "rejected_proactive": 613.3333333333334,
           "rejected_mandatory": 3661.3333333333335,
-          "decision_ms_per_step": 0.20894593333398212
+          "decision_ms_per_step": 0.20115367664402584
         },
         "ci95": {
           "total_handovers": 20.253333333333337,
@@ -1337,7 +1337,7 @@
           "mean_sat_rho": 0.021566383294334916,
           "rejected_proactive": 76.11543630857308,
           "rejected_mandatory": 497.6294655441715,
-          "decision_ms_per_step": 0.011671358530197273
+          "decision_ms_per_step": 0.009767123676688068
         },
         "seeds": [
           1001,
@@ -1361,7 +1361,7 @@
             "mean_sat_rho": 1.1755468298492602,
             "rejected_proactive": 541.0,
             "rejected_mandatory": 4169.0,
-            "decision_ms_per_step": 0.22083593665987186
+            "decision_ms_per_step": 0.21111242014740128
           },
           {
             "total_handovers": 1912.0,
@@ -1379,7 +1379,7 @@
             "mean_sat_rho": 1.1589322249776068,
             "rejected_proactive": 625.0,
             "rejected_mandatory": 3398.0,
-            "decision_ms_per_step": 0.20359160334010085
+            "decision_ms_per_step": 0.1958348849317796
           },
           {
             "total_handovers": 1943.0,
@@ -1397,7 +1397,7 @@
             "mean_sat_rho": 1.1969482991345595,
             "rejected_proactive": 674.0,
             "rejected_mandatory": 3417.0,
-            "decision_ms_per_step": 0.20241026000197357
+            "decision_ms_per_step": 0.19651372485289662
           }
         ]
       },
@@ -1418,7 +1418,7 @@
           "mean_sat_rho": 1.1877338404955953,
           "rejected_proactive": 865.6666666666666,
           "rejected_mandatory": 4030.6666666666665,
-          "decision_ms_per_step": 0.3127648916526798
+          "decision_ms_per_step": 0.2962867377492431
         },
         "ci95": {
           "total_handovers": 52.93209738271604,
@@ -1436,7 +1436,7 @@
           "mean_sat_rho": 0.014945722735823959,
           "rejected_proactive": 114.08666725101774,
           "rejected_mandatory": 451.9862749145278,
-          "decision_ms_per_step": 0.010592660991580578
+          "decision_ms_per_step": 0.01029323756636414
         },
         "seeds": [
           1001,
@@ -1460,7 +1460,7 @@
             "mean_sat_rho": 1.1986361386387578,
             "rejected_proactive": 950.0,
             "rejected_mandatory": 4455.0,
-            "decision_ms_per_step": 0.3225152199972096
+            "decision_ms_per_step": 0.3050843834959475
           },
           {
             "total_handovers": 2010.0,
@@ -1478,7 +1478,7 @@
             "mean_sat_rho": 1.1730472343813054,
             "rejected_proactive": 754.0,
             "rejected_mandatory": 3662.0,
-            "decision_ms_per_step": 0.30384973330304393
+            "decision_ms_per_step": 0.2869189499445686
           },
           {
             "total_handovers": 2012.0,
@@ -1496,7 +1496,7 @@
             "mean_sat_rho": 1.1915181484667223,
             "rejected_proactive": 893.0,
             "rejected_mandatory": 3975.0,
-            "decision_ms_per_step": 0.3119297216577858
+            "decision_ms_per_step": 0.29685687980721315
           }
         ]
       },
@@ -1517,7 +1517,7 @@
           "mean_sat_rho": 1.198510868878626,
           "rejected_proactive": 17.666666666666668,
           "rejected_mandatory": 65.66666666666667,
-          "decision_ms_per_step": 1.1712747044369582
+          "decision_ms_per_step": 1.1160314399280147
         },
         "ci95": {
           "total_handovers": 148.470628894891,
@@ -1535,7 +1535,7 @@
           "mean_sat_rho": 0.026594009858168826,
           "rejected_proactive": 7.275212100764561,
           "rejected_mandatory": 15.363755327971667,
-          "decision_ms_per_step": 0.06574599964122178
+          "decision_ms_per_step": 0.01907618515924924
         },
         "seeds": [
           1001,
@@ -1559,7 +1559,7 @@
             "mean_sat_rho": 1.1862111847433288,
             "rejected_proactive": 15.0,
             "rejected_mandatory": 50.0,
-            "decision_ms_per_step": 1.160492706670387
+            "decision_ms_per_step": 1.1004220382043666
           },
           {
             "total_handovers": 2926.0,
@@ -1577,7 +1577,7 @@
             "mean_sat_rho": 1.1837121903665166,
             "rejected_proactive": 13.0,
             "rejected_mandatory": 74.0,
-            "decision_ms_per_step": 1.1193212483158277
+            "decision_ms_per_step": 1.113764444962726
           },
           {
             "total_handovers": 3187.0,
@@ -1595,7 +1595,7 @@
             "mean_sat_rho": 1.2256092315260327,
             "rejected_proactive": 25.0,
             "rejected_mandatory": 73.0,
-            "decision_ms_per_step": 1.2340101583246603
+            "decision_ms_per_step": 1.1339078366169513
           }
         ]
       },
@@ -1616,7 +1616,7 @@
           "mean_sat_rho": 1.207479911177949,
           "rejected_proactive": 3526.6666666666665,
           "rejected_mandatory": 4163.666666666667,
-          "decision_ms_per_step": 1.5426613672020215
+          "decision_ms_per_step": 1.4899891161257983
         },
         "ci95": {
           "total_handovers": 55.39480761868491,
@@ -1634,7 +1634,7 @@
           "mean_sat_rho": 0.02093839722798529,
           "rejected_proactive": 516.2338045670564,
           "rejected_mandatory": 710.8590923976737,
-          "decision_ms_per_step": 0.0650397130794446
+          "decision_ms_per_step": 0.06800886622235985
         },
         "seeds": [
           1001,
@@ -1658,7 +1658,7 @@
             "mean_sat_rho": 1.2024378738212735,
             "rejected_proactive": 3001.0,
             "rejected_mandatory": 4887.0,
-            "decision_ms_per_step": 1.6065244216345793
+            "decision_ms_per_step": 1.5558119451695045
           },
           {
             "total_handovers": 2368.0,
@@ -1676,7 +1676,7 @@
             "mean_sat_rho": 1.1920202843166419,
             "rejected_proactive": 3760.0,
             "rejected_mandatory": 3849.0,
-            "decision_ms_per_step": 1.4950910383186056
+            "decision_ms_per_step": 1.4380394898641196
           },
           {
             "total_handovers": 2443.0,
@@ -1694,7 +1694,7 @@
             "mean_sat_rho": 1.2279815753959316,
             "rejected_proactive": 3819.0,
             "rejected_mandatory": 3755.0,
-            "decision_ms_per_step": 1.5263686416528799
+            "decision_ms_per_step": 1.4761159133437711
           }
         ]
       },
@@ -1715,7 +1715,7 @@
           "mean_sat_rho": 1.1962083641187802,
           "rejected_proactive": 201.33333333333334,
           "rejected_mandatory": 3380.3333333333335,
-          "decision_ms_per_step": 1.4246232094496412
+          "decision_ms_per_step": 1.3578155570212402
         },
         "ci95": {
           "total_handovers": 30.560360672682584,
@@ -1733,7 +1733,7 @@
           "mean_sat_rho": 0.01630994813397539,
           "rejected_proactive": 35.17701016920631,
           "rejected_mandatory": 786.7573899098616,
-          "decision_ms_per_step": 0.06565100946320954
+          "decision_ms_per_step": 0.05603900400900279
         },
         "seeds": [
           1001,
@@ -1757,7 +1757,7 @@
             "mean_sat_rho": 1.1927297571658786,
             "rejected_proactive": 169.0,
             "rejected_mandatory": 4180.0,
-            "decision_ms_per_step": 1.488442358352889
+            "decision_ms_per_step": 1.411662859803376
           },
           {
             "total_handovers": 2246.0,
@@ -1775,7 +1775,7 @@
             "mean_sat_rho": 1.1838529285257067,
             "rejected_proactive": 204.0,
             "rejected_mandatory": 2919.0,
-            "decision_ms_per_step": 1.3750737583162238
+            "decision_ms_per_step": 1.3142262764328432
           },
           {
             "total_handovers": 2218.0,
@@ -1793,7 +1793,7 @@
             "mean_sat_rho": 1.212042406664755,
             "rejected_proactive": 231.0,
             "rejected_mandatory": 3042.0,
-            "decision_ms_per_step": 1.410353511679811
+            "decision_ms_per_step": 1.3475575348275015
           }
         ]
       },
@@ -1814,7 +1814,7 @@
           "mean_sat_rho": 1.2066632755717641,
           "rejected_proactive": 719.0,
           "rejected_mandatory": 2594.3333333333335,
-          "decision_ms_per_step": 1.374831286659375
+          "decision_ms_per_step": 1.3191347778006781
         },
         "ci95": {
           "total_handovers": 192.5594017439813,
@@ -1832,7 +1832,7 @@
           "mean_sat_rho": 0.01647817365083441,
           "rejected_proactive": 167.56567190209338,
           "rejected_mandatory": 482.77620064695725,
-          "decision_ms_per_step": 0.03043286504288292
+          "decision_ms_per_step": 0.0345693922301175
         },
         "seeds": [
           1001,
@@ -1856,7 +1856,7 @@
             "mean_sat_rho": 1.2088444794406255,
             "rejected_proactive": 781.0,
             "rejected_mandatory": 3076.0,
-            "decision_ms_per_step": 1.3933266649746656
+            "decision_ms_per_step": 1.33628372993068
           },
           {
             "total_handovers": 2856.0,
@@ -1874,7 +1874,7 @@
             "mean_sat_rho": 1.1911339623218864,
             "rejected_proactive": 826.0,
             "rejected_mandatory": 2264.0,
-            "decision_ms_per_step": 1.3439803266722568
+            "decision_ms_per_step": 1.2838643567132142
           },
           {
             "total_handovers": 2592.0,
@@ -1892,7 +1892,7 @@
             "mean_sat_rho": 1.2200113849527807,
             "rejected_proactive": 550.0,
             "rejected_mandatory": 2443.0,
-            "decision_ms_per_step": 1.3871868683312034
+            "decision_ms_per_step": 1.33725624675814
           }
         ]
       },
@@ -1913,7 +1913,7 @@
           "mean_sat_rho": 1.2011281670734653,
           "rejected_proactive": 706.0,
           "rejected_mandatory": 3075.0,
-          "decision_ms_per_step": 1.4393103094501687
+          "decision_ms_per_step": 1.3803539861409162
         },
         "ci95": {
           "total_handovers": 85.46688819524074,
@@ -1931,7 +1931,7 @@
           "mean_sat_rho": 0.02259634758445973,
           "rejected_proactive": 217.81882502055083,
           "rejected_mandatory": 731.4617412642533,
-          "decision_ms_per_step": 0.06981252318459572
+          "decision_ms_per_step": 0.05789905931429459
         },
         "seeds": [
           1001,
@@ -1955,7 +1955,7 @@
             "mean_sat_rho": 1.2045438517141973,
             "rejected_proactive": 751.0,
             "rejected_mandatory": 3794.0,
-            "decision_ms_per_step": 1.500711588325127
+            "decision_ms_per_step": 1.4297768752051827
           },
           {
             "total_handovers": 2394.0,
@@ -1973,7 +1973,7 @@
             "mean_sat_rho": 1.1796722623604408,
             "rejected_proactive": 872.0,
             "rejected_mandatory": 2542.0,
-            "decision_ms_per_step": 1.3773291083513566
+            "decision_ms_per_step": 1.3276081350947304
           },
           {
             "total_handovers": 2245.0,
@@ -1991,7 +1991,7 @@
             "mean_sat_rho": 1.219168387145758,
             "rejected_proactive": 495.0,
             "rejected_mandatory": 2889.0,
-            "decision_ms_per_step": 1.439890231674023
+            "decision_ms_per_step": 1.3836769481228355
           }
         ]
       },
@@ -2012,7 +2012,7 @@
           "mean_sat_rho": 1.2126445009522557,
           "rejected_proactive": 789.6666666666666,
           "rejected_mandatory": 2660.0,
-          "decision_ms_per_step": 2.7965831677804296
+          "decision_ms_per_step": 2.67844889061962
         },
         "ci95": {
           "total_handovers": 44.94249560395052,
@@ -2030,7 +2030,7 @@
           "mean_sat_rho": 0.019592456093808587,
           "rejected_proactive": 276.48584998955096,
           "rejected_mandatory": 650.2189838303195,
-          "decision_ms_per_step": 0.0920139171169539
+          "decision_ms_per_step": 0.08177904146191936
         },
         "seeds": [
           1001,
@@ -2054,7 +2054,7 @@
             "mean_sat_rho": 1.2074985919444616,
             "rejected_proactive": 553.0,
             "rejected_mandatory": 3254.0,
-            "decision_ms_per_step": 2.8616999883297467
+            "decision_ms_per_step": 2.7401553000163403
           },
           {
             "total_handovers": 2584.0,
@@ -2072,7 +2072,7 @@
             "mean_sat_rho": 1.1984869795543251,
             "rejected_proactive": 1041.0,
             "rejected_mandatory": 2107.0,
-            "decision_ms_per_step": 2.7054449350074115
+            "decision_ms_per_step": 2.598944725044324
           },
           {
             "total_handovers": 2522.0,
@@ -2090,46 +2090,46 @@
             "mean_sat_rho": 1.2319479313579804,
             "rejected_proactive": 775.0,
             "rejected_mandatory": 2619.0,
-            "decision_ms_per_step": 2.8226045800041297
+            "decision_ms_per_step": 2.6962466467981963
           }
         ]
       },
       "TRA-HGDRL": {
         "mean": {
-          "total_handovers": 2486.6666666666665,
-          "ping_pong_rate": 0.09984317900375866,
-          "outage_rate": 0.0006944444444444445,
-          "total_outage_cell_steps": 60.0,
-          "rt_drop_rate": 0.1938110612681951,
-          "rt_drop_cell_p95": 0.2837520821832818,
-          "rt_drop_cell_cvar05": 0.4180333995691184,
-          "rt_drop_step_cvar10": 0.2731748426211721,
-          "rt_delivered_delay_ms": 25.95171277860028,
-          "effective_tput_mbps": 18.158484587751193,
-          "load_variance": 1.0637276779646734,
-          "jain_fairness": 0.5767727468906537,
-          "mean_sat_rho": 1.1866726735858983,
-          "rejected_proactive": 5.666666666666667,
-          "rejected_mandatory": 28.666666666666668,
-          "decision_ms_per_step": 3.670216880547438
+          "total_handovers": 2482.3333333333335,
+          "ping_pong_rate": 0.09468282298045012,
+          "outage_rate": 0.0007175925925925926,
+          "total_outage_cell_steps": 62.0,
+          "rt_drop_rate": 0.19190481056217057,
+          "rt_drop_cell_p95": 0.2672513990594467,
+          "rt_drop_cell_cvar05": 0.4158562075873093,
+          "rt_drop_step_cvar10": 0.2728728666400599,
+          "rt_delivered_delay_ms": 25.75146627697166,
+          "effective_tput_mbps": 18.35525563978832,
+          "load_variance": 1.0884968243055873,
+          "jain_fairness": 0.5845618278422685,
+          "mean_sat_rho": 1.192120024362147,
+          "rejected_proactive": 3.3333333333333335,
+          "rejected_mandatory": 36.0,
+          "decision_ms_per_step": 4.1343312033253214
         },
         "ci95": {
-          "total_handovers": 83.80257540460464,
-          "ping_pong_rate": 0.010417182943798077,
-          "outage_rate": 0.00019293524391558045,
-          "total_outage_cell_steps": 16.66960507430615,
-          "rt_drop_rate": 0.04958945738644573,
-          "rt_drop_cell_p95": 0.12786952247349223,
-          "rt_drop_cell_cvar05": 0.04853693940811027,
-          "rt_drop_step_cvar10": 0.06900479573783719,
-          "rt_delivered_delay_ms": 3.2546024463911283,
-          "effective_tput_mbps": 1.0200285923092214,
-          "load_variance": 0.11153447229931011,
-          "jain_fairness": 0.02915083805782092,
-          "mean_sat_rho": 0.007905776826583997,
-          "rejected_proactive": 9.216400840048378,
-          "rejected_mandatory": 33.61334920004914,
-          "decision_ms_per_step": 0.06615343961244502
+          "total_handovers": 129.17343448936307,
+          "ping_pong_rate": 0.006884409411418646,
+          "outage_rate": 0.0002842445556578434,
+          "total_outage_cell_steps": 24.558729608837673,
+          "rt_drop_rate": 0.04849638244273921,
+          "rt_drop_cell_p95": 0.12197951880092885,
+          "rt_drop_cell_cvar05": 0.04312394297714063,
+          "rt_drop_step_cvar10": 0.07018516464807438,
+          "rt_delivered_delay_ms": 3.38455995646708,
+          "effective_tput_mbps": 1.0095973738679656,
+          "load_variance": 0.09797824205740391,
+          "jain_fairness": 0.019987605109716356,
+          "mean_sat_rho": 0.014974518511815164,
+          "rejected_proactive": 3.266666666666667,
+          "rejected_mandatory": 44.39302647939201,
+          "decision_ms_per_step": 0.05118085510906782
         },
         "seeds": [
           1001,
@@ -2138,58 +2138,58 @@
         ],
         "cases": [
           {
-            "total_handovers": 2559.0,
-            "ping_pong_rate": 0.09886674482219616,
-            "outage_rate": 0.0004976851851851852,
-            "total_outage_cell_steps": 43.0,
-            "rt_drop_rate": 0.22555230295615905,
-            "rt_drop_cell_p95": 0.15334135086892875,
-            "rt_drop_cell_cvar05": 0.4090925711729154,
-            "rt_drop_step_cvar10": 0.3247228777221015,
-            "rt_delivered_delay_ms": 22.63148404343259,
-            "effective_tput_mbps": 19.182482172835858,
-            "load_variance": 1.0025295014676938,
-            "jain_fairness": 0.589982813771563,
-            "mean_sat_rho": 1.1910800523083347,
-            "rejected_proactive": 2.0,
-            "rejected_mandatory": 19.0,
-            "decision_ms_per_step": 3.6316393166544003
-          },
-          {
-            "total_handovers": 2490.0,
-            "ping_pong_rate": 0.09116465863453815,
-            "outage_rate": 0.000787037037037037,
-            "total_outage_cell_steps": 68.0,
-            "rt_drop_rate": 0.2120689191015795,
-            "rt_drop_cell_p95": 0.3452997963311744,
-            "rt_drop_cell_cvar05": 0.464691197307044,
-            "rt_drop_step_cvar10": 0.28894115477357374,
-            "rt_delivered_delay_ms": 27.674721571130647,
-            "effective_tput_mbps": 17.484957998414735,
-            "load_variance": 1.177427557931956,
-            "jain_fairness": 0.5470868128770309,
-            "mean_sat_rho": 1.1786174828046423,
-            "rejected_proactive": 15.0,
-            "rejected_mandatory": 62.0,
-            "decision_ms_per_step": 3.6415330499903575
-          },
-          {
-            "total_handovers": 2411.0,
-            "ping_pong_rate": 0.10949813355454169,
-            "outage_rate": 0.0007986111111111112,
-            "total_outage_cell_steps": 69.0,
-            "rt_drop_rate": 0.14381196174684674,
-            "rt_drop_cell_p95": 0.3526150993497423,
-            "rt_drop_cell_cvar05": 0.3803164302273957,
-            "rt_drop_step_cvar10": 0.20586049536784104,
-            "rt_delivered_delay_ms": 27.548932721237602,
-            "effective_tput_mbps": 17.808013592002997,
-            "load_variance": 1.0112259744943706,
-            "jain_fairness": 0.5932486140233674,
-            "mean_sat_rho": 1.190320485644718,
+            "total_handovers": 2613.0,
+            "ping_pong_rate": 0.09988518943742825,
+            "outage_rate": 0.00042824074074074075,
+            "total_outage_cell_steps": 37.0,
+            "rt_drop_rate": 0.2251902178442565,
+            "rt_drop_cell_p95": 0.1432325255525613,
+            "rt_drop_cell_cvar05": 0.4082975658603486,
+            "rt_drop_step_cvar10": 0.3249978987295549,
+            "rt_delivered_delay_ms": 22.298401767231812,
+            "effective_tput_mbps": 19.3853362174482,
+            "load_variance": 1.011926792768537,
+            "jain_fairness": 0.595798505738074,
+            "mean_sat_rho": 1.2012066032876432,
             "rejected_proactive": 0.0,
-            "rejected_mandatory": 5.0,
-            "decision_ms_per_step": 3.7374782749975566
+            "rejected_mandatory": 18.0,
+            "decision_ms_per_step": 4.118836164828584
+          },
+          {
+            "total_handovers": 2432.0,
+            "ping_pong_rate": 0.08799342105263158,
+            "outage_rate": 0.0008796296296296296,
+            "total_outage_cell_steps": 76.0,
+            "rt_drop_rate": 0.2069751508142599,
+            "rt_drop_cell_p95": 0.32010283649517646,
+            "rt_drop_cell_cvar05": 0.45717771486838865,
+            "rt_drop_step_cvar10": 0.28934312745788304,
+            "rt_delivered_delay_ms": 27.423751271294663,
+            "effective_tput_mbps": 17.82655156623845,
+            "load_variance": 1.1824544794508405,
+            "jain_fairness": 0.5642028786873144,
+            "mean_sat_rho": 1.176937790670326,
+            "rejected_proactive": 5.0,
+            "rejected_mandatory": 81.0,
+            "decision_ms_per_step": 4.098886776664585
+          },
+          {
+            "total_handovers": 2402.0,
+            "ping_pong_rate": 0.09616985845129059,
+            "outage_rate": 0.0008449074074074074,
+            "total_outage_cell_steps": 73.0,
+            "rt_drop_rate": 0.1435490630279953,
+            "rt_drop_cell_p95": 0.3384188351306025,
+            "rt_drop_cell_cvar05": 0.38209334203319056,
+            "rt_drop_step_cvar10": 0.20427757373274155,
+            "rt_delivered_delay_ms": 27.532245792388505,
+            "effective_tput_mbps": 17.85387913567832,
+            "load_variance": 1.0711092006973844,
+            "jain_fairness": 0.5936840991014173,
+            "mean_sat_rho": 1.198215679128472,
+            "rejected_proactive": 5.0,
+            "rejected_mandatory": 9.0,
+            "decision_ms_per_step": 4.185270668482796
           }
         ]
       }
@@ -2212,7 +2212,7 @@
           "mean_sat_rho": 1.3195630337894741,
           "rejected_proactive": 9155.333333333334,
           "rejected_mandatory": 7032.666666666667,
-          "decision_ms_per_step": 0.08737261556739717
+          "decision_ms_per_step": 0.08487524670070141
         },
         "ci95": {
           "total_handovers": 62.974691212687446,
@@ -2230,7 +2230,7 @@
           "mean_sat_rho": 0.03500045766531891,
           "rejected_proactive": 146.84892978083903,
           "rejected_mandatory": 636.4472747298955,
-          "decision_ms_per_step": 0.0035498951527786256
+          "decision_ms_per_step": 0.002329435999768101
         },
         "seeds": [
           1001,
@@ -2254,7 +2254,7 @@
             "mean_sat_rho": 1.3463548971829375,
             "rejected_proactive": 9165.0,
             "rejected_mandatory": 7682.0,
-            "decision_ms_per_step": 0.09098069001538533
+            "decision_ms_per_step": 0.08723511644348036
           },
           {
             "total_handovers": 1776.0,
@@ -2272,7 +2272,7 @@
             "mean_sat_rho": 1.2857146031426827,
             "rejected_proactive": 9280.0,
             "rejected_mandatory": 6698.0,
-            "decision_ms_per_step": 0.08584673336675526
+            "decision_ms_per_step": 0.08394182862199766
           },
           {
             "total_handovers": 1877.0,
@@ -2290,7 +2290,7 @@
             "mean_sat_rho": 1.3266196010428017,
             "rejected_proactive": 9021.0,
             "rejected_mandatory": 6718.0,
-            "decision_ms_per_step": 0.08529042332005095
+            "decision_ms_per_step": 0.08344879503662621
           }
         ]
       },
@@ -2311,7 +2311,7 @@
           "mean_sat_rho": 1.4053112589732006,
           "rejected_proactive": 2235.6666666666665,
           "rejected_mandatory": 3045.6666666666665,
-          "decision_ms_per_step": 2.1034102188928547
+          "decision_ms_per_step": 2.0744167543792478
         },
         "ci95": {
           "total_handovers": 56.58409827661635,
@@ -2329,7 +2329,7 @@
           "mean_sat_rho": 0.06718254127449713,
           "rejected_proactive": 66.56629911432495,
           "rejected_mandatory": 565.8896365114942,
-          "decision_ms_per_step": 0.036253366528918786
+          "decision_ms_per_step": 0.04594161870276509
         },
         "seeds": [
           1001,
@@ -2353,7 +2353,7 @@
             "mean_sat_rho": 1.3868207017157927,
             "rejected_proactive": 2250.0,
             "rejected_mandatory": 3161.0,
-            "decision_ms_per_step": 2.0942380599823687
+            "decision_ms_per_step": 2.0600028298940742
           },
           {
             "total_handovers": 2546.0,
@@ -2371,7 +2371,7 @@
             "mean_sat_rho": 1.357387726902079,
             "rejected_proactive": 2171.0,
             "rejected_mandatory": 2498.0,
-            "decision_ms_per_step": 2.1390330183582287
+            "decision_ms_per_step": 2.1202556182591556
           },
           {
             "total_handovers": 2551.0,
@@ -2389,7 +2389,7 @@
             "mean_sat_rho": 1.4717253483017299,
             "rejected_proactive": 2286.0,
             "rejected_mandatory": 3478.0,
-            "decision_ms_per_step": 2.0769595783379677
+            "decision_ms_per_step": 2.042991814984513
           }
         ]
       },
@@ -2410,7 +2410,7 @@
           "mean_sat_rho": 1.3666083347964921,
           "rejected_proactive": 802.0,
           "rejected_mandatory": 3815.3333333333335,
-          "decision_ms_per_step": 0.2101416172232954
+          "decision_ms_per_step": 0.20132198228869433
         },
         "ci95": {
           "total_handovers": 70.29028698507672,
@@ -2428,7 +2428,7 @@
           "mean_sat_rho": 0.03297457021836259,
           "rejected_proactive": 68.15052751079774,
           "rejected_mandatory": 481.2938652331973,
-          "decision_ms_per_step": 0.013927511246175486
+          "decision_ms_per_step": 0.011514561298526184
         },
         "seeds": [
           1001,
@@ -2452,7 +2452,7 @@
             "mean_sat_rho": 1.3491694681434632,
             "rejected_proactive": 739.0,
             "rejected_mandatory": 4168.0,
-            "decision_ms_per_step": 0.22174602999408913
+            "decision_ms_per_step": 0.2100707149899487
           },
           {
             "total_handovers": 1893.0,
@@ -2470,7 +2470,7 @@
             "mean_sat_rho": 1.3504072709198471,
             "rejected_proactive": 808.0,
             "rejected_mandatory": 3343.0,
-            "decision_ms_per_step": 0.19723423666164308
+            "decision_ms_per_step": 0.19015543349572303
           },
           {
             "total_handovers": 1898.0,
@@ -2488,7 +2488,7 @@
             "mean_sat_rho": 1.4002482653261663,
             "rejected_proactive": 859.0,
             "rejected_mandatory": 3935.0,
-            "decision_ms_per_step": 0.21144458501415406
+            "decision_ms_per_step": 0.20373979838041123
           }
         ]
       },
@@ -2509,7 +2509,7 @@
           "mean_sat_rho": 1.40319614711714,
           "rejected_proactive": 1156.6666666666667,
           "rejected_mandatory": 4008.3333333333335,
-          "decision_ms_per_step": 0.3236087349937912
+          "decision_ms_per_step": 0.3062756399999165
         },
         "ci95": {
           "total_handovers": 35.17701016920632,
@@ -2527,7 +2527,7 @@
           "mean_sat_rho": 0.06566862818392452,
           "rejected_proactive": 167.48668617070564,
           "rejected_mandatory": 538.6736304830391,
-          "decision_ms_per_step": 0.010409150088463411
+          "decision_ms_per_step": 0.011115623032627909
         },
         "seeds": [
           1001,
@@ -2551,7 +2551,7 @@
             "mean_sat_rho": 1.3652507729887293,
             "rejected_proactive": 1291.0,
             "rejected_mandatory": 4516.0,
-            "decision_ms_per_step": 0.33415105664516886
+            "decision_ms_per_step": 0.3176154884325418
           },
           {
             "total_handovers": 2246.0,
@@ -2569,7 +2569,7 @@
             "mean_sat_rho": 1.3743384429651597,
             "rejected_proactive": 1181.0,
             "rejected_mandatory": 3937.0,
-            "decision_ms_per_step": 0.31721592833643325
+            "decision_ms_per_step": 0.30081699676278123
           },
           {
             "total_handovers": 2253.0,
@@ -2587,7 +2587,7 @@
             "mean_sat_rho": 1.46999922539753,
             "rejected_proactive": 998.0,
             "rejected_mandatory": 3572.0,
-            "decision_ms_per_step": 0.31945921999977145
+            "decision_ms_per_step": 0.3003944348044267
           }
         ]
       },
@@ -2608,7 +2608,7 @@
           "mean_sat_rho": 1.3734955192779728,
           "rejected_proactive": 30.0,
           "rejected_mandatory": 67.66666666666667,
-          "decision_ms_per_step": 1.1519671438867993
+          "decision_ms_per_step": 1.1074582381802933
         },
         "ci95": {
           "total_handovers": 65.68518588269691,
@@ -2626,7 +2626,7 @@
           "mean_sat_rho": 0.028506326783886753,
           "rejected_proactive": 8.54344192933972,
           "rejected_mandatory": 27.772430774260847,
-          "decision_ms_per_step": 0.024479647045175027
+          "decision_ms_per_step": 0.030508783342259822
         },
         "seeds": [
           1001,
@@ -2650,7 +2650,7 @@
             "mean_sat_rho": 1.3555385943009224,
             "rejected_proactive": 31.0,
             "rejected_mandatory": 66.0,
-            "decision_ms_per_step": 1.1588591466776659
+            "decision_ms_per_step": 1.1107321398715915
           },
           {
             "total_handovers": 3464.0,
@@ -2668,7 +2668,7 @@
             "mean_sat_rho": 1.3626560780967483,
             "rejected_proactive": 37.0,
             "rejected_mandatory": 93.0,
-            "decision_ms_per_step": 1.1277281933356182
+            "decision_ms_per_step": 1.0790101932555747
           },
           {
             "total_handovers": 3570.0,
@@ -2686,7 +2686,7 @@
             "mean_sat_rho": 1.402291885436248,
             "rejected_proactive": 22.0,
             "rejected_mandatory": 44.0,
-            "decision_ms_per_step": 1.169314091647114
+            "decision_ms_per_step": 1.132632381413714
           }
         ]
       },
@@ -2707,7 +2707,7 @@
           "mean_sat_rho": 1.3971540638268278,
           "rejected_proactive": 3501.3333333333335,
           "rejected_mandatory": 4122.0,
-          "decision_ms_per_step": 1.5751114772168269
+          "decision_ms_per_step": 1.4938395838422973
         },
         "ci95": {
           "total_handovers": 68.15052751079774,
@@ -2725,7 +2725,7 @@
           "mean_sat_rho": 0.039474498009008374,
           "rejected_proactive": 631.6648855559762,
           "rejected_mandatory": 425.93074429223043,
-          "decision_ms_per_step": 0.05108474555079475
+          "decision_ms_per_step": 0.040064974141453415
         },
         "seeds": [
           1001,
@@ -2749,7 +2749,7 @@
             "mean_sat_rho": 1.3869936485954975,
             "rejected_proactive": 2892.0,
             "rejected_mandatory": 4371.0,
-            "decision_ms_per_step": 1.6040248149935603
+            "decision_ms_per_step": 1.5151915865256644
           },
           {
             "total_handovers": 2556.0,
@@ -2767,7 +2767,7 @@
             "mean_sat_rho": 1.368478689469905,
             "rejected_proactive": 3624.0,
             "rejected_mandatory": 3689.0,
-            "decision_ms_per_step": 1.5230921266644752
+            "decision_ms_per_step": 1.4529706883210263
           },
           {
             "total_handovers": 2667.0,
@@ -2785,7 +2785,7 @@
             "mean_sat_rho": 1.435989853415081,
             "rejected_proactive": 3988.0,
             "rejected_mandatory": 4306.0,
-            "decision_ms_per_step": 1.5982174899924455
+            "decision_ms_per_step": 1.513356476680201
           }
         ]
       },
@@ -2806,7 +2806,7 @@
           "mean_sat_rho": 1.3774282423951132,
           "rejected_proactive": 165.0,
           "rejected_mandatory": 3337.6666666666665,
-          "decision_ms_per_step": 1.458528099454573
+          "decision_ms_per_step": 1.4036063832787073
         },
         "ci95": {
           "total_handovers": 34.45365582924402,
@@ -2824,7 +2824,7 @@
           "mean_sat_rho": 0.04040255490388783,
           "rejected_proactive": 49.234638213355446,
           "rejected_mandatory": 637.9996532217797,
-          "decision_ms_per_step": 0.05096380421732938
+          "decision_ms_per_step": 0.04659383782434663
         },
         "seeds": [
           1001,
@@ -2848,7 +2848,7 @@
             "mean_sat_rho": 1.3624324162412509,
             "rejected_proactive": 122.0,
             "rejected_mandatory": 3918.0,
-            "decision_ms_per_step": 1.507825913342155
+            "decision_ms_per_step": 1.4384638599100679
           },
           {
             "total_handovers": 2222.0,
@@ -2866,7 +2866,7 @@
             "mean_sat_rho": 1.351668088271637,
             "rejected_proactive": 209.0,
             "rejected_mandatory": 2792.0,
-            "decision_ms_per_step": 1.419540540015684
+            "decision_ms_per_step": 1.358175976589943
           },
           {
             "total_handovers": 2243.0,
@@ -2884,7 +2884,7 @@
             "mean_sat_rho": 1.4181842226724517,
             "rejected_proactive": 164.0,
             "rejected_mandatory": 3303.0,
-            "decision_ms_per_step": 1.4482178450058807
+            "decision_ms_per_step": 1.414179313336111
           }
         ]
       },
@@ -2905,7 +2905,7 @@
           "mean_sat_rho": 1.402595623227865,
           "rejected_proactive": 688.0,
           "rejected_mandatory": 2618.0,
-          "decision_ms_per_step": 1.4209357638815667
+          "decision_ms_per_step": 1.3554527639361265
         },
         "ci95": {
           "total_handovers": 105.00389918686088,
@@ -2923,7 +2923,7 @@
           "mean_sat_rho": 0.06083772897871563,
           "rejected_proactive": 120.42441612895617,
           "rejected_mandatory": 476.4063481245116,
-          "decision_ms_per_step": 0.047581267221723095
+          "decision_ms_per_step": 0.0391437527026643
         },
         "seeds": [
           1001,
@@ -2947,7 +2947,7 @@
             "mean_sat_rho": 1.3743016153162821,
             "rejected_proactive": 708.0,
             "rejected_mandatory": 3017.0,
-            "decision_ms_per_step": 1.4576747200029179
+            "decision_ms_per_step": 1.371296719929281
           },
           {
             "total_handovers": 2927.0,
@@ -2965,7 +2965,7 @@
             "mean_sat_rho": 1.3688890183661415,
             "rejected_proactive": 783.0,
             "rejected_mandatory": 2178.0,
-            "decision_ms_per_step": 1.3750766116436353
+            "decision_ms_per_step": 1.3157772734969815
           },
           {
             "total_handovers": 2746.0,
@@ -2983,7 +2983,7 @@
             "mean_sat_rho": 1.4645962360011717,
             "rejected_proactive": 573.0,
             "rejected_mandatory": 2659.0,
-            "decision_ms_per_step": 1.4300559599981473
+            "decision_ms_per_step": 1.3792842983821174
           }
         ]
       },
@@ -3004,7 +3004,7 @@
           "mean_sat_rho": 1.3805794197512187,
           "rejected_proactive": 713.6666666666666,
           "rejected_mandatory": 3105.0,
-          "decision_ms_per_step": 1.47484029721252
+          "decision_ms_per_step": 1.4083807428162094
         },
         "ci95": {
           "total_handovers": 79.22323340479807,
@@ -3022,7 +3022,7 @@
           "mean_sat_rho": 0.008553189227972012,
           "rejected_proactive": 154.10359343996856,
           "rejected_mandatory": 653.5368149793347,
-          "decision_ms_per_step": 0.06304822914276899
+          "decision_ms_per_step": 0.05931972344003184
         },
         "seeds": [
           1001,
@@ -3046,7 +3046,7 @@
             "mean_sat_rho": 1.373151011699704,
             "rejected_proactive": 675.0,
             "rejected_mandatory": 3726.0,
-            "decision_ms_per_step": 1.5301089633218605
+            "decision_ms_per_step": 1.4656271300070027
           },
           {
             "total_handovers": 2458.0,
@@ -3064,7 +3064,7 @@
             "mean_sat_rho": 1.3803257271925538,
             "rejected_proactive": 865.0,
             "rejected_mandatory": 2584.0,
-            "decision_ms_per_step": 1.4186881083272358
+            "decision_ms_per_step": 1.3627258433067861
           },
           {
             "total_handovers": 2318.0,
@@ -3082,7 +3082,7 @@
             "mean_sat_rho": 1.3882615203613986,
             "rejected_proactive": 601.0,
             "rejected_mandatory": 3005.0,
-            "decision_ms_per_step": 1.4757238199884644
+            "decision_ms_per_step": 1.3967892551348389
           }
         ]
       },
@@ -3103,7 +3103,7 @@
           "mean_sat_rho": 1.4032969375552755,
           "rejected_proactive": 725.0,
           "rejected_mandatory": 2803.6666666666665,
-          "decision_ms_per_step": 2.8435654033339435
+          "decision_ms_per_step": 2.7301020098376387
         },
         "ci95": {
           "total_handovers": 88.86053892351643,
@@ -3121,7 +3121,7 @@
           "mean_sat_rho": 0.05053793343403382,
           "rejected_proactive": 220.7764045363544,
           "rejected_mandatory": 510.85528300858147,
-          "decision_ms_per_step": 0.07973699104311477
+          "decision_ms_per_step": 0.06207409031149935
         },
         "seeds": [
           1001,
@@ -3145,7 +3145,7 @@
             "mean_sat_rho": 1.3664764834612688,
             "rejected_proactive": 553.0,
             "rejected_mandatory": 3271.0,
-            "decision_ms_per_step": 2.909909946671784
+            "decision_ms_per_step": 2.7801559747604188
           },
           {
             "total_handovers": 2653.0,
@@ -3163,7 +3163,7 @@
             "mean_sat_rho": 1.3904383833487666,
             "rejected_proactive": 937.0,
             "rejected_mandatory": 2370.0,
-            "decision_ms_per_step": 2.769602074999966
+            "decision_ms_per_step": 2.6714595032535726
           },
           {
             "total_handovers": 2518.0,
@@ -3181,46 +3181,46 @@
             "mean_sat_rho": 1.4529759458557914,
             "rejected_proactive": 685.0,
             "rejected_mandatory": 2770.0,
-            "decision_ms_per_step": 2.8511841883300804
+            "decision_ms_per_step": 2.7386905514989244
           }
         ]
       },
       "TRA-HGDRL": {
         "mean": {
-          "total_handovers": 2522.6666666666665,
-          "ping_pong_rate": 0.09347422534377176,
-          "outage_rate": 0.0008140432098765432,
-          "total_outage_cell_steps": 70.33333333333333,
-          "rt_drop_rate": 0.19801166332837883,
-          "rt_drop_cell_p95": 0.28307075367834283,
-          "rt_drop_cell_cvar05": 0.4238230004240274,
-          "rt_drop_step_cvar10": 0.2793849295754692,
-          "rt_delivered_delay_ms": 26.102879913773574,
-          "effective_tput_mbps": 18.03715717422321,
-          "load_variance": 3.9682304226732286,
-          "jain_fairness": 0.5595564181402003,
-          "mean_sat_rho": 1.399051043652505,
-          "rejected_proactive": 8.0,
-          "rejected_mandatory": 38.0,
-          "decision_ms_per_step": 3.796048090004357
+          "total_handovers": 2546.0,
+          "ping_pong_rate": 0.096675281680649,
+          "outage_rate": 0.0006905864197530864,
+          "total_outage_cell_steps": 59.666666666666664,
+          "rt_drop_rate": 0.19156519502867544,
+          "rt_drop_cell_p95": 0.2709720714674649,
+          "rt_drop_cell_cvar05": 0.4162453147126918,
+          "rt_drop_step_cvar10": 0.27262346715349006,
+          "rt_delivered_delay_ms": 25.710419109973873,
+          "effective_tput_mbps": 18.359164811394933,
+          "load_variance": 3.3744061876315894,
+          "jain_fairness": 0.5736507442550168,
+          "mean_sat_rho": 1.4049813969519642,
+          "rejected_proactive": 2.3333333333333335,
+          "rejected_mandatory": 22.0,
+          "decision_ms_per_step": 4.237114638385214
         },
         "ci95": {
-          "total_handovers": 92.65593511001394,
-          "ping_pong_rate": 0.01140465499809135,
-          "outage_rate": 6.049382716049381e-05,
-          "total_outage_cell_steps": 5.226666666666667,
-          "rt_drop_rate": 0.04785569736149093,
-          "rt_drop_cell_p95": 0.13580117474092085,
-          "rt_drop_cell_cvar05": 0.04720067007323138,
-          "rt_drop_step_cvar10": 0.06474834211902959,
-          "rt_delivered_delay_ms": 3.2514193711246326,
-          "effective_tput_mbps": 0.9851818374620407,
-          "load_variance": 4.659173475120991,
-          "jain_fairness": 0.0186956722381101,
-          "mean_sat_rho": 0.0787240666877154,
-          "rejected_proactive": 10.79483827268076,
-          "rejected_mandatory": 51.410318030527684,
-          "decision_ms_per_step": 0.01424397745884905
+          "total_handovers": 129.2015190829169,
+          "ping_pong_rate": 0.009070900890941728,
+          "outage_rate": 0.00022278243002165295,
+          "total_outage_cell_steps": 19.248401953870818,
+          "rt_drop_rate": 0.048694870279158274,
+          "rt_drop_cell_p95": 0.11919433677202107,
+          "rt_drop_cell_cvar05": 0.044700843474645834,
+          "rt_drop_step_cvar10": 0.07075801523967806,
+          "rt_delivered_delay_ms": 3.4538873456726717,
+          "effective_tput_mbps": 0.9676586759968535,
+          "load_variance": 3.229440545564027,
+          "jain_fairness": 0.016589111638501353,
+          "mean_sat_rho": 0.04419240762688466,
+          "rejected_proactive": 1.7285575232288657,
+          "rejected_mandatory": 27.18212157528057,
+          "decision_ms_per_step": 0.060230809631498135
         },
         "seeds": [
           1001,
@@ -3229,58 +3229,58 @@
         ],
         "cases": [
           {
-            "total_handovers": 2617.0,
-            "ping_pong_rate": 0.09132594573939626,
-            "outage_rate": 0.0007523148148148148,
-            "total_outage_cell_steps": 65.0,
-            "rt_drop_rate": 0.229185099743387,
-            "rt_drop_cell_p95": 0.14465874528393569,
-            "rt_drop_cell_cvar05": 0.41312678618083964,
-            "rt_drop_step_cvar10": 0.3300284197348147,
-            "rt_delivered_delay_ms": 22.78510666713797,
-            "effective_tput_mbps": 19.037717982447845,
-            "load_variance": 1.5114835335962393,
-            "jain_fairness": 0.5751301695600722,
-            "mean_sat_rho": 1.360655929481815,
-            "rejected_proactive": 3.0,
-            "rejected_mandatory": 18.0,
-            "decision_ms_per_step": 3.810522783326936
-          },
-          {
-            "total_handovers": 2481.0,
-            "ping_pong_rate": 0.08464328899637243,
-            "outage_rate": 0.0008449074074074074,
-            "total_outage_cell_steps": 73.0,
-            "rt_drop_rate": 0.21497661220583647,
-            "rt_drop_cell_p95": 0.3580531515614321,
-            "rt_drop_cell_cvar05": 0.46984072448539654,
-            "rt_drop_step_cvar10": 0.29081009286291143,
-            "rt_delivered_delay_ms": 27.764607565459198,
-            "effective_tput_mbps": 17.452550590284257,
-            "load_variance": 1.6716176953368107,
-            "jain_fairness": 0.5422275906349693,
-            "mean_sat_rho": 1.3571411130363609,
-            "rejected_proactive": 19.0,
-            "rejected_mandatory": 90.0,
-            "decision_ms_per_step": 3.787668406691106
-          },
-          {
-            "total_handovers": 2470.0,
-            "ping_pong_rate": 0.10445344129554655,
-            "outage_rate": 0.0008449074074074074,
-            "total_outage_cell_steps": 73.0,
-            "rt_drop_rate": 0.14987327803591297,
-            "rt_drop_cell_p95": 0.34650036418966085,
-            "rt_drop_cell_cvar05": 0.388501490605846,
-            "rt_drop_step_cvar10": 0.21731627612868143,
-            "rt_delivered_delay_ms": 27.758925508723546,
-            "effective_tput_mbps": 17.62120294993753,
-            "load_variance": 8.721590039086635,
-            "jain_fairness": 0.5613114942255595,
-            "mean_sat_rho": 1.479356088439339,
+            "total_handovers": 2676.0,
+            "ping_pong_rate": 0.10538116591928251,
+            "outage_rate": 0.0005439814814814814,
+            "total_outage_cell_steps": 47.0,
+            "rt_drop_rate": 0.22672182072933084,
+            "rt_drop_cell_p95": 0.1512059842094721,
+            "rt_drop_cell_cvar05": 0.4160566064036992,
+            "rt_drop_step_cvar10": 0.3287925049704533,
+            "rt_delivered_delay_ms": 22.186044766643878,
+            "effective_tput_mbps": 19.345163547243924,
+            "load_variance": 1.6021367457664923,
+            "jain_fairness": 0.5856857799575814,
+            "mean_sat_rho": 1.398338280663773,
             "rejected_proactive": 2.0,
-            "rejected_mandatory": 6.0,
-            "decision_ms_per_step": 3.78995307999503
+            "rejected_mandatory": 14.0,
+            "decision_ms_per_step": 4.278500896737872
+          },
+          {
+            "total_handovers": 2500.0,
+            "ping_pong_rate": 0.0896,
+            "outage_rate": 0.0006134259259259259,
+            "total_outage_cell_steps": 53.0,
+            "rt_drop_rate": 0.2043962507179549,
+            "rt_drop_cell_p95": 0.31250066976680896,
+            "rt_drop_cell_cvar05": 0.45584143898962465,
+            "rt_drop_step_cvar10": 0.28382803198027756,
+            "rt_delivered_delay_ms": 27.470981776972895,
+            "effective_tput_mbps": 17.820514273451348,
+            "load_variance": 1.854552108503762,
+            "jain_fairness": 0.5573241131101843,
+            "mean_sat_rho": 1.3696762385132433,
+            "rejected_proactive": 4.0,
+            "rejected_mandatory": 49.0,
+            "decision_ms_per_step": 4.177072013396052
+          },
+          {
+            "total_handovers": 2462.0,
+            "ping_pong_rate": 0.0950446791226645,
+            "outage_rate": 0.0009143518518518518,
+            "total_outage_cell_steps": 79.0,
+            "rt_drop_rate": 0.1435775136387406,
+            "rt_drop_cell_p95": 0.34920956042611356,
+            "rt_drop_cell_cvar05": 0.37683789874475165,
+            "rt_drop_step_cvar10": 0.20524986450973923,
+            "rt_delivered_delay_ms": 27.474230786304854,
+            "effective_tput_mbps": 17.911816613489528,
+            "load_variance": 6.666529708624514,
+            "jain_fairness": 0.5779423396972847,
+            "mean_sat_rho": 1.4469296716788769,
+            "rejected_proactive": 1.0,
+            "rejected_mandatory": 3.0,
+            "decision_ms_per_step": 4.255771005021718
           }
         ]
       }
@@ -3303,7 +3303,7 @@
           "mean_sat_rho": 1.7234313025901544,
           "rejected_proactive": 9423.666666666666,
           "rejected_mandatory": 7098.666666666667,
-          "decision_ms_per_step": 0.08980648832271577
+          "decision_ms_per_step": 0.08677231447816464
         },
         "ci95": {
           "total_handovers": 121.12595611364414,
@@ -3321,7 +3321,7 @@
           "mean_sat_rho": 0.12499483541624248,
           "rejected_proactive": 134.82906973069436,
           "rejected_mandatory": 701.7459993790092,
-          "decision_ms_per_step": 0.00248516547688566
+          "decision_ms_per_step": 0.002141093962618879
         },
         "seeds": [
           1001,
@@ -3345,7 +3345,7 @@
             "mean_sat_rho": 1.7088293377994448,
             "rejected_proactive": 9438.0,
             "rejected_mandatory": 7702.0,
-            "decision_ms_per_step": 0.0922450633349096
+            "decision_ms_per_step": 0.08880729008524213
           },
           {
             "total_handovers": 1804.0,
@@ -3363,7 +3363,7 @@
             "mean_sat_rho": 1.6210006769286456,
             "rejected_proactive": 9535.0,
             "rejected_mandatory": 6463.0,
-            "decision_ms_per_step": 0.08798467164221317
+            "decision_ms_per_step": 0.08506625175262646
           },
           {
             "total_handovers": 1702.0,
@@ -3381,7 +3381,7 @@
             "mean_sat_rho": 1.8404638930423731,
             "rejected_proactive": 9298.0,
             "rejected_mandatory": 7131.0,
-            "decision_ms_per_step": 0.08918972999102455
+            "decision_ms_per_step": 0.08644340159662534
           }
         ]
       },
@@ -3402,7 +3402,7 @@
           "mean_sat_rho": 2.0620050181689193,
           "rejected_proactive": 2347.6666666666665,
           "rejected_mandatory": 3659.0,
-          "decision_ms_per_step": 2.119713502208672
+          "decision_ms_per_step": 2.0279166338918406
         },
         "ci95": {
           "total_handovers": 69.3518795707802,
@@ -3420,7 +3420,7 @@
           "mean_sat_rho": 0.46207099976225424,
           "rejected_proactive": 9.422507333212561,
           "rejected_mandatory": 856.7898125756009,
-          "decision_ms_per_step": 0.03138531643433605
+          "decision_ms_per_step": 0.026262424177049097
         },
         "seeds": [
           1001,
@@ -3444,7 +3444,7 @@
             "mean_sat_rho": 1.8407405875616905,
             "rejected_proactive": 2341.0,
             "rejected_mandatory": 3933.0,
-            "decision_ms_per_step": 2.123344921636393
+            "decision_ms_per_step": 2.003131383268434
           },
           {
             "total_handovers": 2392.0,
@@ -3462,7 +3462,7 @@
             "mean_sat_rho": 1.8120592976196577,
             "rejected_proactive": 2345.0,
             "rejected_mandatory": 2803.0,
-            "decision_ms_per_step": 2.145454100009374
+            "decision_ms_per_step": 2.0491344433200234
           },
           {
             "total_handovers": 2374.0,
@@ -3480,7 +3480,7 @@
             "mean_sat_rho": 2.53321516932541,
             "rejected_proactive": 2357.0,
             "rejected_mandatory": 4241.0,
-            "decision_ms_per_step": 2.090341484980248
+            "decision_ms_per_step": 2.0314840750870644
           }
         ]
       },
@@ -3501,7 +3501,7 @@
           "mean_sat_rho": 1.8081908797159396,
           "rejected_proactive": 987.0,
           "rejected_mandatory": 3928.0,
-          "decision_ms_per_step": 0.21537634777208345
+          "decision_ms_per_step": 0.20604646053672895
         },
         "ci95": {
           "total_handovers": 89.57102309216847,
@@ -3519,7 +3519,7 @@
           "mean_sat_rho": 0.026408613957683253,
           "rejected_proactive": 28.560457512675345,
           "rejected_mandatory": 342.424584008411,
-          "decision_ms_per_step": 0.006494449481693145
+          "decision_ms_per_step": 0.007455525759712881
         },
         "seeds": [
           1001,
@@ -3543,7 +3543,7 @@
             "mean_sat_rho": 1.8229105409075874,
             "rejected_proactive": 999.0,
             "rejected_mandatory": 4241.0,
-            "decision_ms_per_step": 0.22187793832623962
+            "decision_ms_per_step": 0.21281505835455997
           },
           {
             "total_handovers": 1971.0,
@@ -3561,7 +3561,7 @@
             "mean_sat_rho": 1.8203791215571288,
             "rejected_proactive": 958.0,
             "rejected_mandatory": 3637.0,
-            "decision_ms_per_step": 0.2110143683254743
+            "decision_ms_per_step": 0.19965431331608366
           },
           {
             "total_handovers": 1977.0,
@@ -3579,7 +3579,7 @@
             "mean_sat_rho": 1.7812829766831024,
             "rejected_proactive": 1004.0,
             "rejected_mandatory": 3906.0,
-            "decision_ms_per_step": 0.21323673666453638
+            "decision_ms_per_step": 0.2056700099395433
           }
         ]
       },
@@ -3600,7 +3600,7 @@
           "mean_sat_rho": 2.007105500541955,
           "rejected_proactive": 1358.6666666666667,
           "rejected_mandatory": 4084.6666666666665,
-          "decision_ms_per_step": 0.33269913222435815
+          "decision_ms_per_step": 0.31560726889842444
         },
         "ci95": {
           "total_handovers": 44.20996167280754,
@@ -3618,7 +3618,7 @@
           "mean_sat_rho": 0.3273794307895322,
           "rejected_proactive": 148.28076132046863,
           "rejected_mandatory": 389.6907425695977,
-          "decision_ms_per_step": 0.004648287303427926
+          "decision_ms_per_step": 0.006001578780645413
         },
         "seeds": [
           1001,
@@ -3642,7 +3642,7 @@
             "mean_sat_rho": 1.8278492996717022,
             "rejected_proactive": 1345.0,
             "rejected_mandatory": 4465.0,
-            "decision_ms_per_step": 0.3373987383156418
+            "decision_ms_per_step": 0.32171422151198686
           },
           {
             "total_handovers": 2305.0,
@@ -3660,7 +3660,7 @@
             "mean_sat_rho": 1.852607002527692,
             "rejected_proactive": 1496.0,
             "rejected_mandatory": 3995.0,
-            "decision_ms_per_step": 0.33090465168394684
+            "decision_ms_per_step": 0.3129499369000162
           },
           {
             "total_handovers": 2255.0,
@@ -3678,7 +3678,7 @@
             "mean_sat_rho": 2.340860199426472,
             "rejected_proactive": 1235.0,
             "rejected_mandatory": 3794.0,
-            "decision_ms_per_step": 0.32979400667348574
+            "decision_ms_per_step": 0.31215764828327036
           }
         ]
       },
@@ -3699,7 +3699,7 @@
           "mean_sat_rho": 1.777764324983737,
           "rejected_proactive": 45.0,
           "rejected_mandatory": 65.0,
-          "decision_ms_per_step": 1.166073356677973
+          "decision_ms_per_step": 1.1125287726463284
         },
         "ci95": {
           "total_handovers": 66.23846348191091,
@@ -3717,7 +3717,7 @@
           "mean_sat_rho": 0.07222565034783149,
           "rejected_proactive": 18.52519725491023,
           "rejected_mandatory": 26.75477776647254,
-          "decision_ms_per_step": 0.012321525486370263
+          "decision_ms_per_step": 0.04945987699184623
         },
         "seeds": [
           1001,
@@ -3741,7 +3741,7 @@
             "mean_sat_rho": 1.735061375304657,
             "rejected_proactive": 63.0,
             "rejected_mandatory": 82.0,
-            "decision_ms_per_step": 1.174102366697601
+            "decision_ms_per_step": 1.1595721848910518
           },
           {
             "total_handovers": 4032.0,
@@ -3759,7 +3759,7 @@
             "mean_sat_rho": 1.7470958841782123,
             "rejected_proactive": 41.0,
             "rejected_mandatory": 75.0,
-            "decision_ms_per_step": 1.170438064997749
+            "decision_ms_per_step": 1.073178363282447
           },
           {
             "total_handovers": 4062.0,
@@ -3777,7 +3777,7 @@
             "mean_sat_rho": 1.8511357154683412,
             "rejected_proactive": 31.0,
             "rejected_mandatory": 38.0,
-            "decision_ms_per_step": 1.1536796383385688
+            "decision_ms_per_step": 1.1048357697654865
           }
         ]
       },
@@ -3798,7 +3798,7 @@
           "mean_sat_rho": 2.139490006866564,
           "rejected_proactive": 3891.0,
           "rejected_mandatory": 4079.0,
-          "decision_ms_per_step": 1.5938248588801998
+          "decision_ms_per_step": 1.541974182768576
         },
         "ci95": {
           "total_handovers": 76.3897270580279,
@@ -3816,7 +3816,7 @@
           "mean_sat_rho": 0.603894915541021,
           "rejected_proactive": 452.3157416377782,
           "rejected_mandatory": 625.24,
-          "decision_ms_per_step": 0.05098438363602428
+          "decision_ms_per_step": 0.04901481730888062
         },
         "seeds": [
           1001,
@@ -3840,7 +3840,7 @@
             "mean_sat_rho": 1.7928002373089202,
             "rejected_proactive": 3499.0,
             "rejected_mandatory": 4398.0,
-            "decision_ms_per_step": 1.6259529150011076
+            "decision_ms_per_step": 1.5706504199867293
           },
           {
             "total_handovers": 2649.0,
@@ -3858,7 +3858,7 @@
             "mean_sat_rho": 1.8716440899666809,
             "rejected_proactive": 3876.0,
             "rejected_mandatory": 3441.0,
-            "decision_ms_per_step": 1.5423238133083335
+            "decision_ms_per_step": 1.4921481899849216
           },
           {
             "total_handovers": 2778.0,
@@ -3876,7 +3876,7 @@
             "mean_sat_rho": 2.7540256933240905,
             "rejected_proactive": 4298.0,
             "rejected_mandatory": 4398.0,
-            "decision_ms_per_step": 1.6131978483311589
+            "decision_ms_per_step": 1.5631239383340774
           }
         ]
       },
@@ -3897,7 +3897,7 @@
           "mean_sat_rho": 1.8848918270390478,
           "rejected_proactive": 168.33333333333334,
           "rejected_mandatory": 3286.6666666666665,
-          "decision_ms_per_step": 1.4980277227762901
+          "decision_ms_per_step": 1.4203110671466372
         },
         "ci95": {
           "total_handovers": 21.981535685914015,
@@ -3915,7 +3915,7 @@
           "mean_sat_rho": 0.32805285553525426,
           "rejected_proactive": 31.89310758002599,
           "rejected_mandatory": 638.282592517696,
-          "decision_ms_per_step": 0.05705825098259532
+          "decision_ms_per_step": 0.04123301689148662
         },
         "seeds": [
           1001,
@@ -3939,7 +3939,7 @@
             "mean_sat_rho": 1.7171321411841658,
             "rejected_proactive": 159.0,
             "rejected_mandatory": 3855.0,
-            "decision_ms_per_step": 1.55571144500603
+            "decision_ms_per_step": 1.4596071582248744
           },
           {
             "total_handovers": 2282.0,
@@ -3957,7 +3957,7 @@
             "mean_sat_rho": 1.7179039977459707,
             "rejected_proactive": 200.0,
             "rejected_mandatory": 2727.0,
-            "decision_ms_per_step": 1.4623408866585426
+            "decision_ms_per_step": 1.3876414615636652
           },
           {
             "total_handovers": 2308.0,
@@ -3975,7 +3975,7 @@
             "mean_sat_rho": 2.2196393421870066,
             "rejected_proactive": 146.0,
             "rejected_mandatory": 3278.0,
-            "decision_ms_per_step": 1.4760308366642978
+            "decision_ms_per_step": 1.4136845816513717
           }
         ]
       },
@@ -3996,7 +3996,7 @@
           "mean_sat_rho": 2.011892349189415,
           "rejected_proactive": 607.6666666666666,
           "rejected_mandatory": 2846.0,
-          "decision_ms_per_step": 1.4613315977829997
+          "decision_ms_per_step": 1.397748096622106
         },
         "ci95": {
           "total_handovers": 156.14119934640357,
@@ -4014,7 +4014,7 @@
           "mean_sat_rho": 0.468418674615322,
           "rejected_proactive": 160.67351631318851,
           "rejected_mandatory": 580.0154099102311,
-          "decision_ms_per_step": 0.042417181886840495
+          "decision_ms_per_step": 0.03635454519375651
         },
         "seeds": [
           1001,
@@ -4038,7 +4038,7 @@
             "mean_sat_rho": 1.7674592003281266,
             "rejected_proactive": 734.0,
             "rejected_mandatory": 3433.0,
-            "decision_ms_per_step": 1.501396560001922
+            "decision_ms_per_step": 1.4326394382927294
           },
           {
             "total_handovers": 2973.0,
@@ -4056,7 +4056,7 @@
             "mean_sat_rho": 1.7783889146091945,
             "rejected_proactive": 635.0,
             "rejected_mandatory": 2487.0,
-            "decision_ms_per_step": 1.4271163033542205
+            "decision_ms_per_step": 1.3693910998820986
           },
           {
             "total_handovers": 2714.0,
@@ -4074,7 +4074,7 @@
             "mean_sat_rho": 2.4898289326309238,
             "rejected_proactive": 454.0,
             "rejected_mandatory": 2618.0,
-            "decision_ms_per_step": 1.4554819299928567
+            "decision_ms_per_step": 1.3912137516914906
           }
         ]
       },
@@ -4095,7 +4095,7 @@
           "mean_sat_rho": 1.8817071511605998,
           "rejected_proactive": 688.0,
           "rejected_mandatory": 3096.3333333333335,
-          "decision_ms_per_step": 1.4989899922365009
+          "decision_ms_per_step": 1.4366204755181873
         },
         "ci95": {
           "total_handovers": 76.01442787026977,
@@ -4113,7 +4113,7 @@
           "mean_sat_rho": 0.31366586199633567,
           "rejected_proactive": 148.29227536636336,
           "rejected_mandatory": 585.1897585494052,
-          "decision_ms_per_step": 0.059109098253220325
+          "decision_ms_per_step": 0.040697963467943805
         },
         "seeds": [
           1001,
@@ -4137,7 +4137,7 @@
             "mean_sat_rho": 1.7024213405148494,
             "rejected_proactive": 621.0,
             "rejected_mandatory": 3647.0,
-            "decision_ms_per_step": 1.5556445600016862
+            "decision_ms_per_step": 1.47551166331444
           },
           {
             "total_handovers": 2568.0,
@@ -4155,7 +4155,7 @@
             "mean_sat_rho": 1.7417314359399756,
             "rejected_proactive": 839.0,
             "rejected_mandatory": 2621.0,
-            "decision_ms_per_step": 1.4527418783321384
+            "decision_ms_per_step": 1.4045625465708629
           },
           {
             "total_handovers": 2439.0,
@@ -4173,7 +4173,7 @@
             "mean_sat_rho": 2.2009686770269745,
             "rejected_proactive": 604.0,
             "rejected_mandatory": 3021.0,
-            "decision_ms_per_step": 1.4885835383756785
+            "decision_ms_per_step": 1.429787216669259
           }
         ]
       },
@@ -4194,7 +4194,7 @@
           "mean_sat_rho": 2.0525643036331953,
           "rejected_proactive": 740.6666666666666,
           "rejected_mandatory": 2924.3333333333335,
-          "decision_ms_per_step": 2.9055207288896177
+          "decision_ms_per_step": 2.795670029449361
         },
         "ci95": {
           "total_handovers": 61.117229431096874,
@@ -4212,7 +4212,7 @@
           "mean_sat_rho": 0.5089441248119891,
           "rejected_proactive": 215.02409952788497,
           "rejected_mandatory": 671.6533587432666,
-          "decision_ms_per_step": 0.06331260994572832
+          "decision_ms_per_step": 0.0683540061454545
         },
         "seeds": [
           1001,
@@ -4236,7 +4236,7 @@
             "mean_sat_rho": 1.7919705806331252,
             "rejected_proactive": 566.0,
             "rejected_mandatory": 3541.0,
-            "decision_ms_per_step": 2.9632520333204106
+            "decision_ms_per_step": 2.861543599877526
           },
           {
             "total_handovers": 2656.0,
@@ -4254,7 +4254,7 @@
             "mean_sat_rho": 1.793828394697364,
             "rejected_proactive": 943.0,
             "rejected_mandatory": 2357.0,
-            "decision_ms_per_step": 2.851542366679496
+            "decision_ms_per_step": 2.7428788917920124
           },
           {
             "total_handovers": 2585.0,
@@ -4272,46 +4272,46 @@
             "mean_sat_rho": 2.571893935569096,
             "rejected_proactive": 713.0,
             "rejected_mandatory": 2875.0,
-            "decision_ms_per_step": 2.901767786668946
+            "decision_ms_per_step": 2.782587596678544
           }
         ]
       },
       "TRA-HGDRL": {
         "mean": {
-          "total_handovers": 2628.6666666666665,
-          "ping_pong_rate": 0.09816108202664188,
-          "outage_rate": 0.0008140432098765432,
-          "total_outage_cell_steps": 70.33333333333333,
-          "rt_drop_rate": 0.19752667377290403,
-          "rt_drop_cell_p95": 0.2851185242777267,
-          "rt_drop_cell_cvar05": 0.42379196575772116,
-          "rt_drop_step_cvar10": 0.27670439561749155,
-          "rt_delivered_delay_ms": 26.124319408050493,
-          "effective_tput_mbps": 17.989017114949988,
-          "load_variance": 130.77389472221628,
-          "jain_fairness": 0.5260828456286797,
-          "mean_sat_rho": 1.9685178655991755,
-          "rejected_proactive": 10.0,
-          "rejected_mandatory": 33.333333333333336,
-          "decision_ms_per_step": 3.880641426115593
+          "total_handovers": 2618.6666666666665,
+          "ping_pong_rate": 0.09592300326142074,
+          "outage_rate": 0.0007368827160493828,
+          "total_outage_cell_steps": 63.666666666666664,
+          "rt_drop_rate": 0.19410331108266146,
+          "rt_drop_cell_p95": 0.2840880677590013,
+          "rt_drop_cell_cvar05": 0.4210331978080224,
+          "rt_drop_step_cvar10": 0.27420076528217646,
+          "rt_delivered_delay_ms": 25.840706818411775,
+          "effective_tput_mbps": 18.228247789291988,
+          "load_variance": 101.53925242926863,
+          "jain_fairness": 0.5167378982241136,
+          "mean_sat_rho": 2.0663835936851584,
+          "rejected_proactive": 7.0,
+          "rejected_mandatory": 29.666666666666668,
+          "decision_ms_per_step": 4.3543483445197735
         },
         "ci95": {
-          "total_handovers": 105.4845058659222,
-          "ping_pong_rate": 0.005551042839158447,
-          "outage_rate": 0.0002748352809950389,
-          "total_outage_cell_steps": 23.74576827797136,
-          "rt_drop_rate": 0.04964283380100453,
-          "rt_drop_cell_p95": 0.13207535578120333,
-          "rt_drop_cell_cvar05": 0.04648355513658025,
-          "rt_drop_step_cvar10": 0.0701385251433412,
-          "rt_delivered_delay_ms": 3.343648346149869,
-          "effective_tput_mbps": 1.0736586046778134,
-          "load_variance": 226.15235056962595,
-          "jain_fairness": 0.02524526898767758,
-          "mean_sat_rho": 0.3170072175401306,
-          "rejected_proactive": 11.14503177803156,
-          "rejected_mandatory": 39.36841599274447,
-          "decision_ms_per_step": 0.06529182590165356
+          "total_handovers": 167.61661068574853,
+          "ping_pong_rate": 0.01319822926082446,
+          "outage_rate": 0.00021334261203815688,
+          "total_outage_cell_steps": 18.432801680096755,
+          "rt_drop_rate": 0.05051452976725487,
+          "rt_drop_cell_p95": 0.11668009832130488,
+          "rt_drop_cell_cvar05": 0.04649961177747033,
+          "rt_drop_step_cvar10": 0.06995523381357394,
+          "rt_delivered_delay_ms": 3.3181137074366998,
+          "effective_tput_mbps": 0.9237930022506093,
+          "load_variance": 166.45426654256195,
+          "jain_fairness": 0.020512404719029414,
+          "mean_sat_rho": 0.1859047884170483,
+          "rejected_proactive": 8.54344192933972,
+          "rejected_mandatory": 39.59544979469793,
+          "decision_ms_per_step": 0.003827102623859211
         },
         "seeds": [
           1001,
@@ -4320,58 +4320,58 @@
         ],
         "cases": [
           {
-            "total_handovers": 2736.0,
-            "ping_pong_rate": 0.10380116959064327,
-            "outage_rate": 0.000625,
-            "total_outage_cell_steps": 54.0,
-            "rt_drop_rate": 0.22863563549934188,
-            "rt_drop_cell_p95": 0.15044545386620126,
-            "rt_drop_cell_cvar05": 0.41582854115016765,
-            "rt_drop_step_cvar10": 0.32811544865274006,
-            "rt_delivered_delay_ms": 22.712436494737087,
-            "effective_tput_mbps": 19.075188839651684,
-            "load_variance": 4.897860574360102,
-            "jain_fairness": 0.5502139748163005,
-            "mean_sat_rho": 1.788078745646978,
-            "rejected_proactive": 2.0,
-            "rejected_mandatory": 19.0,
-            "decision_ms_per_step": 3.84049762166948
+            "total_handovers": 2785.0,
+            "ping_pong_rate": 0.1073608617594255,
+            "outage_rate": 0.0005208333333333333,
+            "total_outage_cell_steps": 45.0,
+            "rt_drop_rate": 0.22800303366846617,
+            "rt_drop_cell_p95": 0.16563840822956397,
+            "rt_drop_cell_cvar05": 0.420638012052867,
+            "rt_drop_step_cvar10": 0.32796407244148257,
+            "rt_delivered_delay_ms": 22.455508985757216,
+            "effective_tput_mbps": 19.156045549077803,
+            "load_variance": 15.998359165500414,
+            "jain_fairness": 0.5263035588740285,
+            "mean_sat_rho": 1.9567688659775395,
+            "rejected_proactive": 6.0,
+            "rejected_mandatory": 18.0,
+            "decision_ms_per_step": 4.35818833331723
           },
           {
-            "total_handovers": 2568.0,
-            "ping_pong_rate": 0.09579439252336448,
-            "outage_rate": 0.0007291666666666667,
-            "total_outage_cell_steps": 63.0,
-            "rt_drop_rate": 0.21659434687508658,
-            "rt_drop_cell_p95": 0.3568984430933797,
-            "rt_drop_cell_cvar05": 0.46826809787874335,
-            "rt_drop_step_cvar10": 0.29411926095938185,
-            "rt_delivered_delay_ms": 27.826243081760953,
-            "effective_tput_mbps": 17.321921314033318,
-            "load_variance": 26.210514318577886,
-            "jain_fairness": 0.506209070946528,
-            "mean_sat_rho": 1.8262310813742129,
-            "rejected_proactive": 21.0,
-            "rejected_mandatory": 73.0,
-            "decision_ms_per_step": 3.8546649250004825
+            "total_handovers": 2570.0,
+            "ping_pong_rate": 0.0840466926070039,
+            "outage_rate": 0.0008217592592592593,
+            "total_outage_cell_steps": 71.0,
+            "rt_drop_rate": 0.21078090556642087,
+            "rt_drop_cell_p95": 0.33287460654664014,
+            "rt_drop_cell_cvar05": 0.4623210440854826,
+            "rt_drop_step_cvar10": 0.2879856583635442,
+            "rt_delivered_delay_ms": 27.58997945242184,
+            "effective_tput_mbps": 17.620024668502,
+            "load_variance": 17.23034263479799,
+            "jain_fairness": 0.4958319644470265,
+            "mean_sat_rho": 1.9871101076327624,
+            "rejected_proactive": 15.0,
+            "rejected_mandatory": 69.0,
+            "decision_ms_per_step": 4.3530438534920295
           },
           {
-            "total_handovers": 2582.0,
-            "ping_pong_rate": 0.09488768396591789,
-            "outage_rate": 0.0010879629629629629,
-            "total_outage_cell_steps": 94.0,
-            "rt_drop_rate": 0.14735003894428364,
-            "rt_drop_cell_p95": 0.3480116758735992,
-            "rt_drop_cell_cvar05": 0.38727925824425247,
-            "rt_drop_step_cvar10": 0.20787847724035272,
-            "rt_delivered_delay_ms": 27.834278647653434,
-            "effective_tput_mbps": 17.56994119116496,
-            "load_variance": 361.2133092737109,
-            "jain_fairness": 0.5218254911232106,
-            "mean_sat_rho": 2.2912437697763353,
-            "rejected_proactive": 7.0,
-            "rejected_mandatory": 8.0,
-            "decision_ms_per_step": 3.9467617316768155
+            "total_handovers": 2501.0,
+            "ping_pong_rate": 0.09636145541783286,
+            "outage_rate": 0.0008680555555555555,
+            "total_outage_cell_steps": 75.0,
+            "rt_drop_rate": 0.14352599401309746,
+            "rt_drop_cell_p95": 0.3537511885007998,
+            "rt_drop_cell_cvar05": 0.3801405372857175,
+            "rt_drop_step_cvar10": 0.20665256504150267,
+            "rt_delivered_delay_ms": 27.476632017056268,
+            "effective_tput_mbps": 17.90867315029616,
+            "load_variance": 271.3890554875075,
+            "jain_fairness": 0.5280781713512861,
+            "mean_sat_rho": 2.2552718074451743,
+            "rejected_proactive": 0.0,
+            "rejected_mandatory": 2.0,
+            "decision_ms_per_step": 4.35181284675006
           }
         ]
       }
@@ -4402,7 +4402,7 @@
           "mean_sat_rho": 1.1431050781571532,
           "rejected_proactive": 8892.666666666666,
           "rejected_mandatory": 6833.0,
-          "decision_ms_per_step": 0.08661938555380604
+          "decision_ms_per_step": 0.08339157005846372
         },
         "ci95": {
           "total_handovers": 63.1101062517812,
@@ -4420,7 +4420,7 @@
           "mean_sat_rho": 0.02246078716371274,
           "rejected_proactive": 94.57775730993932,
           "rejected_mandatory": 600.3820521412457,
-          "decision_ms_per_step": 0.003265828992178706
+          "decision_ms_per_step": 0.0020674902923635326
         },
         "seeds": [
           1001,
@@ -4444,7 +4444,7 @@
             "mean_sat_rho": 1.1523886361171192,
             "rejected_proactive": 8970.0,
             "rejected_mandatory": 7368.0,
-            "decision_ms_per_step": 0.08903054999791493
+            "decision_ms_per_step": 0.08515569492980528
           },
           {
             "total_handovers": 1787.0,
@@ -4462,7 +4462,7 @@
             "mean_sat_rho": 1.1203159040860038,
             "rejected_proactive": 8804.0,
             "rejected_mandatory": 6307.0,
-            "decision_ms_per_step": 0.08342162498896262
+            "decision_ms_per_step": 0.08150752337921101
           },
           {
             "total_handovers": 1753.0,
@@ -4480,7 +4480,7 @@
             "mean_sat_rho": 1.1566106942683363,
             "rejected_proactive": 8904.0,
             "rejected_mandatory": 6824.0,
-            "decision_ms_per_step": 0.08740598167454057
+            "decision_ms_per_step": 0.08351149186637485
           }
         ]
       },
@@ -4501,7 +4501,7 @@
           "mean_sat_rho": 1.1921692121019583,
           "rejected_proactive": 2127.0,
           "rejected_mandatory": 3047.6666666666665,
-          "decision_ms_per_step": 2.138708771657447
+          "decision_ms_per_step": 2.0499978983126415
         },
         "ci95": {
           "total_handovers": 83.7108430518081,
@@ -4519,7 +4519,7 @@
           "mean_sat_rho": 0.025517275670367552,
           "rejected_proactive": 80.34406346042833,
           "rejected_mandatory": 677.3412655703507,
-          "decision_ms_per_step": 0.019800225794804102
+          "decision_ms_per_step": 0.027907172376081205
         },
         "seeds": [
           1001,
@@ -4543,7 +4543,7 @@
             "mean_sat_rho": 1.2044817893045563,
             "rejected_proactive": 2198.0,
             "rejected_mandatory": 3255.0,
-            "decision_ms_per_step": 2.1457988100049383
+            "decision_ms_per_step": 2.0278691250253664
           },
           {
             "total_handovers": 2698.0,
@@ -4561,7 +4561,7 @@
             "mean_sat_rho": 1.1661437303468525,
             "rejected_proactive": 2056.0,
             "rejected_mandatory": 2373.0,
-            "decision_ms_per_step": 2.1515484766435597
+            "decision_ms_per_step": 2.0765842099232636
           },
           {
             "total_handovers": 2639.0,
@@ -4579,7 +4579,7 @@
             "mean_sat_rho": 1.205882116654466,
             "rejected_proactive": 2127.0,
             "rejected_mandatory": 3515.0,
-            "decision_ms_per_step": 2.118779028323843
+            "decision_ms_per_step": 2.045540359989294
           }
         ]
       },
@@ -4600,7 +4600,7 @@
           "mean_sat_rho": 1.1766509728379522,
           "rejected_proactive": 595.0,
           "rejected_mandatory": 3668.0,
-          "decision_ms_per_step": 0.21153206555532558
+          "decision_ms_per_step": 0.20141017329782093
         },
         "ci95": {
           "total_handovers": 17.904194418565105,
@@ -4618,7 +4618,7 @@
           "mean_sat_rho": 0.02089199171080319,
           "rejected_proactive": 54.89166542685086,
           "rejected_mandatory": 491.47561811345236,
-          "decision_ms_per_step": 0.009253668170476992
+          "decision_ms_per_step": 0.011362588291876172
         },
         "seeds": [
           1001,
@@ -4642,7 +4642,7 @@
             "mean_sat_rho": 1.1755264601932982,
             "rejected_proactive": 539.0,
             "rejected_mandatory": 4169.0,
-            "decision_ms_per_step": 0.2209745833215493
+            "decision_ms_per_step": 0.21300164816542141
           },
           {
             "total_handovers": 1912.0,
@@ -4660,7 +4660,7 @@
             "mean_sat_rho": 1.1587766914495112,
             "rejected_proactive": 624.0,
             "rejected_mandatory": 3398.0,
-            "decision_ms_per_step": 0.20680749335800405
+            "decision_ms_per_step": 0.19538591838985062
           },
           {
             "total_handovers": 1933.0,
@@ -4678,7 +4678,7 @@
             "mean_sat_rho": 1.1956497668710468,
             "rejected_proactive": 622.0,
             "rejected_mandatory": 3437.0,
-            "decision_ms_per_step": 0.20681411998642338
+            "decision_ms_per_step": 0.19584295333819077
           }
         ]
       },
@@ -4699,7 +4699,7 @@
           "mean_sat_rho": 1.1857135912172623,
           "rejected_proactive": 875.3333333333334,
           "rejected_mandatory": 3957.0,
-          "decision_ms_per_step": 0.3091770927822937
+          "decision_ms_per_step": 0.3004806490247978
         },
         "ci95": {
           "total_handovers": 100.78924016646486,
@@ -4717,7 +4717,7 @@
           "mean_sat_rho": 0.012971744588777808,
           "rejected_proactive": 138.5251559986288,
           "rejected_mandatory": 619.5129768885663,
-          "decision_ms_per_step": 0.012775046296332188
+          "decision_ms_per_step": 0.011296631045016386
         },
         "seeds": [
           1001,
@@ -4741,7 +4741,7 @@
             "mean_sat_rho": 1.1961037451934171,
             "rejected_proactive": 948.0,
             "rejected_mandatory": 4517.0,
-            "decision_ms_per_step": 0.3193851266632919
+            "decision_ms_per_step": 0.3096964451591096
           },
           {
             "total_handovers": 1968.0,
@@ -4759,7 +4759,7 @@
             "mean_sat_rho": 1.1734166335189937,
             "rejected_proactive": 734.0,
             "rejected_mandatory": 3423.0,
-            "decision_ms_per_step": 0.29705201166658907
+            "decision_ms_per_step": 0.2898761985488818
           },
           {
             "total_handovers": 2063.0,
@@ -4777,7 +4777,7 @@
             "mean_sat_rho": 1.1876203949393758,
             "rejected_proactive": 944.0,
             "rejected_mandatory": 3931.0,
-            "decision_ms_per_step": 0.31109414001700014
+            "decision_ms_per_step": 0.30186930336640216
           }
         ]
       },
@@ -4798,7 +4798,7 @@
           "mean_sat_rho": 1.1951576834663704,
           "rejected_proactive": 18.666666666666668,
           "rejected_mandatory": 69.0,
-          "decision_ms_per_step": 1.172284078334087
+          "decision_ms_per_step": 1.1162940811441835
         },
         "ci95": {
           "total_handovers": 204.82494943514843,
@@ -4816,7 +4816,7 @@
           "mean_sat_rho": 0.030682497458170113,
           "rejected_proactive": 6.232402782590712,
           "rejected_mandatory": 19.632639489720514,
-          "decision_ms_per_step": 0.07387956089274705
+          "decision_ms_per_step": 0.015610603760764594
         },
         "seeds": [
           1001,
@@ -4840,7 +4840,7 @@
             "mean_sat_rho": 1.1861852413567242,
             "rejected_proactive": 15.0,
             "rejected_mandatory": 50.0,
-            "decision_ms_per_step": 1.159207481661421
+            "decision_ms_per_step": 1.1005943898999249
           },
           {
             "total_handovers": 2834.0,
@@ -4858,7 +4858,7 @@
             "mean_sat_rho": 1.1736670664545001,
             "rejected_proactive": 16.0,
             "rejected_mandatory": 84.0,
-            "decision_ms_per_step": 1.1145247366600113
+            "decision_ms_per_step": 1.1218106817735436
           },
           {
             "total_handovers": 3187.0,
@@ -4876,7 +4876,7 @@
             "mean_sat_rho": 1.2256207425878867,
             "rejected_proactive": 25.0,
             "rejected_mandatory": 73.0,
-            "decision_ms_per_step": 1.2431200166808292
+            "decision_ms_per_step": 1.1264771717590822
           }
         ]
       },
@@ -4897,7 +4897,7 @@
           "mean_sat_rho": 1.2093034437165457,
           "rejected_proactive": 3529.6666666666665,
           "rejected_mandatory": 4161.333333333333,
-          "decision_ms_per_step": 1.5301405255579283
+          "decision_ms_per_step": 1.4761275027437175
         },
         "ci95": {
           "total_handovers": 35.71887518447977,
@@ -4915,7 +4915,7 @@
           "mean_sat_rho": 0.019274829618182072,
           "rejected_proactive": 394.355268817908,
           "rejected_mandatory": 634.2958259711666,
-          "decision_ms_per_step": 0.0751134745858456
+          "decision_ms_per_step": 0.06356749790576133
         },
         "seeds": [
           1001,
@@ -4939,7 +4939,7 @@
             "mean_sat_rho": 1.2028705684588175,
             "rejected_proactive": 3134.0,
             "rejected_mandatory": 4779.0,
-            "decision_ms_per_step": 1.5979641750057756
+            "decision_ms_per_step": 1.5291389199531598
           },
           {
             "total_handovers": 2427.0,
@@ -4957,7 +4957,7 @@
             "mean_sat_rho": 1.1964235475004565,
             "rejected_proactive": 3664.0,
             "rejected_mandatory": 3685.0,
-            "decision_ms_per_step": 1.465309973341391
+            "decision_ms_per_step": 1.4172501500919072
           },
           {
             "total_handovers": 2455.0,
@@ -4975,7 +4975,7 @@
             "mean_sat_rho": 1.2286162151903632,
             "rejected_proactive": 3791.0,
             "rejected_mandatory": 4020.0,
-            "decision_ms_per_step": 1.527147428326619
+            "decision_ms_per_step": 1.481993438186085
           }
         ]
       },
@@ -4996,7 +4996,7 @@
           "mean_sat_rho": 1.1962083618110417,
           "rejected_proactive": 199.0,
           "rejected_mandatory": 3283.0,
-          "decision_ms_per_step": 1.4052985316589508
+          "decision_ms_per_step": 1.3465581882701372
         },
         "ci95": {
           "total_handovers": 15.308089364777043,
@@ -5014,7 +5014,7 @@
           "mean_sat_rho": 0.01600179317460637,
           "rejected_proactive": 40.75354872073515,
           "rejected_mandatory": 631.4394843530139,
-          "decision_ms_per_step": 0.044481738073796996
+          "decision_ms_per_step": 0.04320774135278844
         },
         "seeds": [
           1001,
@@ -5038,7 +5038,7 @@
             "mean_sat_rho": 1.191741337502175,
             "rejected_proactive": 160.0,
             "rejected_mandatory": 3921.0,
-            "decision_ms_per_step": 1.4491463416637391
+            "decision_ms_per_step": 1.3867426716024056
           },
           {
             "total_handovers": 2245.0,
@@ -5056,7 +5056,7 @@
             "mean_sat_rho": 1.1848405584060335,
             "rejected_proactive": 206.0,
             "rejected_mandatory": 2886.0,
-            "decision_ms_per_step": 1.373216666653813
+            "decision_ms_per_step": 1.3107554215336374
           },
           {
             "total_handovers": 2218.0,
@@ -5074,7 +5074,7 @@
             "mean_sat_rho": 1.2120431895249164,
             "rejected_proactive": 231.0,
             "rejected_mandatory": 3042.0,
-            "decision_ms_per_step": 1.3935325866593
+            "decision_ms_per_step": 1.3421764716743685
           }
         ]
       },
@@ -5095,7 +5095,7 @@
           "mean_sat_rho": 1.2050178067179778,
           "rejected_proactive": 755.0,
           "rejected_mandatory": 2579.6666666666665,
-          "decision_ms_per_step": 1.3725590605544211
+          "decision_ms_per_step": 1.321717403892156
         },
         "ci95": {
           "total_handovers": 227.7764002993579,
@@ -5113,7 +5113,7 @@
           "mean_sat_rho": 0.015211995239912662,
           "rejected_proactive": 200.73819500367472,
           "rejected_mandatory": 430.70278403764445,
-          "decision_ms_per_step": 0.04783574148259639
+          "decision_ms_per_step": 0.03361663041060403
         },
         "seeds": [
           1001,
@@ -5137,7 +5137,7 @@
             "mean_sat_rho": 1.2061199270755325,
             "rejected_proactive": 841.0,
             "rejected_mandatory": 3011.0,
-            "decision_ms_per_step": 1.4053788516654702
+            "decision_ms_per_step": 1.3423081848425984
           },
           {
             "total_handovers": 2877.0,
@@ -5155,7 +5155,7 @@
             "mean_sat_rho": 1.1910578427179725,
             "rejected_proactive": 873.0,
             "rejected_mandatory": 2291.0,
-            "decision_ms_per_step": 1.3248585416734688
+            "decision_ms_per_step": 1.2876623752284406
           },
           {
             "total_handovers": 2585.0,
@@ -5173,7 +5173,7 @@
             "mean_sat_rho": 1.217875650360428,
             "rejected_proactive": 551.0,
             "rejected_mandatory": 2437.0,
-            "decision_ms_per_step": 1.3874397883243244
+            "decision_ms_per_step": 1.335181651605429
           }
         ]
       },
@@ -5194,7 +5194,7 @@
           "mean_sat_rho": 1.201585682725843,
           "rejected_proactive": 661.0,
           "rejected_mandatory": 3130.0,
-          "decision_ms_per_step": 1.4396237405708234
+          "decision_ms_per_step": 1.3791916133737283
         },
         "ci95": {
           "total_handovers": 72.34320792813472,
@@ -5212,7 +5212,7 @@
           "mean_sat_rho": 0.023438264827408864,
           "rejected_proactive": 141.5322681699595,
           "rejected_mandatory": 642.6000813362331,
-          "decision_ms_per_step": 0.04733593966487205
+          "decision_ms_per_step": 0.05380350950228734
         },
         "seeds": [
           1001,
@@ -5236,7 +5236,7 @@
             "mean_sat_rho": 1.2085916686390816,
             "rejected_proactive": 607.0,
             "rejected_mandatory": 3739.0,
-            "decision_ms_per_step": 1.470597320004951
+            "decision_ms_per_step": 1.4193954033301754
           },
           {
             "total_handovers": 2367.0,
@@ -5254,7 +5254,7 @@
             "mean_sat_rho": 1.1782789067576762,
             "rejected_proactive": 804.0,
             "rejected_mandatory": 2615.0,
-            "decision_ms_per_step": 1.3920388366977932
+            "decision_ms_per_step": 1.326711086536913
           },
           {
             "total_handovers": 2243.0,
@@ -5272,7 +5272,7 @@
             "mean_sat_rho": 1.2178864727807714,
             "rejected_proactive": 572.0,
             "rejected_mandatory": 3036.0,
-            "decision_ms_per_step": 1.4562350650097262
+            "decision_ms_per_step": 1.3914683502540963
           }
         ]
       },
@@ -5293,7 +5293,7 @@
           "mean_sat_rho": 1.2112923558167763,
           "rejected_proactive": 775.0,
           "rejected_mandatory": 2633.6666666666665,
-          "decision_ms_per_step": 2.778107202784162
+          "decision_ms_per_step": 2.670995322773201
         },
         "ci95": {
           "total_handovers": 13.212848965222367,
@@ -5311,7 +5311,7 @@
           "mean_sat_rho": 0.014286875892750106,
           "rejected_proactive": 261.3668145219154,
           "rejected_mandatory": 701.5963513144704,
-          "decision_ms_per_step": 0.0746523388535271
+          "decision_ms_per_step": 0.08177158252542162
         },
         "seeds": [
           1001,
@@ -5335,7 +5335,7 @@
             "mean_sat_rho": 1.207483123893235,
             "rejected_proactive": 553.0,
             "rejected_mandatory": 3254.0,
-            "decision_ms_per_step": 2.8372140399915224
+            "decision_ms_per_step": 2.721220415054025
           },
           {
             "total_handovers": 2588.0,
@@ -5353,7 +5353,7 @@
             "mean_sat_rho": 1.2010102739709594,
             "rejected_proactive": 1014.0,
             "rejected_mandatory": 2014.0,
-            "decision_ms_per_step": 2.706938196699108
+            "decision_ms_per_step": 2.5881783215785013
           },
           {
             "total_handovers": 2573.0,
@@ -5371,46 +5371,46 @@
             "mean_sat_rho": 1.2253836695861346,
             "rejected_proactive": 758.0,
             "rejected_mandatory": 2633.0,
-            "decision_ms_per_step": 2.790169371661856
+            "decision_ms_per_step": 2.703587231687076
           }
         ]
       },
       "TRA-HGDRL": {
         "mean": {
-          "total_handovers": 2478.3333333333335,
-          "ping_pong_rate": 0.09709289486133765,
+          "total_handovers": 2465.3333333333335,
+          "ping_pong_rate": 0.09441493074020431,
           "outage_rate": 0.0007098765432098766,
           "total_outage_cell_steps": 61.333333333333336,
-          "rt_drop_rate": 0.19363303733237444,
-          "rt_drop_cell_p95": 0.27916334083332606,
-          "rt_drop_cell_cvar05": 0.4206865996449795,
-          "rt_drop_step_cvar10": 0.27266639830586675,
-          "rt_delivered_delay_ms": 25.916235029309888,
-          "effective_tput_mbps": 18.178943641324654,
-          "load_variance": 1.0718339797233396,
-          "jain_fairness": 0.5770995058957177,
-          "mean_sat_rho": 1.1899123500062734,
-          "rejected_proactive": 6.333333333333333,
-          "rejected_mandatory": 33.0,
-          "decision_ms_per_step": 3.677496339435796
+          "rt_drop_rate": 0.1910984605376461,
+          "rt_drop_cell_p95": 0.27181744636088556,
+          "rt_drop_cell_cvar05": 0.41462087224893424,
+          "rt_drop_step_cvar10": 0.27092612477484934,
+          "rt_delivered_delay_ms": 25.758797449669814,
+          "effective_tput_mbps": 18.378596429407605,
+          "load_variance": 1.0563606197150281,
+          "jain_fairness": 0.5883841387088334,
+          "mean_sat_rho": 1.1904842798212856,
+          "rejected_proactive": 1.6666666666666667,
+          "rejected_mandatory": 31.0,
+          "decision_ms_per_step": 4.128291280002386
         },
         "ci95": {
-          "total_handovers": 92.71119985081512,
-          "ping_pong_rate": 0.007989283094632538,
-          "outage_rate": 0.00012921487145696272,
-          "total_outage_cell_steps": 11.164164893881576,
-          "rt_drop_rate": 0.05020439055833481,
-          "rt_drop_cell_p95": 0.12925091302368324,
-          "rt_drop_cell_cvar05": 0.045113549671032656,
-          "rt_drop_step_cvar10": 0.07045171760445584,
-          "rt_delivered_delay_ms": 3.3021472104060736,
-          "effective_tput_mbps": 1.043614876024348,
-          "load_variance": 0.1030410109075362,
-          "jain_fairness": 0.029196306772969756,
-          "mean_sat_rho": 0.012032420491259974,
-          "rejected_proactive": 8.789701044088158,
-          "rejected_mandatory": 32.26567216098248,
-          "decision_ms_per_step": 0.059841776988231156
+          "total_handovers": 129.17343448936307,
+          "ping_pong_rate": 0.01393352980038589,
+          "outage_rate": 0.0002649843697311193,
+          "total_outage_cell_steps": 22.894649544768704,
+          "rt_drop_rate": 0.050252795011188935,
+          "rt_drop_cell_p95": 0.11865278684615668,
+          "rt_drop_cell_cvar05": 0.04727881547762725,
+          "rt_drop_step_cvar10": 0.07233582054434444,
+          "rt_delivered_delay_ms": 3.3526558758310903,
+          "effective_tput_mbps": 0.9787736981989621,
+          "load_variance": 0.08283459579934173,
+          "jain_fairness": 0.022840051747103827,
+          "mean_sat_rho": 0.01687215698355687,
+          "rejected_proactive": 2.35562683330314,
+          "rejected_mandatory": 43.35692486020351,
+          "decision_ms_per_step": 0.05764525072741289
         },
         "seeds": [
           1001,
@@ -5419,58 +5419,58 @@
         ],
         "cases": [
           {
-            "total_handovers": 2555.0,
-            "ping_pong_rate": 0.09510763209393347,
-            "outage_rate": 0.0005787037037037037,
-            "total_outage_cell_steps": 50.0,
-            "rt_drop_rate": 0.2261001147968911,
-            "rt_drop_cell_p95": 0.1472772484807507,
-            "rt_drop_cell_cvar05": 0.413306749986836,
-            "rt_drop_step_cvar10": 0.3253227215410181,
-            "rt_delivered_delay_ms": 22.54777025388809,
-            "effective_tput_mbps": 19.226634209150852,
-            "load_variance": 1.0073785177308778,
-            "jain_fairness": 0.5903325902632026,
-            "mean_sat_rho": 1.191982940865722,
-            "rejected_proactive": 4.0,
-            "rejected_mandatory": 32.0,
-            "decision_ms_per_step": 3.6376765900043515
-          },
-          {
-            "total_handovers": 2488.0,
-            "ping_pong_rate": 0.0912379421221865,
-            "outage_rate": 0.000787037037037037,
-            "total_outage_cell_steps": 68.0,
-            "rt_drop_rate": 0.21171745574886613,
-            "rt_drop_cell_p95": 0.3443899693879854,
-            "rt_drop_cell_cvar05": 0.4637277177720496,
-            "rt_drop_step_cvar10": 0.2887240799848435,
-            "rt_delivered_delay_ms": 27.67411108620246,
-            "effective_tput_mbps": 17.489906497871708,
-            "load_variance": 1.1760029927470044,
-            "jain_fairness": 0.5473670979601476,
-            "mean_sat_rho": 1.178396306201795,
-            "rejected_proactive": 15.0,
-            "rejected_mandatory": 62.0,
-            "decision_ms_per_step": 3.657314923323914
-          },
-          {
-            "total_handovers": 2392.0,
-            "ping_pong_rate": 0.10493311036789298,
-            "outage_rate": 0.0007638888888888889,
-            "total_outage_cell_steps": 66.0,
-            "rt_drop_rate": 0.1430815414513661,
-            "rt_drop_cell_p95": 0.3458228046312421,
-            "rt_drop_cell_cvar05": 0.38502533117605303,
-            "rt_drop_step_cvar10": 0.20395239339173862,
-            "rt_delivered_delay_ms": 27.526823747839124,
-            "effective_tput_mbps": 17.820290216951403,
-            "load_variance": 1.032120428692137,
-            "jain_fairness": 0.5935988294638026,
-            "mean_sat_rho": 1.199357802951303,
+            "total_handovers": 2596.0,
+            "ping_pong_rate": 0.09976887519260401,
+            "outage_rate": 0.0004398148148148148,
+            "total_outage_cell_steps": 38.0,
+            "rt_drop_rate": 0.22484124891399104,
+            "rt_drop_cell_p95": 0.15106235048606925,
+            "rt_drop_cell_cvar05": 0.4091171803046592,
+            "rt_drop_step_cvar10": 0.32374018507055446,
+            "rt_delivered_delay_ms": 22.337727867265404,
+            "effective_tput_mbps": 19.374059830176574,
+            "load_variance": 1.0108424751414729,
+            "jain_fairness": 0.5989329987564871,
+            "mean_sat_rho": 1.2043460598747224,
             "rejected_proactive": 0.0,
+            "rejected_mandatory": 13.0,
+            "decision_ms_per_step": 4.113943383332905
+          },
+          {
+            "total_handovers": 2415.0,
+            "ping_pong_rate": 0.0803312629399586,
+            "outage_rate": 0.0008564814814814815,
+            "total_outage_cell_steps": 74.0,
+            "rt_drop_rate": 0.20766613034967132,
+            "rt_drop_cell_p95": 0.32458646793142454,
+            "rt_drop_cell_cvar05": 0.4588802138876046,
+            "rt_drop_step_cvar10": 0.2891752434137634,
+            "rt_delivered_delay_ms": 27.47567587085115,
+            "effective_tput_mbps": 17.810767331699722,
+            "load_variance": 1.1407998589822275,
+            "jain_fairness": 0.5651118055450823,
+            "mean_sat_rho": 1.1747106610588365,
+            "rejected_proactive": 4.0,
+            "rejected_mandatory": 75.0,
+            "decision_ms_per_step": 4.086062836552931
+          },
+          {
+            "total_handovers": 2385.0,
+            "ping_pong_rate": 0.10314465408805032,
+            "outage_rate": 0.0008333333333333334,
+            "total_outage_cell_steps": 72.0,
+            "rt_drop_rate": 0.14078800234927585,
+            "rt_drop_cell_p95": 0.3398035206651629,
+            "rt_drop_cell_cvar05": 0.3758652225545389,
+            "rt_drop_step_cvar10": 0.1998629458402301,
+            "rt_delivered_delay_ms": 27.462988610892893,
+            "effective_tput_mbps": 17.950962126346518,
+            "load_variance": 1.0174395250213844,
+            "jain_fairness": 0.6011076118249309,
+            "mean_sat_rho": 1.192396118530298,
+            "rejected_proactive": 1.0,
             "rejected_mandatory": 5.0,
-            "decision_ms_per_step": 3.7374975049791224
+            "decision_ms_per_step": 4.184867620121319
           }
         ]
       }
@@ -5493,7 +5493,7 @@
           "mean_sat_rho": 1.1431258859201385,
           "rejected_proactive": 8892.666666666666,
           "rejected_mandatory": 6833.0,
-          "decision_ms_per_step": 0.08451977222193818
+          "decision_ms_per_step": 0.08335829990553774
         },
         "ci95": {
           "total_handovers": 63.1101062517812,
@@ -5511,7 +5511,7 @@
           "mean_sat_rho": 0.022456330144531158,
           "rejected_proactive": 94.57775730993932,
           "rejected_mandatory": 600.3820521412457,
-          "decision_ms_per_step": 0.002373315952698752
+          "decision_ms_per_step": 0.0024099245820260367
         },
         "seeds": [
           1001,
@@ -5535,7 +5535,7 @@
             "mean_sat_rho": 1.1524161373586086,
             "rejected_proactive": 8970.0,
             "rejected_mandatory": 7368.0,
-            "decision_ms_per_step": 0.08540659500946883
+            "decision_ms_per_step": 0.08528139812066608
           },
           {
             "total_handovers": 1787.0,
@@ -5553,7 +5553,7 @@
             "mean_sat_rho": 1.120340242906428,
             "rejected_proactive": 8804.0,
             "rejected_mandatory": 6307.0,
-            "decision_ms_per_step": 0.0821247416706683
+            "decision_ms_per_step": 0.08106946999760112
           },
           {
             "total_handovers": 1753.0,
@@ -5571,7 +5571,7 @@
             "mean_sat_rho": 1.1566212774953788,
             "rejected_proactive": 8904.0,
             "rejected_mandatory": 6824.0,
-            "decision_ms_per_step": 0.08602797998567742
+            "decision_ms_per_step": 0.083724031598346
           }
         ]
       },
@@ -5592,7 +5592,7 @@
           "mean_sat_rho": 1.193235779817252,
           "rejected_proactive": 2133.3333333333335,
           "rejected_mandatory": 3025.0,
-          "decision_ms_per_step": 2.110848225006015
+          "decision_ms_per_step": 2.0440572266953594
         },
         "ci95": {
           "total_handovers": 79.56999211037062,
@@ -5610,7 +5610,7 @@
           "mean_sat_rho": 0.02350816399710095,
           "rejected_proactive": 69.87002154795081,
           "rejected_mandatory": 720.772067531292,
-          "decision_ms_per_step": 0.032287406189072554
+          "decision_ms_per_step": 0.032157186726195046
         },
         "seeds": [
           1001,
@@ -5634,7 +5634,7 @@
             "mean_sat_rho": 1.2045249665306197,
             "rejected_proactive": 2198.0,
             "rejected_mandatory": 3255.0,
-            "decision_ms_per_step": 2.0860556199932034
+            "decision_ms_per_step": 2.015263661693704
           },
           {
             "total_handovers": 2690.0,
@@ -5652,7 +5652,7 @@
             "mean_sat_rho": 1.1692614015472012,
             "rejected_proactive": 2075.0,
             "rejected_mandatory": 2305.0,
-            "decision_ms_per_step": 2.1420352350166163
+            "decision_ms_per_step": 2.0720826600518194
           },
           {
             "total_handovers": 2639.0,
@@ -5670,7 +5670,7 @@
             "mean_sat_rho": 1.205920971373935,
             "rejected_proactive": 2127.0,
             "rejected_mandatory": 3515.0,
-            "decision_ms_per_step": 2.1044538200082266
+            "decision_ms_per_step": 2.0448253583405553
           }
         ]
       },
@@ -5691,7 +5691,7 @@
           "mean_sat_rho": 1.1765395298766066,
           "rejected_proactive": 604.6666666666666,
           "rejected_mandatory": 3645.6666666666665,
-          "decision_ms_per_step": 0.2068752922029186
+          "decision_ms_per_step": 0.19971815167486462
         },
         "ci95": {
           "total_handovers": 42.647205978560635,
@@ -5709,7 +5709,7 @@
           "mean_sat_rho": 0.020603133367414345,
           "rejected_proactive": 66.14173199358413,
           "rejected_mandatory": 513.1112962224776,
-          "decision_ms_per_step": 0.01202584333614866
+          "decision_ms_per_step": 0.012138607846127518
         },
         "seeds": [
           1001,
@@ -5733,7 +5733,7 @@
             "mean_sat_rho": 1.1755395383913487,
             "rejected_proactive": 539.0,
             "rejected_mandatory": 4169.0,
-            "decision_ms_per_step": 0.21908712999296162
+            "decision_ms_per_step": 0.21203937491615457
           },
           {
             "total_handovers": 1912.0,
@@ -5751,7 +5751,7 @@
             "mean_sat_rho": 1.158853157009477,
             "rejected_proactive": 624.0,
             "rejected_mandatory": 3398.0,
-            "decision_ms_per_step": 0.2018140216523534
+            "decision_ms_per_step": 0.1946559734036176
           },
           {
             "total_handovers": 1987.0,
@@ -5769,7 +5769,7 @@
             "mean_sat_rho": 1.1952258942289935,
             "rejected_proactive": 651.0,
             "rejected_mandatory": 3370.0,
-            "decision_ms_per_step": 0.19972472496344076
+            "decision_ms_per_step": 0.19245910670482166
           }
         ]
       },
@@ -5790,7 +5790,7 @@
           "mean_sat_rho": 1.187020993734553,
           "rejected_proactive": 858.3333333333334,
           "rejected_mandatory": 3971.6666666666665,
-          "decision_ms_per_step": 0.3051103244529764
+          "decision_ms_per_step": 0.2940816439715693
         },
         "ci95": {
           "total_handovers": 104.91646454838886,
@@ -5808,7 +5808,7 @@
           "mean_sat_rho": 0.013555397457595944,
           "rejected_proactive": 125.75775726018301,
           "rejected_mandatory": 618.9973903373458,
-          "decision_ms_per_step": 0.011420791751791323
+          "decision_ms_per_step": 0.011728602372711295
         },
         "seeds": [
           1001,
@@ -5832,7 +5832,7 @@
             "mean_sat_rho": 1.1961035838516585,
             "rejected_proactive": 948.0,
             "rejected_mandatory": 4517.0,
-            "decision_ms_per_step": 0.31396159334387147
+            "decision_ms_per_step": 0.30293797672735917
           },
           {
             "total_handovers": 1968.0,
@@ -5850,7 +5850,7 @@
             "mean_sat_rho": 1.173445105237145,
             "rejected_proactive": 734.0,
             "rejected_mandatory": 3423.0,
-            "decision_ms_per_step": 0.29411957168273756
+            "decision_ms_per_step": 0.2826822433902028
           },
           {
             "total_handovers": 2012.0,
@@ -5868,7 +5868,7 @@
             "mean_sat_rho": 1.1915142921148556,
             "rejected_proactive": 893.0,
             "rejected_mandatory": 3975.0,
-            "decision_ms_per_step": 0.30724980833232013
+            "decision_ms_per_step": 0.29662471179714583
           }
         ]
       },
@@ -5889,7 +5889,7 @@
           "mean_sat_rho": 1.1951738467489388,
           "rejected_proactive": 18.666666666666668,
           "rejected_mandatory": 69.0,
-          "decision_ms_per_step": 1.1685646494571402
+          "decision_ms_per_step": 1.1050354616721354
         },
         "ci95": {
           "total_handovers": 204.82494943514843,
@@ -5907,7 +5907,7 @@
           "mean_sat_rho": 0.030669466100194002,
           "rejected_proactive": 6.232402782590712,
           "rejected_mandatory": 19.632639489720514,
-          "decision_ms_per_step": 0.04761338777744666
+          "decision_ms_per_step": 0.03579262899130164
         },
         "seeds": [
           1001,
@@ -5931,7 +5931,7 @@
             "mean_sat_rho": 1.18620457701738,
             "rejected_proactive": 15.0,
             "rejected_mandatory": 50.0,
-            "decision_ms_per_step": 1.2054561266631936
+            "decision_ms_per_step": 1.1006026301038219
           },
           {
             "total_handovers": 2834.0,
@@ -5949,7 +5949,7 @@
             "mean_sat_rho": 1.173692841711133,
             "rejected_proactive": 16.0,
             "rejected_mandatory": 84.0,
-            "decision_ms_per_step": 1.1227392216945493
+            "decision_ms_per_step": 1.0758557849476347
           },
           {
             "total_handovers": 3187.0,
@@ -5967,7 +5967,7 @@
             "mean_sat_rho": 1.2256241215183032,
             "rejected_proactive": 25.0,
             "rejected_mandatory": 73.0,
-            "decision_ms_per_step": 1.1774986000136778
+            "decision_ms_per_step": 1.1386479699649499
           }
         ]
       },
@@ -5988,7 +5988,7 @@
           "mean_sat_rho": 1.208947070484957,
           "rejected_proactive": 3494.6666666666665,
           "rejected_mandatory": 4109.0,
-          "decision_ms_per_step": 1.5304707372292292
+          "decision_ms_per_step": 1.4708795489059412
         },
         "ci95": {
           "total_handovers": 18.674365079196427,
@@ -6006,7 +6006,7 @@
           "mean_sat_rho": 0.018950690029313617,
           "rejected_proactive": 491.67793596124596,
           "rejected_mandatory": 763.4680130387478,
-          "decision_ms_per_step": 0.08798264486111822
+          "decision_ms_per_step": 0.07000231243541026
         },
         "seeds": [
           1001,
@@ -6030,7 +6030,7 @@
             "mean_sat_rho": 1.2024177757116392,
             "rejected_proactive": 3001.0,
             "rejected_mandatory": 4887.0,
-            "decision_ms_per_step": 1.6130033283388912
+            "decision_ms_per_step": 1.5367068866908085
           },
           {
             "total_handovers": 2427.0,
@@ -6048,7 +6048,7 @@
             "mean_sat_rho": 1.1964485127093585,
             "rejected_proactive": 3664.0,
             "rejected_mandatory": 3685.0,
-            "decision_ms_per_step": 1.4586042183479246
+            "decision_ms_per_step": 1.4139480817417887
           },
           {
             "total_handovers": 2443.0,
@@ -6066,7 +6066,7 @@
             "mean_sat_rho": 1.2279749230338737,
             "rejected_proactive": 3819.0,
             "rejected_mandatory": 3755.0,
-            "decision_ms_per_step": 1.5198046650008716
+            "decision_ms_per_step": 1.4619836782852265
           }
         ]
       },
@@ -6087,7 +6087,7 @@
           "mean_sat_rho": 1.1962183037828817,
           "rejected_proactive": 199.0,
           "rejected_mandatory": 3283.0,
-          "decision_ms_per_step": 1.4215968044391047
+          "decision_ms_per_step": 1.3563117589082037
         },
         "ci95": {
           "total_handovers": 15.308089364777043,
@@ -6105,7 +6105,7 @@
           "mean_sat_rho": 0.015994098911811774,
           "rejected_proactive": 40.75354872073515,
           "rejected_mandatory": 631.4394843530139,
-          "decision_ms_per_step": 0.05482834686411936
+          "decision_ms_per_step": 0.04182402381346309
         },
         "seeds": [
           1001,
@@ -6129,7 +6129,7 @@
             "mean_sat_rho": 1.1917438036034687,
             "rejected_proactive": 160.0,
             "rejected_mandatory": 3921.0,
-            "decision_ms_per_step": 1.4721441683256369
+            "decision_ms_per_step": 1.3957493101770524
           },
           {
             "total_handovers": 2245.0,
@@ -6147,7 +6147,7 @@
             "mean_sat_rho": 1.1848631516229444,
             "rejected_proactive": 206.0,
             "rejected_mandatory": 2886.0,
-            "decision_ms_per_step": 1.3755554149914435
+            "decision_ms_per_step": 1.3224670766188258
           },
           {
             "total_handovers": 2218.0,
@@ -6165,7 +6165,7 @@
             "mean_sat_rho": 1.2120479561222324,
             "rejected_proactive": 231.0,
             "rejected_mandatory": 3042.0,
-            "decision_ms_per_step": 1.4170908300002338
+            "decision_ms_per_step": 1.3507188899287332
           }
         ]
       },
@@ -6186,7 +6186,7 @@
           "mean_sat_rho": 1.2057645203620344,
           "rejected_proactive": 755.0,
           "rejected_mandatory": 2581.6666666666665,
-          "decision_ms_per_step": 1.3796921333202288
+          "decision_ms_per_step": 1.3224462844340856
         },
         "ci95": {
           "total_handovers": 223.33204019526124,
@@ -6204,7 +6204,7 @@
           "mean_sat_rho": 0.016337823388234425,
           "rejected_proactive": 201.7657929382481,
           "rejected_mandatory": 429.4462923864223,
-          "decision_ms_per_step": 0.02395255481001914
+          "decision_ms_per_step": 0.03407546218989491
         },
         "seeds": [
           1001,
@@ -6228,7 +6228,7 @@
             "mean_sat_rho": 1.2061604580140388,
             "rejected_proactive": 841.0,
             "rejected_mandatory": 3011.0,
-            "decision_ms_per_step": 1.396063471653785
+            "decision_ms_per_step": 1.337707441659101
           },
           {
             "total_handovers": 2877.0,
@@ -6246,7 +6246,7 @@
             "mean_sat_rho": 1.191132899318873,
             "rejected_proactive": 874.0,
             "rejected_mandatory": 2291.0,
-            "decision_ms_per_step": 1.3557895833158302
+            "decision_ms_per_step": 1.2877586666096856
           },
           {
             "total_handovers": 2592.0,
@@ -6264,7 +6264,7 @@
             "mean_sat_rho": 1.2200002037531907,
             "rejected_proactive": 550.0,
             "rejected_mandatory": 2443.0,
-            "decision_ms_per_step": 1.387223344991071
+            "decision_ms_per_step": 1.34187274503347
           }
         ]
       },
@@ -6285,7 +6285,7 @@
           "mean_sat_rho": 1.2001319863861222,
           "rejected_proactive": 662.3333333333334,
           "rejected_mandatory": 3058.3333333333335,
-          "decision_ms_per_step": 1.4342082850084301
+          "decision_ms_per_step": 1.3644159810145438
         },
         "ci95": {
           "total_handovers": 112.07666265155788,
@@ -6303,7 +6303,7 @@
           "mean_sat_rho": 0.024652848602612718,
           "rejected_proactive": 135.30784127725605,
           "rejected_mandatory": 634.0292848476673,
-          "decision_ms_per_step": 0.06830312792091109
+          "decision_ms_per_step": 0.05073927395852165
         },
         "seeds": [
           1001,
@@ -6327,7 +6327,7 @@
             "mean_sat_rho": 1.2043526459200804,
             "rejected_proactive": 611.0,
             "rejected_mandatory": 3668.0,
-            "decision_ms_per_step": 1.4856124400193949
+            "decision_ms_per_step": 1.396575563121587
           },
           {
             "total_handovers": 2427.0,
@@ -6345,7 +6345,7 @@
             "mean_sat_rho": 1.1765447721174978,
             "rejected_proactive": 799.0,
             "rejected_mandatory": 2566.0,
-            "decision_ms_per_step": 1.3677450649993261
+            "decision_ms_per_step": 1.3131965966992236
           },
           {
             "total_handovers": 2229.0,
@@ -6363,7 +6363,7 @@
             "mean_sat_rho": 1.2194985411207884,
             "rejected_proactive": 577.0,
             "rejected_mandatory": 2941.0,
-            "decision_ms_per_step": 1.4492673500065696
+            "decision_ms_per_step": 1.3834757832228206
           }
         ]
       },
@@ -6384,7 +6384,7 @@
           "mean_sat_rho": 1.2132144969585028,
           "rejected_proactive": 785.0,
           "rejected_mandatory": 2664.0,
-          "decision_ms_per_step": 2.7922736788877955
+          "decision_ms_per_step": 2.675425763348661
         },
         "ci95": {
           "total_handovers": 49.35586332386908,
@@ -6402,7 +6402,7 @@
           "mean_sat_rho": 0.01883500655191811,
           "rejected_proactive": 267.7702428077723,
           "rejected_mandatory": 643.6991326181303,
-          "decision_ms_per_step": 0.0794243844785854
+          "decision_ms_per_step": 0.07388739464245786
         },
         "seeds": [
           1001,
@@ -6426,7 +6426,7 @@
             "mean_sat_rho": 1.2075009856626246,
             "rejected_proactive": 553.0,
             "rejected_mandatory": 3254.0,
-            "decision_ms_per_step": 2.842255196660517
+            "decision_ms_per_step": 2.729904426681363
           },
           {
             "total_handovers": 2599.0,
@@ -6444,7 +6444,7 @@
             "mean_sat_rho": 1.2001792519927605,
             "rejected_proactive": 1026.0,
             "rejected_mandatory": 2119.0,
-            "decision_ms_per_step": 2.7120322166683763
+            "decision_ms_per_step": 2.603048920100264
           },
           {
             "total_handovers": 2522.0,
@@ -6462,46 +6462,46 @@
             "mean_sat_rho": 1.2319632532201237,
             "rejected_proactive": 776.0,
             "rejected_mandatory": 2619.0,
-            "decision_ms_per_step": 2.8225336233344933
+            "decision_ms_per_step": 2.6933239432643554
           }
         ]
       },
       "TRA-HGDRL": {
         "mean": {
-          "total_handovers": 2485.6666666666665,
-          "ping_pong_rate": 0.0981764970199855,
-          "outage_rate": 0.0006905864197530864,
-          "total_outage_cell_steps": 59.666666666666664,
-          "rt_drop_rate": 0.1940417417607627,
-          "rt_drop_cell_p95": 0.2822040616140285,
-          "rt_drop_cell_cvar05": 0.41940261100457477,
-          "rt_drop_step_cvar10": 0.27318031415258753,
-          "rt_delivered_delay_ms": 25.928066246607003,
-          "effective_tput_mbps": 18.16865195146291,
-          "load_variance": 1.069062135866982,
-          "jain_fairness": 0.576950556042804,
-          "mean_sat_rho": 1.1877078413439988,
-          "rejected_proactive": 4.666666666666667,
-          "rejected_mandatory": 30.333333333333332,
-          "decision_ms_per_step": 3.6707021099992847
+          "total_handovers": 2464.3333333333335,
+          "ping_pong_rate": 0.0937254012314705,
+          "outage_rate": 0.0007214506172839506,
+          "total_outage_cell_steps": 62.333333333333336,
+          "rt_drop_rate": 0.19207878504937778,
+          "rt_drop_cell_p95": 0.27045121357074303,
+          "rt_drop_cell_cvar05": 0.41621411792034596,
+          "rt_drop_step_cvar10": 0.27335716334073495,
+          "rt_delivered_delay_ms": 25.75857309504516,
+          "effective_tput_mbps": 18.35504132903347,
+          "load_variance": 1.079633333026675,
+          "jain_fairness": 0.5849763490791244,
+          "mean_sat_rho": 1.1928112574475178,
+          "rejected_proactive": 3.0,
+          "rejected_mandatory": 32.333333333333336,
+          "decision_ms_per_step": 4.138079860042327
         },
         "ci95": {
-          "total_handovers": 81.6431432788109,
-          "ping_pong_rate": 0.011476343268596487,
-          "outage_rate": 0.0001244817598803337,
-          "total_outage_cell_steps": 10.755224053660829,
-          "rt_drop_rate": 0.04999157624422452,
-          "rt_drop_cell_p95": 0.13218947083869312,
-          "rt_drop_cell_cvar05": 0.04827304831062312,
-          "rt_drop_step_cvar10": 0.0693136153529398,
-          "rt_delivered_delay_ms": 3.3089895130478277,
-          "effective_tput_mbps": 1.0520820570379876,
-          "load_variance": 0.11714123780944226,
-          "jain_fairness": 0.02914027481844179,
-          "mean_sat_rho": 0.006839992930100371,
-          "rejected_proactive": 5.6956279528931475,
-          "rejected_mandatory": 27.77243077426085,
-          "decision_ms_per_step": 0.049898241865247876
+          "total_handovers": 129.18334739603415,
+          "ping_pong_rate": 0.01236193172454685,
+          "outage_rate": 0.00027608076447929183,
+          "total_outage_cell_steps": 23.853378051010814,
+          "rt_drop_rate": 0.04869800381523343,
+          "rt_drop_cell_p95": 0.11686639774582432,
+          "rt_drop_cell_cvar05": 0.045291566807908724,
+          "rt_drop_step_cvar10": 0.06818936403677865,
+          "rt_delivered_delay_ms": 3.351018962972214,
+          "effective_tput_mbps": 0.997026056100407,
+          "load_variance": 0.07823920599078352,
+          "jain_fairness": 0.02137633351459988,
+          "mean_sat_rho": 0.01754861308660485,
+          "rejected_proactive": 2.9939494540378155,
+          "rejected_mandatory": 41.874538538087535,
+          "decision_ms_per_step": 0.05964551307646719
         },
         "seeds": [
           1001,
@@ -6510,58 +6510,58 @@
         ],
         "cases": [
           {
-            "total_handovers": 2555.0,
-            "ping_pong_rate": 0.09510763209393347,
-            "outage_rate": 0.0005787037037037037,
-            "total_outage_cell_steps": 50.0,
-            "rt_drop_rate": 0.22617318151081445,
-            "rt_drop_cell_p95": 0.14735573777379846,
-            "rt_drop_cell_cvar05": 0.41346140081601235,
-            "rt_drop_step_cvar10": 0.32538887940874717,
-            "rt_delivered_delay_ms": 22.552531525280468,
-            "effective_tput_mbps": 19.22429090105402,
-            "load_variance": 1.0073388071591884,
-            "jain_fairness": 0.5903514287313546,
-            "mean_sat_rho": 1.1920046862814895,
-            "rejected_proactive": 4.0,
-            "rejected_mandatory": 32.0,
-            "decision_ms_per_step": 3.619910746676093
-          },
-          {
-            "total_handovers": 2491.0,
-            "ping_pong_rate": 0.08992372541148133,
-            "outage_rate": 0.0006944444444444445,
-            "total_outage_cell_steps": 60.0,
-            "rt_drop_rate": 0.21228828930049704,
-            "rt_drop_cell_p95": 0.34682326817138126,
-            "rt_drop_cell_cvar05": 0.4647206498429869,
-            "rt_drop_step_cvar10": 0.2883986132039268,
-            "rt_delivered_delay_ms": 27.686466759953625,
-            "effective_tput_mbps": 17.47169634435837,
-            "load_variance": 1.188572403888949,
-            "jain_fairness": 0.5472623189977799,
-            "mean_sat_rho": 1.1807961433410346,
-            "rejected_proactive": 10.0,
-            "rejected_mandatory": 54.0,
-            "decision_ms_per_step": 3.693007299996983
-          },
-          {
-            "total_handovers": 2411.0,
-            "ping_pong_rate": 0.10949813355454169,
-            "outage_rate": 0.0007986111111111112,
-            "total_outage_cell_steps": 69.0,
-            "rt_drop_rate": 0.14366375447097657,
-            "rt_drop_cell_p95": 0.35243317889690573,
-            "rt_drop_cell_cvar05": 0.3800257823547252,
-            "rt_drop_step_cvar10": 0.2057534498450887,
-            "rt_delivered_delay_ms": 27.545200454586922,
-            "effective_tput_mbps": 17.809968608976344,
-            "load_variance": 1.0112751965528086,
-            "jain_fairness": 0.5932379203992775,
-            "mean_sat_rho": 1.190322694409472,
+            "total_handovers": 2596.0,
+            "ping_pong_rate": 0.09976887519260401,
+            "outage_rate": 0.0004398148148148148,
+            "total_outage_cell_steps": 38.0,
+            "rt_drop_rate": 0.22493069378984248,
+            "rt_drop_cell_p95": 0.15137184943961696,
+            "rt_drop_cell_cvar05": 0.40932697647810545,
+            "rt_drop_step_cvar10": 0.3238454517332851,
+            "rt_delivered_delay_ms": 22.339166007128583,
+            "effective_tput_mbps": 19.37179066277498,
+            "load_variance": 1.0107807374442184,
+            "jain_fairness": 0.5989564813969369,
+            "mean_sat_rho": 1.2043649086140633,
             "rejected_proactive": 0.0,
-            "rejected_mandatory": 5.0,
-            "decision_ms_per_step": 3.699188283324778
+            "rejected_mandatory": 13.0,
+            "decision_ms_per_step": 4.17258297822021
+          },
+          {
+            "total_handovers": 2404.0,
+            "ping_pong_rate": 0.08111480865224625,
+            "outage_rate": 0.0008564814814814815,
+            "total_outage_cell_steps": 74.0,
+            "rt_drop_rate": 0.20794096066238127,
+            "rt_drop_cell_p95": 0.32444510629749895,
+            "rt_drop_cell_cvar05": 0.45923490995633365,
+            "rt_drop_step_cvar10": 0.2895778780256343,
+            "rt_delivered_delay_ms": 27.46797998984895,
+            "effective_tput_mbps": 17.81580789075977,
+            "load_variance": 1.1490570762875096,
+            "jain_fairness": 0.5634859870358656,
+            "mean_sat_rho": 1.1751864962731675,
+            "rejected_proactive": 4.0,
+            "rejected_mandatory": 75.0,
+            "decision_ms_per_step": 4.077407585112572
+          },
+          {
+            "total_handovers": 2393.0,
+            "ping_pong_rate": 0.10029251984956122,
+            "outage_rate": 0.0008680555555555555,
+            "total_outage_cell_steps": 75.0,
+            "rt_drop_rate": 0.14336470069590954,
+            "rt_drop_cell_p95": 0.3355366849751131,
+            "rt_drop_cell_cvar05": 0.38008046732659867,
+            "rt_drop_step_cvar10": 0.2066481602632855,
+            "rt_delivered_delay_ms": 27.468573288157945,
+            "effective_tput_mbps": 17.877525433565655,
+            "load_variance": 1.0790621853482973,
+            "jain_fairness": 0.5924865788045708,
+            "mean_sat_rho": 1.1988823674553228,
+            "rejected_proactive": 5.0,
+            "rejected_mandatory": 9.0,
+            "decision_ms_per_step": 4.1642490167942015
           }
         ]
       }
@@ -6584,7 +6584,7 @@
           "mean_sat_rho": 1.1431429307215735,
           "rejected_proactive": 8892.666666666666,
           "rejected_mandatory": 6833.0,
-          "decision_ms_per_step": 0.08633662999222401
+          "decision_ms_per_step": 0.08293936561029921
         },
         "ci95": {
           "total_handovers": 63.1101062517812,
@@ -6602,7 +6602,7 @@
           "mean_sat_rho": 0.022452141128649218,
           "rejected_proactive": 94.57775730993932,
           "rejected_mandatory": 600.3820521412457,
-          "decision_ms_per_step": 0.002894492406447767
+          "decision_ms_per_step": 0.002594852545708305
         },
         "seeds": [
           1001,
@@ -6626,7 +6626,7 @@
             "mean_sat_rho": 1.1524330543500865,
             "rejected_proactive": 8970.0,
             "rejected_mandatory": 7368.0,
-            "decision_ms_per_step": 0.0886897799879686
+            "decision_ms_per_step": 0.08536807677349618
           },
           {
             "total_handovers": 1787.0,
@@ -6644,7 +6644,7 @@
             "mean_sat_rho": 1.1203613521677473,
             "rejected_proactive": 8804.0,
             "rejected_mandatory": 6307.0,
-            "decision_ms_per_step": 0.0836142000101366
+            "decision_ms_per_step": 0.08081167009853137
           },
           {
             "total_handovers": 1753.0,
@@ -6662,7 +6662,7 @@
             "mean_sat_rho": 1.1566343856468864,
             "rejected_proactive": 8904.0,
             "rejected_mandatory": 6824.0,
-            "decision_ms_per_step": 0.08670590997856682
+            "decision_ms_per_step": 0.0826383499588701
           }
         ]
       },
@@ -6683,7 +6683,7 @@
           "mean_sat_rho": 1.193292098484263,
           "rejected_proactive": 2133.3333333333335,
           "rejected_mandatory": 3025.0,
-          "decision_ms_per_step": 2.093606698333335
+          "decision_ms_per_step": 2.021669842158897
         },
         "ci95": {
           "total_handovers": 79.56999211037062,
@@ -6701,7 +6701,7 @@
           "mean_sat_rho": 0.023463502333728913,
           "rejected_proactive": 69.87002154795081,
           "rejected_mandatory": 720.772067531292,
-          "decision_ms_per_step": 0.014854332566465098
+          "decision_ms_per_step": 0.03792970387074456
         },
         "seeds": [
           1001,
@@ -6725,7 +6725,7 @@
             "mean_sat_rho": 1.2045676813885662,
             "rejected_proactive": 2198.0,
             "rejected_mandatory": 3255.0,
-            "decision_ms_per_step": 2.0822460266678413
+            "decision_ms_per_step": 1.9885329900231834
           },
           {
             "total_handovers": 2690.0,
@@ -6743,7 +6743,7 @@
             "mean_sat_rho": 1.169362970534973,
             "rejected_proactive": 2075.0,
             "rejected_mandatory": 2305.0,
-            "decision_ms_per_step": 2.107976873330699
+            "decision_ms_per_step": 2.0555572947948044
           },
           {
             "total_handovers": 2639.0,
@@ -6761,7 +6761,7 @@
             "mean_sat_rho": 1.2059456435292495,
             "rejected_proactive": 2127.0,
             "rejected_mandatory": 3515.0,
-            "decision_ms_per_step": 2.0905971950014646
+            "decision_ms_per_step": 2.020919241658703
           }
         ]
       },
@@ -6782,7 +6782,7 @@
           "mean_sat_rho": 1.1771424513204753,
           "rejected_proactive": 613.3333333333334,
           "rejected_mandatory": 3661.3333333333335,
-          "decision_ms_per_step": 0.2093246644547738
+          "decision_ms_per_step": 0.20021401868790337
         },
         "ci95": {
           "total_handovers": 20.253333333333337,
@@ -6800,7 +6800,7 @@
           "mean_sat_rho": 0.021566383294334916,
           "rejected_proactive": 76.11543630857308,
           "rejected_mandatory": 497.6294655441715,
-          "decision_ms_per_step": 0.009715115098061212
+          "decision_ms_per_step": 0.009562013419996076
         },
         "seeds": [
           1001,
@@ -6824,7 +6824,7 @@
             "mean_sat_rho": 1.1755468298492602,
             "rejected_proactive": 541.0,
             "rejected_mandatory": 4169.0,
-            "decision_ms_per_step": 0.21918908166905263
+            "decision_ms_per_step": 0.20994298297106675
           },
           {
             "total_handovers": 1912.0,
@@ -6842,7 +6842,7 @@
             "mean_sat_rho": 1.1589322249776068,
             "rejected_proactive": 625.0,
             "rejected_mandatory": 3398.0,
-            "decision_ms_per_step": 0.2052447016891771
+            "decision_ms_per_step": 0.19470764991031805
           },
           {
             "total_handovers": 1943.0,
@@ -6860,7 +6860,7 @@
             "mean_sat_rho": 1.1969482991345595,
             "rejected_proactive": 674.0,
             "rejected_mandatory": 3417.0,
-            "decision_ms_per_step": 0.2035402100060916
+            "decision_ms_per_step": 0.1959914231823253
           }
         ]
       },
@@ -6881,7 +6881,7 @@
           "mean_sat_rho": 1.1877338404955953,
           "rejected_proactive": 865.6666666666666,
           "rejected_mandatory": 4030.6666666666665,
-          "decision_ms_per_step": 0.3081234277740603
+          "decision_ms_per_step": 0.2962676731719209
         },
         "ci95": {
           "total_handovers": 52.93209738271604,
@@ -6899,7 +6899,7 @@
           "mean_sat_rho": 0.014945722735823959,
           "rejected_proactive": 114.08666725101774,
           "rejected_mandatory": 451.9862749145278,
-          "decision_ms_per_step": 0.008297402599853853
+          "decision_ms_per_step": 0.010323846509452549
         },
         "seeds": [
           1001,
@@ -6923,7 +6923,7 @@
             "mean_sat_rho": 1.1986361386387578,
             "rejected_proactive": 950.0,
             "rejected_mandatory": 4455.0,
-            "decision_ms_per_step": 0.3138158599722374
+            "decision_ms_per_step": 0.30506147807803546
           },
           {
             "total_handovers": 2010.0,
@@ -6941,7 +6941,7 @@
             "mean_sat_rho": 1.1730472343813054,
             "rejected_proactive": 754.0,
             "rejected_mandatory": 3662.0,
-            "decision_ms_per_step": 0.2998493766805647
+            "decision_ms_per_step": 0.28684741498485283
           },
           {
             "total_handovers": 2012.0,
@@ -6959,7 +6959,7 @@
             "mean_sat_rho": 1.1915181484667223,
             "rejected_proactive": 893.0,
             "rejected_mandatory": 3975.0,
-            "decision_ms_per_step": 0.31070504666937876
+            "decision_ms_per_step": 0.2968941264528742
           }
         ]
       },
@@ -6980,7 +6980,7 @@
           "mean_sat_rho": 1.198510868878626,
           "rejected_proactive": 17.666666666666668,
           "rejected_mandatory": 65.66666666666667,
-          "decision_ms_per_step": 1.1794650116684755
+          "decision_ms_per_step": 1.1185947832968346
         },
         "ci95": {
           "total_handovers": 148.470628894891,
@@ -6998,7 +6998,7 @@
           "mean_sat_rho": 0.026594009858168826,
           "rejected_proactive": 7.275212100764561,
           "rejected_mandatory": 15.363755327971667,
-          "decision_ms_per_step": 0.06880403256436478
+          "decision_ms_per_step": 0.014541889339417788
         },
         "seeds": [
           1001,
@@ -7022,7 +7022,7 @@
             "mean_sat_rho": 1.1862111847433288,
             "rejected_proactive": 15.0,
             "rejected_mandatory": 50.0,
-            "decision_ms_per_step": 1.1688703433371
+            "decision_ms_per_step": 1.1057687398715643
           },
           {
             "total_handovers": 2926.0,
@@ -7040,7 +7040,7 @@
             "mean_sat_rho": 1.1837121903665166,
             "rejected_proactive": 13.0,
             "rejected_mandatory": 74.0,
-            "decision_ms_per_step": 1.1246565400127413
+            "decision_ms_per_step": 1.1185456932677578
           },
           {
             "total_handovers": 3187.0,
@@ -7058,7 +7058,7 @@
             "mean_sat_rho": 1.2256092315260327,
             "rejected_proactive": 25.0,
             "rejected_mandatory": 73.0,
-            "decision_ms_per_step": 1.2448681516555855
+            "decision_ms_per_step": 1.1314699167511815
           }
         ]
       },
@@ -7079,7 +7079,7 @@
           "mean_sat_rho": 1.207479911177949,
           "rejected_proactive": 3526.6666666666665,
           "rejected_mandatory": 4163.666666666667,
-          "decision_ms_per_step": 1.5266766405526748
+          "decision_ms_per_step": 1.4948085677840732
         },
         "ci95": {
           "total_handovers": 55.39480761868491,
@@ -7097,7 +7097,7 @@
           "mean_sat_rho": 0.02093839722798529,
           "rejected_proactive": 516.2338045670564,
           "rejected_mandatory": 710.8590923976737,
-          "decision_ms_per_step": 0.06240745140814093
+          "decision_ms_per_step": 0.06421174087408466
         },
         "seeds": [
           1001,
@@ -7121,7 +7121,7 @@
             "mean_sat_rho": 1.2024378738212735,
             "rejected_proactive": 3001.0,
             "rejected_mandatory": 4887.0,
-            "decision_ms_per_step": 1.5885724900044806
+            "decision_ms_per_step": 1.5566827883352137
           },
           {
             "total_handovers": 2368.0,
@@ -7139,7 +7139,7 @@
             "mean_sat_rho": 1.1920202843166419,
             "rejected_proactive": 3760.0,
             "rejected_mandatory": 3849.0,
-            "decision_ms_per_step": 1.4827619449700553
+            "decision_ms_per_step": 1.4452018799541595
           },
           {
             "total_handovers": 2443.0,
@@ -7157,7 +7157,7 @@
             "mean_sat_rho": 1.2279815753959316,
             "rejected_proactive": 3819.0,
             "rejected_mandatory": 3755.0,
-            "decision_ms_per_step": 1.5086954866834883
+            "decision_ms_per_step": 1.482541035062847
           }
         ]
       },
@@ -7178,7 +7178,7 @@
           "mean_sat_rho": 1.1962083641187802,
           "rejected_proactive": 201.33333333333334,
           "rejected_mandatory": 3380.3333333333335,
-          "decision_ms_per_step": 1.431618829441403
+          "decision_ms_per_step": 1.3485048044822179
         },
         "ci95": {
           "total_handovers": 30.560360672682584,
@@ -7196,7 +7196,7 @@
           "mean_sat_rho": 0.01630994813397539,
           "rejected_proactive": 35.17701016920631,
           "rejected_mandatory": 786.7573899098616,
-          "decision_ms_per_step": 0.07889441442034692
+          "decision_ms_per_step": 0.05637681643793982
         },
         "seeds": [
           1001,
@@ -7220,7 +7220,7 @@
             "mean_sat_rho": 1.1927297571658786,
             "rejected_proactive": 169.0,
             "rejected_mandatory": 4180.0,
-            "decision_ms_per_step": 1.5105521349808744
+            "decision_ms_per_step": 1.4034280299892998
           },
           {
             "total_handovers": 2246.0,
@@ -7238,7 +7238,7 @@
             "mean_sat_rho": 1.1838529285257067,
             "rejected_proactive": 204.0,
             "rejected_mandatory": 2919.0,
-            "decision_ms_per_step": 1.3784451933300563
+            "decision_ms_per_step": 1.306223351760612
           },
           {
             "total_handovers": 2218.0,
@@ -7256,7 +7256,7 @@
             "mean_sat_rho": 1.212042406664755,
             "rejected_proactive": 231.0,
             "rejected_mandatory": 3042.0,
-            "decision_ms_per_step": 1.4058591600132786
+            "decision_ms_per_step": 1.3358630316967417
           }
         ]
       },
@@ -7277,7 +7277,7 @@
           "mean_sat_rho": 1.2066632755717641,
           "rejected_proactive": 719.0,
           "rejected_mandatory": 2594.3333333333335,
-          "decision_ms_per_step": 1.3652742872101145
+          "decision_ms_per_step": 1.3124624316616165
         },
         "ci95": {
           "total_handovers": 192.5594017439813,
@@ -7295,7 +7295,7 @@
           "mean_sat_rho": 0.01647817365083441,
           "rejected_proactive": 167.56567190209338,
           "rejected_mandatory": 482.77620064695725,
-          "decision_ms_per_step": 0.043215638480986335
+          "decision_ms_per_step": 0.03353124450265232
         },
         "seeds": [
           1001,
@@ -7319,7 +7319,7 @@
             "mean_sat_rho": 1.2088444794406255,
             "rejected_proactive": 781.0,
             "rejected_mandatory": 3076.0,
-            "decision_ms_per_step": 1.396761706663104
+            "decision_ms_per_step": 1.328464586501165
           },
           {
             "total_handovers": 2856.0,
@@ -7337,7 +7337,7 @@
             "mean_sat_rho": 1.1911339623218864,
             "rejected_proactive": 826.0,
             "rejected_mandatory": 2264.0,
-            "decision_ms_per_step": 1.3227938066620482
+            "decision_ms_per_step": 1.2782702018254593
           },
           {
             "total_handovers": 2592.0,
@@ -7355,7 +7355,7 @@
             "mean_sat_rho": 1.2200113849527807,
             "rejected_proactive": 550.0,
             "rejected_mandatory": 2443.0,
-            "decision_ms_per_step": 1.3762673483051913
+            "decision_ms_per_step": 1.3306525066582253
           }
         ]
       },
@@ -7376,7 +7376,7 @@
           "mean_sat_rho": 1.2011281670734653,
           "rejected_proactive": 706.0,
           "rejected_mandatory": 3075.0,
-          "decision_ms_per_step": 1.4268672894488394
+          "decision_ms_per_step": 1.380843342853445
         },
         "ci95": {
           "total_handovers": 85.46688819524074,
@@ -7394,7 +7394,7 @@
           "mean_sat_rho": 0.02259634758445973,
           "rejected_proactive": 217.81882502055083,
           "rejected_mandatory": 731.4617412642533,
-          "decision_ms_per_step": 0.06023152876512468
+          "decision_ms_per_step": 0.05441001107054777
         },
         "seeds": [
           1001,
@@ -7418,7 +7418,7 @@
             "mean_sat_rho": 1.2045438517141973,
             "rejected_proactive": 751.0,
             "rejected_mandatory": 3794.0,
-            "decision_ms_per_step": 1.478237548327949
+            "decision_ms_per_step": 1.4212741083853568
           },
           {
             "total_handovers": 2394.0,
@@ -7436,7 +7436,7 @@
             "mean_sat_rho": 1.1796722623604408,
             "rejected_proactive": 872.0,
             "rejected_mandatory": 2542.0,
-            "decision_ms_per_step": 1.3719607700113556
+            "decision_ms_per_step": 1.327674923328838
           },
           {
             "total_handovers": 2245.0,
@@ -7454,7 +7454,7 @@
             "mean_sat_rho": 1.219168387145758,
             "rejected_proactive": 495.0,
             "rejected_mandatory": 2889.0,
-            "decision_ms_per_step": 1.4304035500072132
+            "decision_ms_per_step": 1.39358099684614
           }
         ]
       },
@@ -7475,7 +7475,7 @@
           "mean_sat_rho": 1.2126445009522557,
           "rejected_proactive": 789.6666666666666,
           "rejected_mandatory": 2660.0,
-          "decision_ms_per_step": 2.7757195405552513
+          "decision_ms_per_step": 2.6800341167028012
         },
         "ci95": {
           "total_handovers": 44.94249560395052,
@@ -7493,7 +7493,7 @@
           "mean_sat_rho": 0.019592456093808587,
           "rejected_proactive": 276.48584998955096,
           "rejected_mandatory": 650.2189838303195,
-          "decision_ms_per_step": 0.07841485427034471
+          "decision_ms_per_step": 0.07594823210585529
         },
         "seeds": [
           1001,
@@ -7517,7 +7517,7 @@
             "mean_sat_rho": 1.2074985919444616,
             "rejected_proactive": 553.0,
             "rejected_mandatory": 3254.0,
-            "decision_ms_per_step": 2.825117709991597
+            "decision_ms_per_step": 2.732838888417367
           },
           {
             "total_handovers": 2584.0,
@@ -7535,7 +7535,7 @@
             "mean_sat_rho": 1.1984869795543251,
             "rejected_proactive": 1041.0,
             "rejected_mandatory": 2107.0,
-            "decision_ms_per_step": 2.6965072949966875
+            "decision_ms_per_step": 2.604507196714015
           },
           {
             "total_handovers": 2522.0,
@@ -7553,46 +7553,46 @@
             "mean_sat_rho": 1.2319479313579804,
             "rejected_proactive": 775.0,
             "rejected_mandatory": 2619.0,
-            "decision_ms_per_step": 2.80553361667747
+            "decision_ms_per_step": 2.702756264977021
           }
         ]
       },
       "TRA-HGDRL": {
         "mean": {
-          "total_handovers": 2486.6666666666665,
-          "ping_pong_rate": 0.09984317900375866,
-          "outage_rate": 0.0006944444444444445,
-          "total_outage_cell_steps": 60.0,
-          "rt_drop_rate": 0.1938110612681951,
-          "rt_drop_cell_p95": 0.2837520821832818,
-          "rt_drop_cell_cvar05": 0.4180333995691184,
-          "rt_drop_step_cvar10": 0.2731748426211721,
-          "rt_delivered_delay_ms": 25.95171277860028,
-          "effective_tput_mbps": 18.158484587751193,
-          "load_variance": 1.0637276779646734,
-          "jain_fairness": 0.5767727468906537,
-          "mean_sat_rho": 1.1866726735858983,
-          "rejected_proactive": 5.666666666666667,
-          "rejected_mandatory": 28.666666666666668,
-          "decision_ms_per_step": 3.6748378272179454
+          "total_handovers": 2482.3333333333335,
+          "ping_pong_rate": 0.09468282298045012,
+          "outage_rate": 0.0007175925925925926,
+          "total_outage_cell_steps": 62.0,
+          "rt_drop_rate": 0.19190481056217057,
+          "rt_drop_cell_p95": 0.2672513990594467,
+          "rt_drop_cell_cvar05": 0.4158562075873093,
+          "rt_drop_step_cvar10": 0.2728728666400599,
+          "rt_delivered_delay_ms": 25.75146627697166,
+          "effective_tput_mbps": 18.35525563978832,
+          "load_variance": 1.0884968243055873,
+          "jain_fairness": 0.5845618278422685,
+          "mean_sat_rho": 1.192120024362147,
+          "rejected_proactive": 3.3333333333333335,
+          "rejected_mandatory": 36.0,
+          "decision_ms_per_step": 4.14877045119081
         },
         "ci95": {
-          "total_handovers": 83.80257540460464,
-          "ping_pong_rate": 0.010417182943798077,
-          "outage_rate": 0.00019293524391558045,
-          "total_outage_cell_steps": 16.66960507430615,
-          "rt_drop_rate": 0.04958945738644573,
-          "rt_drop_cell_p95": 0.12786952247349223,
-          "rt_drop_cell_cvar05": 0.04853693940811027,
-          "rt_drop_step_cvar10": 0.06900479573783719,
-          "rt_delivered_delay_ms": 3.2546024463911283,
-          "effective_tput_mbps": 1.0200285923092214,
-          "load_variance": 0.11153447229931011,
-          "jain_fairness": 0.02915083805782092,
-          "mean_sat_rho": 0.007905776826583997,
-          "rejected_proactive": 9.216400840048378,
-          "rejected_mandatory": 33.61334920004914,
-          "decision_ms_per_step": 0.054002355552679696
+          "total_handovers": 129.17343448936307,
+          "ping_pong_rate": 0.006884409411418646,
+          "outage_rate": 0.0002842445556578434,
+          "total_outage_cell_steps": 24.558729608837673,
+          "rt_drop_rate": 0.04849638244273921,
+          "rt_drop_cell_p95": 0.12197951880092885,
+          "rt_drop_cell_cvar05": 0.04312394297714063,
+          "rt_drop_step_cvar10": 0.07018516464807438,
+          "rt_delivered_delay_ms": 3.38455995646708,
+          "effective_tput_mbps": 1.0095973738679656,
+          "load_variance": 0.09797824205740391,
+          "jain_fairness": 0.019987605109716356,
+          "mean_sat_rho": 0.014974518511815164,
+          "rejected_proactive": 3.266666666666667,
+          "rejected_mandatory": 44.39302647939201,
+          "decision_ms_per_step": 0.059527014468809036
         },
         "seeds": [
           1001,
@@ -7601,58 +7601,58 @@
         ],
         "cases": [
           {
-            "total_handovers": 2559.0,
-            "ping_pong_rate": 0.09886674482219616,
-            "outage_rate": 0.0004976851851851852,
-            "total_outage_cell_steps": 43.0,
-            "rt_drop_rate": 0.22555230295615905,
-            "rt_drop_cell_p95": 0.15334135086892875,
-            "rt_drop_cell_cvar05": 0.4090925711729154,
-            "rt_drop_step_cvar10": 0.3247228777221015,
-            "rt_delivered_delay_ms": 22.63148404343259,
-            "effective_tput_mbps": 19.182482172835858,
-            "load_variance": 1.0025295014676938,
-            "jain_fairness": 0.589982813771563,
-            "mean_sat_rho": 1.1910800523083347,
-            "rejected_proactive": 2.0,
-            "rejected_mandatory": 19.0,
-            "decision_ms_per_step": 3.6340279283149357
-          },
-          {
-            "total_handovers": 2490.0,
-            "ping_pong_rate": 0.09116465863453815,
-            "outage_rate": 0.000787037037037037,
-            "total_outage_cell_steps": 68.0,
-            "rt_drop_rate": 0.2120689191015795,
-            "rt_drop_cell_p95": 0.3452997963311744,
-            "rt_drop_cell_cvar05": 0.464691197307044,
-            "rt_drop_step_cvar10": 0.28894115477357374,
-            "rt_delivered_delay_ms": 27.674721571130647,
-            "effective_tput_mbps": 17.484957998414735,
-            "load_variance": 1.177427557931956,
-            "jain_fairness": 0.5470868128770309,
-            "mean_sat_rho": 1.1786174828046423,
-            "rejected_proactive": 15.0,
-            "rejected_mandatory": 62.0,
-            "decision_ms_per_step": 3.663175831670742
-          },
-          {
-            "total_handovers": 2411.0,
-            "ping_pong_rate": 0.10949813355454169,
-            "outage_rate": 0.0007986111111111112,
-            "total_outage_cell_steps": 69.0,
-            "rt_drop_rate": 0.14381196174684674,
-            "rt_drop_cell_p95": 0.3526150993497423,
-            "rt_drop_cell_cvar05": 0.3803164302273957,
-            "rt_drop_step_cvar10": 0.20586049536784104,
-            "rt_delivered_delay_ms": 27.548932721237602,
-            "effective_tput_mbps": 17.808013592002997,
-            "load_variance": 1.0112259744943706,
-            "jain_fairness": 0.5932486140233674,
-            "mean_sat_rho": 1.190320485644718,
+            "total_handovers": 2613.0,
+            "ping_pong_rate": 0.09988518943742825,
+            "outage_rate": 0.00042824074074074075,
+            "total_outage_cell_steps": 37.0,
+            "rt_drop_rate": 0.2251902178442565,
+            "rt_drop_cell_p95": 0.1432325255525613,
+            "rt_drop_cell_cvar05": 0.4082975658603486,
+            "rt_drop_step_cvar10": 0.3249978987295549,
+            "rt_delivered_delay_ms": 22.298401767231812,
+            "effective_tput_mbps": 19.3853362174482,
+            "load_variance": 1.011926792768537,
+            "jain_fairness": 0.595798505738074,
+            "mean_sat_rho": 1.2012066032876432,
             "rejected_proactive": 0.0,
-            "rejected_mandatory": 5.0,
-            "decision_ms_per_step": 3.7273097216681585
+            "rejected_mandatory": 18.0,
+            "decision_ms_per_step": 4.115993530164512
+          },
+          {
+            "total_handovers": 2432.0,
+            "ping_pong_rate": 0.08799342105263158,
+            "outage_rate": 0.0008796296296296296,
+            "total_outage_cell_steps": 76.0,
+            "rt_drop_rate": 0.2069751508142599,
+            "rt_drop_cell_p95": 0.32010283649517646,
+            "rt_drop_cell_cvar05": 0.45717771486838865,
+            "rt_drop_step_cvar10": 0.28934312745788304,
+            "rt_delivered_delay_ms": 27.423751271294663,
+            "effective_tput_mbps": 17.82655156623845,
+            "load_variance": 1.1824544794508405,
+            "jain_fairness": 0.5642028786873144,
+            "mean_sat_rho": 1.176937790670326,
+            "rejected_proactive": 5.0,
+            "rejected_mandatory": 81.0,
+            "decision_ms_per_step": 4.120870826639778
+          },
+          {
+            "total_handovers": 2402.0,
+            "ping_pong_rate": 0.09616985845129059,
+            "outage_rate": 0.0008449074074074074,
+            "total_outage_cell_steps": 73.0,
+            "rt_drop_rate": 0.1435490630279953,
+            "rt_drop_cell_p95": 0.3384188351306025,
+            "rt_drop_cell_cvar05": 0.38209334203319056,
+            "rt_drop_step_cvar10": 0.20427757373274155,
+            "rt_delivered_delay_ms": 27.532245792388505,
+            "effective_tput_mbps": 17.85387913567832,
+            "load_variance": 1.0711092006973844,
+            "jain_fairness": 0.5936840991014173,
+            "mean_sat_rho": 1.198215679128472,
+            "rejected_proactive": 5.0,
+            "rejected_mandatory": 9.0,
+            "decision_ms_per_step": 4.209446996768141
           }
         ]
       }
@@ -7675,7 +7675,7 @@
           "mean_sat_rho": 1.1439432564582346,
           "rejected_proactive": 8899.666666666666,
           "rejected_mandatory": 6797.0,
-          "decision_ms_per_step": 0.0844157944488365
+          "decision_ms_per_step": 0.08271922831530294
         },
         "ci95": {
           "total_handovers": 58.941385573579225,
@@ -7693,7 +7693,7 @@
           "mean_sat_rho": 0.023113994747110136,
           "rejected_proactive": 97.45184474623579,
           "rejected_mandatory": 520.7345371043996,
-          "decision_ms_per_step": 0.0026453316504792515
+          "decision_ms_per_step": 0.002232882606519154
         },
         "seeds": [
           1001,
@@ -7717,7 +7717,7 @@
             "mean_sat_rho": 1.155084605623197,
             "rejected_proactive": 8971.0,
             "rejected_mandatory": 7220.0,
-            "decision_ms_per_step": 0.08684750834618171
+            "decision_ms_per_step": 0.08388460844192498
           },
           {
             "total_handovers": 1787.0,
@@ -7735,7 +7735,7 @@
             "mean_sat_rho": 1.1203693320793573,
             "rejected_proactive": 8804.0,
             "rejected_mandatory": 6307.0,
-            "decision_ms_per_step": 0.08218514001631168
+            "decision_ms_per_step": 0.08044097838137532
           },
           {
             "total_handovers": 1749.0,
@@ -7753,7 +7753,7 @@
             "mean_sat_rho": 1.1563758316721497,
             "rejected_proactive": 8924.0,
             "rejected_mandatory": 6864.0,
-            "decision_ms_per_step": 0.0842147349840161
+            "decision_ms_per_step": 0.08383209812260854
           }
         ]
       },
@@ -7774,7 +7774,7 @@
           "mean_sat_rho": 1.1914950996906861,
           "rejected_proactive": 2137.0,
           "rejected_mandatory": 3052.0,
-          "decision_ms_per_step": 2.0985578427639164
+          "decision_ms_per_step": 2.0224446716464524
         },
         "ci95": {
           "total_handovers": 74.10078901964091,
@@ -7792,7 +7792,7 @@
           "mean_sat_rho": 0.027094467386029927,
           "rejected_proactive": 64.1232604702329,
           "rejected_mandatory": 669.0532084470811,
-          "decision_ms_per_step": 0.021582549632738993
+          "decision_ms_per_step": 0.02704724723729002
         },
         "seeds": [
           1001,
@@ -7816,7 +7816,7 @@
             "mean_sat_rho": 1.2046517711929208,
             "rejected_proactive": 2198.0,
             "rejected_mandatory": 3255.0,
-            "decision_ms_per_step": 2.0870466616482495
+            "decision_ms_per_step": 1.9975334082603997
           },
           {
             "total_handovers": 2679.0,
@@ -7834,7 +7834,7 @@
             "mean_sat_rho": 1.163858245653506,
             "rejected_proactive": 2086.0,
             "rejected_mandatory": 2386.0,
-            "decision_ms_per_step": 2.1205731766607037
+            "decision_ms_per_step": 2.0451891282209544
           },
           {
             "total_handovers": 2639.0,
@@ -7852,7 +7852,7 @@
             "mean_sat_rho": 1.2059752822256313,
             "rejected_proactive": 2127.0,
             "rejected_mandatory": 3515.0,
-            "decision_ms_per_step": 2.0880536899827953
+            "decision_ms_per_step": 2.0246114784580036
           }
         ]
       },
@@ -7873,7 +7873,7 @@
           "mean_sat_rho": 1.1796638438658846,
           "rejected_proactive": 623.0,
           "rejected_mandatory": 3639.3333333333335,
-          "decision_ms_per_step": 0.20911567499145653
+          "decision_ms_per_step": 0.20100947329612814
         },
         "ci95": {
           "total_handovers": 15.68,
@@ -7891,7 +7891,7 @@
           "mean_sat_rho": 0.017708735293700584,
           "rejected_proactive": 81.15283687791408,
           "rejected_mandatory": 521.2965458461347,
-          "decision_ms_per_step": 0.013855685043036975
+          "decision_ms_per_step": 0.009118848005206534
         },
         "seeds": [
           1001,
@@ -7915,7 +7915,7 @@
             "mean_sat_rho": 1.1755701307543278,
             "rejected_proactive": 541.0,
             "rejected_mandatory": 4169.0,
-            "decision_ms_per_step": 0.22324868832432307
+            "decision_ms_per_step": 0.21025946157654593
           },
           {
             "total_handovers": 1919.0,
@@ -7933,7 +7933,7 @@
             "mean_sat_rho": 1.1664683727874152,
             "rejected_proactive": 654.0,
             "rejected_mandatory": 3332.0,
-            "decision_ms_per_step": 0.20170951497978726
+            "decision_ms_per_step": 0.19550994165911106
           },
           {
             "total_handovers": 1943.0,
@@ -7951,7 +7951,7 @@
             "mean_sat_rho": 1.1969530280559109,
             "rejected_proactive": 674.0,
             "rejected_mandatory": 3417.0,
-            "decision_ms_per_step": 0.20238882167025926
+            "decision_ms_per_step": 0.19725901665272735
           }
         ]
       },
@@ -7972,7 +7972,7 @@
           "mean_sat_rho": 1.1877440578355898,
           "rejected_proactive": 865.6666666666666,
           "rejected_mandatory": 4030.6666666666665,
-          "decision_ms_per_step": 0.30970516666255005
+          "decision_ms_per_step": 0.2969146638820853
         },
         "ci95": {
           "total_handovers": 52.93209738271604,
@@ -7990,7 +7990,7 @@
           "mean_sat_rho": 0.014944111705914675,
           "rejected_proactive": 114.08666725101774,
           "rejected_mandatory": 451.9862749145278,
-          "decision_ms_per_step": 0.01110879507584139
+          "decision_ms_per_step": 0.011729286711924464
         },
         "seeds": [
           1001,
@@ -8014,7 +8014,7 @@
             "mean_sat_rho": 1.1986505212880225,
             "rejected_proactive": 950.0,
             "rejected_mandatory": 4455.0,
-            "decision_ms_per_step": 0.3185236716763029
+            "decision_ms_per_step": 0.3064854966335891
           },
           {
             "total_handovers": 2010.0,
@@ -8032,7 +8032,7 @@
             "mean_sat_rho": 1.1730610952129035,
             "rejected_proactive": 754.0,
             "rejected_mandatory": 3662.0,
-            "decision_ms_per_step": 0.29912779164988024
+            "decision_ms_per_step": 0.28590542349168874
           },
           {
             "total_handovers": 2012.0,
@@ -8050,7 +8050,7 @@
             "mean_sat_rho": 1.1915205570058431,
             "rejected_proactive": 893.0,
             "rejected_mandatory": 3975.0,
-            "decision_ms_per_step": 0.311464036661467
+            "decision_ms_per_step": 0.2983530715209781
           }
         ]
       },
@@ -8071,7 +8071,7 @@
           "mean_sat_rho": 1.1985091586173233,
           "rejected_proactive": 17.666666666666668,
           "rejected_mandatory": 65.66666666666667,
-          "decision_ms_per_step": 1.1655229533203562
+          "decision_ms_per_step": 1.1036578439355555
         },
         "ci95": {
           "total_handovers": 148.470628894891,
@@ -8089,7 +8089,7 @@
           "mean_sat_rho": 0.026564801220938464,
           "rejected_proactive": 7.275212100764561,
           "rejected_mandatory": 15.363755327971667,
-          "decision_ms_per_step": 0.03857518058101129
+          "decision_ms_per_step": 0.03402670419358044
         },
         "seeds": [
           1001,
@@ -8113,7 +8113,7 @@
             "mean_sat_rho": 1.1862212765415572,
             "rejected_proactive": 15.0,
             "rejected_mandatory": 50.0,
-            "decision_ms_per_step": 1.1869055533270512
+            "decision_ms_per_step": 1.0988271535704068
           },
           {
             "total_handovers": 2926.0,
@@ -8131,7 +8131,7 @@
             "mean_sat_rho": 1.1837283388785451,
             "rejected_proactive": 13.0,
             "rejected_mandatory": 74.0,
-            "decision_ms_per_step": 1.126211049986523
+            "decision_ms_per_step": 1.0762962550264394
           },
           {
             "total_handovers": 3187.0,
@@ -8149,7 +8149,7 @@
             "mean_sat_rho": 1.2255778604318672,
             "rejected_proactive": 25.0,
             "rejected_mandatory": 73.0,
-            "decision_ms_per_step": 1.183452256647494
+            "decision_ms_per_step": 1.1358501232098206
           }
         ]
       },
@@ -8170,7 +8170,7 @@
           "mean_sat_rho": 1.2075065296428982,
           "rejected_proactive": 3526.6666666666665,
           "rejected_mandatory": 4164.0,
-          "decision_ms_per_step": 1.5381735000068553
+          "decision_ms_per_step": 1.4770581672605154
         },
         "ci95": {
           "total_handovers": 55.39480761868491,
@@ -8188,7 +8188,7 @@
           "mean_sat_rho": 0.02091903516094532,
           "rejected_proactive": 516.2338045670564,
           "rejected_mandatory": 710.575917783127,
-          "decision_ms_per_step": 0.07325827483088983
+          "decision_ms_per_step": 0.06818309045225016
         },
         "seeds": [
           1001,
@@ -8212,7 +8212,7 @@
             "mean_sat_rho": 1.2024742846776975,
             "rejected_proactive": 3001.0,
             "rejected_mandatory": 4887.0,
-            "decision_ms_per_step": 1.6074930716422386
+            "decision_ms_per_step": 1.5411173717681474
           },
           {
             "total_handovers": 2368.0,
@@ -8230,7 +8230,7 @@
             "mean_sat_rho": 1.1920575552719466,
             "rejected_proactive": 3760.0,
             "rejected_mandatory": 3850.0,
-            "decision_ms_per_step": 1.479282653364559
+            "decision_ms_per_step": 1.4215172784921986
           },
           {
             "total_handovers": 2443.0,
@@ -8248,7 +8248,7 @@
             "mean_sat_rho": 1.2279877489790505,
             "rejected_proactive": 3819.0,
             "rejected_mandatory": 3755.0,
-            "decision_ms_per_step": 1.5277447750137678
+            "decision_ms_per_step": 1.4685398515212
           }
         ]
       },
@@ -8269,7 +8269,7 @@
           "mean_sat_rho": 1.1965795137123159,
           "rejected_proactive": 199.0,
           "rejected_mandatory": 3261.3333333333335,
-          "decision_ms_per_step": 1.4078313383141803
+          "decision_ms_per_step": 1.342534258874366
         },
         "ci95": {
           "total_handovers": 19.303761291520363,
@@ -8287,7 +8287,7 @@
           "mean_sat_rho": 0.016665972118611826,
           "rejected_proactive": 36.21140888357333,
           "rejected_mandatory": 793.5017766275707,
-          "decision_ms_per_step": 0.06804523234506225
+          "decision_ms_per_step": 0.05939177577668315
         },
         "seeds": [
           1001,
@@ -8311,7 +8311,7 @@
             "mean_sat_rho": 1.194926314483636,
             "rejected_proactive": 167.0,
             "rejected_mandatory": 4046.0,
-            "decision_ms_per_step": 1.4749432049817794
+            "decision_ms_per_step": 1.3953351999346826
           },
           {
             "total_handovers": 2194.0,
@@ -8329,7 +8329,7 @@
             "mean_sat_rho": 1.182748159033876,
             "rejected_proactive": 199.0,
             "rejected_mandatory": 2696.0,
-            "decision_ms_per_step": 1.3588546732974767
+            "decision_ms_per_step": 1.2903720783651806
           },
           {
             "total_handovers": 2218.0,
@@ -8347,7 +8347,7 @@
             "mean_sat_rho": 1.212064067619435,
             "rejected_proactive": 231.0,
             "rejected_mandatory": 3042.0,
-            "decision_ms_per_step": 1.3896961366632847
+            "decision_ms_per_step": 1.341895498323235
           }
         ]
       },
@@ -8368,7 +8368,7 @@
           "mean_sat_rho": 1.2118197942697055,
           "rejected_proactive": 775.6666666666666,
           "rejected_mandatory": 2566.6666666666665,
-          "decision_ms_per_step": 1.3834804922230937
+          "decision_ms_per_step": 1.3224191651817012
         },
         "ci95": {
           "total_handovers": 185.76623159228916,
@@ -8386,7 +8386,7 @@
           "mean_sat_rho": 0.018210382973540058,
           "rejected_proactive": 229.2902164894477,
           "rejected_mandatory": 442.9518091671423,
-          "decision_ms_per_step": 0.0449587580641585
+          "decision_ms_per_step": 0.03506374651486523
         },
         "seeds": [
           1001,
@@ -8410,7 +8410,7 @@
             "mean_sat_rho": 1.222149335707718,
             "rejected_proactive": 835.0,
             "rejected_mandatory": 3005.0,
-            "decision_ms_per_step": 1.417124205007288
+            "decision_ms_per_step": 1.3463986721035326
           },
           {
             "total_handovers": 2853.0,
@@ -8428,7 +8428,7 @@
             "mean_sat_rho": 1.1932780236377751,
             "rejected_proactive": 942.0,
             "rejected_mandatory": 2252.0,
-            "decision_ms_per_step": 1.3396484433133082
+            "decision_ms_per_step": 1.2874325000181368
           },
           {
             "total_handovers": 2592.0,
@@ -8446,7 +8446,7 @@
             "mean_sat_rho": 1.2200320234636237,
             "rejected_proactive": 550.0,
             "rejected_mandatory": 2443.0,
-            "decision_ms_per_step": 1.3936688283486849
+            "decision_ms_per_step": 1.3334263234234338
           }
         ]
       },
@@ -8467,7 +8467,7 @@
           "mean_sat_rho": 1.2014066642774992,
           "rejected_proactive": 682.3333333333334,
           "rejected_mandatory": 3071.3333333333335,
-          "decision_ms_per_step": 1.4429654177719284
+          "decision_ms_per_step": 1.3779234749341007
         },
         "ci95": {
           "total_handovers": 55.441021314947335,
@@ -8485,7 +8485,7 @@
           "mean_sat_rho": 0.022108264130254168,
           "rejected_proactive": 186.8087825677488,
           "rejected_mandatory": 736.6109516185898,
-          "decision_ms_per_step": 0.06906129090172206
+          "decision_ms_per_step": 0.059253714898441306
         },
         "seeds": [
           1001,
@@ -8509,7 +8509,7 @@
             "mean_sat_rho": 1.2045617851872992,
             "rejected_proactive": 751.0,
             "rejected_mandatory": 3794.0,
-            "decision_ms_per_step": 1.4997875833220558
+            "decision_ms_per_step": 1.4226049433030614
           },
           {
             "total_handovers": 2310.0,
@@ -8527,7 +8527,7 @@
             "mean_sat_rho": 1.1804840629762414,
             "rejected_proactive": 802.0,
             "rejected_mandatory": 2531.0,
-            "decision_ms_per_step": 1.3784569483292823
+            "decision_ms_per_step": 1.3203052232347545
           },
           {
             "total_handovers": 2245.0,
@@ -8545,7 +8545,7 @@
             "mean_sat_rho": 1.2191741446689568,
             "rejected_proactive": 494.0,
             "rejected_mandatory": 2889.0,
-            "decision_ms_per_step": 1.4506517216644472
+            "decision_ms_per_step": 1.3908602582644864
           }
         ]
       },
@@ -8566,7 +8566,7 @@
           "mean_sat_rho": 1.2147714196222548,
           "rejected_proactive": 796.0,
           "rejected_mandatory": 2671.3333333333335,
-          "decision_ms_per_step": 2.779602705561249
+          "decision_ms_per_step": 2.6837319211740067
         },
         "ci95": {
           "total_handovers": 42.9762249518395,
@@ -8584,7 +8584,7 @@
           "mean_sat_rho": 0.018941675889794153,
           "rejected_proactive": 265.1897624972226,
           "rejected_mandatory": 670.1789390238334,
-          "decision_ms_per_step": 0.10006200671803916
+          "decision_ms_per_step": 0.0834264089545353
         },
         "seeds": [
           1001,
@@ -8608,7 +8608,7 @@
             "mean_sat_rho": 1.2138679910325827,
             "rejected_proactive": 574.0,
             "rejected_mandatory": 3288.0,
-            "decision_ms_per_step": 2.858993585003494
+            "decision_ms_per_step": 2.7503704099945026
           },
           {
             "total_handovers": 2584.0,
@@ -8626,7 +8626,7 @@
             "mean_sat_rho": 1.1985026814974455,
             "rejected_proactive": 1041.0,
             "rejected_mandatory": 2107.0,
-            "decision_ms_per_step": 2.684303760011062
+            "decision_ms_per_step": 2.6045357501304047
           },
           {
             "total_handovers": 2522.0,
@@ -8644,46 +8644,46 @@
             "mean_sat_rho": 1.231943586336736,
             "rejected_proactive": 773.0,
             "rejected_mandatory": 2619.0,
-            "decision_ms_per_step": 2.7955107716691905
+            "decision_ms_per_step": 2.696289603397114
           }
         ]
       },
       "TRA-HGDRL": {
         "mean": {
-          "total_handovers": 2484.0,
-          "ping_pong_rate": 0.09712082032380652,
-          "outage_rate": 0.0006867283950617284,
-          "total_outage_cell_steps": 59.333333333333336,
-          "rt_drop_rate": 0.19450863064139426,
-          "rt_drop_cell_p95": 0.2853541231978742,
-          "rt_drop_cell_cvar05": 0.41858503936914637,
-          "rt_drop_step_cvar10": 0.2735552168979994,
-          "rt_delivered_delay_ms": 25.962382256505993,
-          "effective_tput_mbps": 18.153451603821747,
-          "load_variance": 1.0614656332604036,
-          "jain_fairness": 0.5772581738137682,
-          "mean_sat_rho": 1.1868397638297434,
-          "rejected_proactive": 5.333333333333333,
-          "rejected_mandatory": 30.0,
-          "decision_ms_per_step": 3.6803520488895933
+          "total_handovers": 2480.0,
+          "ping_pong_rate": 0.09728173585576803,
+          "outage_rate": 0.0007638888888888889,
+          "total_outage_cell_steps": 66.0,
+          "rt_drop_rate": 0.19228681810997938,
+          "rt_drop_cell_p95": 0.26771625892484635,
+          "rt_drop_cell_cvar05": 0.4164416465572584,
+          "rt_drop_step_cvar10": 0.27430390654200276,
+          "rt_delivered_delay_ms": 25.781244241884526,
+          "effective_tput_mbps": 18.33891454608483,
+          "load_variance": 1.2054149621331813,
+          "jain_fairness": 0.58436878616661,
+          "mean_sat_rho": 1.1958259371857236,
+          "rejected_proactive": 3.6666666666666665,
+          "rejected_mandatory": 35.666666666666664,
+          "decision_ms_per_step": 4.141010382643597
         },
         "ci95": {
-          "total_handovers": 83.76181787266401,
-          "ping_pong_rate": 0.015091405605974635,
-          "outage_rate": 0.00018630110022931824,
-          "total_outage_cell_steps": 16.096415059813094,
-          "rt_drop_rate": 0.049906927617938295,
-          "rt_drop_cell_p95": 0.1290703293943762,
-          "rt_drop_cell_cvar05": 0.04888907792071733,
-          "rt_drop_step_cvar10": 0.06908884176606687,
-          "rt_delivered_delay_ms": 3.252252835117488,
-          "effective_tput_mbps": 1.0225585629325513,
-          "load_variance": 0.10725746052970046,
-          "jain_fairness": 0.02824466568099478,
-          "mean_sat_rho": 0.007589493096348002,
-          "rejected_proactive": 8.568386338421282,
-          "rejected_mandatory": 36.15832591995008,
-          "decision_ms_per_step": 0.045767961330237084
+          "total_handovers": 132.01052281289296,
+          "ping_pong_rate": 0.009390907018949651,
+          "outage_rate": 0.00033417364503247936,
+          "total_outage_cell_steps": 28.872602930806224,
+          "rt_drop_rate": 0.04817372729787825,
+          "rt_drop_cell_p95": 0.12217511153730679,
+          "rt_drop_cell_cvar05": 0.04275895569162251,
+          "rt_drop_step_cvar10": 0.0678264984870064,
+          "rt_delivered_delay_ms": 3.3982693483851296,
+          "effective_tput_mbps": 1.022336498398323,
+          "load_variance": 0.23317437412979658,
+          "jain_fairness": 0.019788331582685982,
+          "mean_sat_rho": 0.019021539754499887,
+          "rejected_proactive": 3.637606050382281,
+          "rejected_mandatory": 44.78551154608424,
+          "decision_ms_per_step": 0.056859279195847635
         },
         "seeds": [
           1001,
@@ -8692,58 +8692,58 @@
         ],
         "cases": [
           {
-            "total_handovers": 2559.0,
-            "ping_pong_rate": 0.09886674482219616,
-            "outage_rate": 0.0004976851851851852,
-            "total_outage_cell_steps": 43.0,
-            "rt_drop_rate": 0.22575533113974453,
-            "rt_drop_cell_p95": 0.15366468329819633,
-            "rt_drop_cell_cvar05": 0.4093687645355553,
-            "rt_drop_step_cvar10": 0.3249711448419915,
-            "rt_delivered_delay_ms": 22.64466376930472,
-            "effective_tput_mbps": 19.179432831035662,
-            "load_variance": 1.0024564689478428,
-            "jain_fairness": 0.5900126161647141,
-            "mean_sat_rho": 1.1911035383068305,
-            "rejected_proactive": 2.0,
-            "rejected_mandatory": 19.0,
-            "decision_ms_per_step": 3.6449932133336915
-          },
-          {
-            "total_handovers": 2482.0,
-            "ping_pong_rate": 0.08299758259468171,
-            "outage_rate": 0.0007638888888888889,
-            "total_outage_cell_steps": 66.0,
-            "rt_drop_rate": 0.21371031206713192,
-            "rt_drop_cell_p95": 0.34947872535930724,
-            "rt_drop_cell_cvar05": 0.4656527561794426,
-            "rt_drop_step_cvar10": 0.2896188255968391,
-            "rt_delivered_delay_ms": 27.688425203262128,
-            "effective_tput_mbps": 17.47591013578987,
-            "load_variance": 1.1707970456717143,
-            "jain_fairness": 0.5484982704776337,
-            "mean_sat_rho": 1.1791090602119134,
-            "rejected_proactive": 14.0,
-            "rejected_mandatory": 66.0,
-            "decision_ms_per_step": 3.671609463352373
-          },
-          {
-            "total_handovers": 2411.0,
-            "ping_pong_rate": 0.10949813355454169,
-            "outage_rate": 0.0007986111111111112,
-            "total_outage_cell_steps": 69.0,
-            "rt_drop_rate": 0.14406024871730636,
-            "rt_drop_cell_p95": 0.35291896093611896,
-            "rt_drop_cell_cvar05": 0.3807335973924414,
-            "rt_drop_step_cvar10": 0.2060756802551675,
-            "rt_delivered_delay_ms": 27.554057796951138,
-            "effective_tput_mbps": 17.80501184463971,
-            "load_variance": 1.0111433851616536,
-            "jain_fairness": 0.5932636347989569,
-            "mean_sat_rho": 1.1903066929704864,
+            "total_handovers": 2613.0,
+            "ping_pong_rate": 0.09988518943742825,
+            "outage_rate": 0.00042824074074074075,
+            "total_outage_cell_steps": 37.0,
+            "rt_drop_rate": 0.22538431922098334,
+            "rt_drop_cell_p95": 0.14351374778351378,
+            "rt_drop_cell_cvar05": 0.408521266147554,
+            "rt_drop_step_cvar10": 0.32525973111459455,
+            "rt_delivered_delay_ms": 22.31495541045304,
+            "effective_tput_mbps": 19.382090186098658,
+            "load_variance": 1.0118564147255023,
+            "jain_fairness": 0.5958286307622693,
+            "mean_sat_rho": 1.2012343234663967,
             "rejected_proactive": 0.0,
-            "rejected_mandatory": 5.0,
-            "decision_ms_per_step": 3.724453469982715
+            "rejected_mandatory": 18.0,
+            "decision_ms_per_step": 4.15406327667976
+          },
+          {
+            "total_handovers": 2432.0,
+            "ping_pong_rate": 0.08799342105263158,
+            "outage_rate": 0.0008796296296296296,
+            "total_outage_cell_steps": 76.0,
+            "rt_drop_rate": 0.20721368617223943,
+            "rt_drop_cell_p95": 0.3204914855553352,
+            "rt_drop_cell_cvar05": 0.45756010969766514,
+            "rt_drop_step_cvar10": 0.28938730618309527,
+            "rt_delivered_delay_ms": 27.43113043987258,
+            "effective_tput_mbps": 17.82356482445756,
+            "load_variance": 1.1823592937695249,
+            "jain_fairness": 0.5642410542311654,
+            "mean_sat_rho": 1.1769781582680325,
+            "rejected_proactive": 5.0,
+            "rejected_mandatory": 81.0,
+            "decision_ms_per_step": 4.08552550143213
+          },
+          {
+            "total_handovers": 2395.0,
+            "ping_pong_rate": 0.10396659707724426,
+            "outage_rate": 0.0009837962962962962,
+            "total_outage_cell_steps": 85.0,
+            "rt_drop_rate": 0.1442624489367154,
+            "rt_drop_cell_p95": 0.33914354343569014,
+            "rt_drop_cell_cvar05": 0.38324356382655594,
+            "rt_drop_step_cvar10": 0.20826468232831852,
+            "rt_delivered_delay_ms": 27.597646875327964,
+            "effective_tput_mbps": 17.811088627698275,
+            "load_variance": 1.4220291779045169,
+            "jain_fairness": 0.5930366735063953,
+            "mean_sat_rho": 1.2092653298227412,
+            "rejected_proactive": 6.0,
+            "rejected_mandatory": 8.0,
+            "decision_ms_per_step": 4.183442369818901
           }
         ]
       }
