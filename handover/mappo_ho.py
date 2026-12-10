@@ -426,14 +426,20 @@ class MAPPOHOAgent(BaseHandoverPolicy):
         return ckpt
 
 
+RESERVED_TEST_SEEDS = frozenset({1001, 1002, 1003, 1004, 1005})
+
+
 def evaluate_mappo_ho(
     agent: MAPPOHOAgent,
     cfg: HandoverConfig,
     seeds: tuple[int, ...] = (9001, 9002),
     duration_s: int = 300,
+    service_mode: str = "surrogate",
 ) -> tuple[float, dict[str, float]]:
     """Run deterministic validation episodes for MAPPO-HO matching train.py's validation protocol."""
-    env = DynamicLEOHandoverEnv(cfg, service_mode="surrogate", force_only_trigger=False, traffic_aware_trigger=True)
+    agent.actor.eval()
+    agent.critic.eval()
+    env = DynamicLEOHandoverEnv(cfg, service_mode=service_mode, force_only_trigger=False, traffic_aware_trigger=True)
     tot_rews = []
     metric_list = []
     for sd in seeds:
@@ -447,8 +453,86 @@ def evaluate_mappo_ho(
             ep_r += float(r_tot.mean())
         tot_rews.append(ep_r)
         metric_list.append(env.get_episode_summary())
+    agent.actor.train()
+    agent.critic.train()
     avg_m = {k: float(np.mean([m[k] for m in metric_list])) for k in metric_list[0]}
     return float(np.mean(tot_rews)), avg_m
+
+
+def _run_mappo_rollout_and_update(
+    agent: MAPPOHOAgent,
+    env: DynamicLEOHandoverEnv,
+    cfg: HandoverConfig,
+    ep_seed: int,
+    duration_s: int,
+    ep_users: int,
+    ep_rate: float,
+    rng: np.random.Generator,
+    ppo_epochs: int,
+    ent_coef: float,
+) -> tuple[float, float, float, float, int, dict[str, float]]:
+    out = env.reset(seed=ep_seed, duration_s=duration_s, num_users=ep_users, input_rate_mbps=ep_rate)
+    c_feats_list: list[np.ndarray] = []
+    vals_list: list[np.ndarray] = []
+    rews_list: list[np.ndarray] = []
+    trig_step_records: list[tuple[int, int, CellGraphObs, int, float]] = []
+
+    step_idx = 0
+    ep_rew_sum = 0.0
+    while not out.done:
+        prev_out = out
+        cf = extract_critic_features(out, env)  # (M, 26)
+        v_est = agent.predict_values(cf)        # (M,)
+        prop, fb, t_recs = agent.select_actions_rollout(out, env, deterministic=False)
+
+        out = env.step(prop, fallback_rankings=fb)
+        r_tot, _, _ = compute_step_rewards(prev_out, out, env)
+        ep_rew_sum += float(r_tot.mean())
+
+        c_feats_list.append(cf)
+        vals_list.append(v_est)
+        rews_list.append(r_tot)
+        for m, obs_m, act_m, logp_m in t_recs:
+            trig_step_records.append((step_idx, m, obs_m, act_m, logp_m))
+        step_idx += 1
+
+    T_ep = len(rews_list)
+    rews_arr = np.stack(rews_list, axis=0)   # (T, M)
+    vals_arr = np.stack(vals_list, axis=0)   # (T, M)
+    adv_arr = np.zeros((T_ep, cfg.M), dtype=np.float32)
+    gae = np.zeros(cfg.M, dtype=np.float32)
+    next_v = np.zeros(cfg.M, dtype=np.float32)
+    gamma = float(cfg.gamma)
+    lam = float(agent.gae_lambda)
+    for t in reversed(range(T_ep)):
+        delta = rews_arr[t] + gamma * next_v - vals_arr[t]
+        gae = delta + gamma * lam * gae
+        adv_arr[t] = gae
+        next_v = vals_arr[t]
+    ret_arr = adv_arr + vals_arr
+
+    trig_obs = [rec[2] for rec in trig_step_records]
+    trig_acts = np.array([rec[3] for rec in trig_step_records], dtype=np.int64)
+    trig_old_lp = np.array([rec[4] for rec in trig_step_records], dtype=np.float32)
+    trig_adv = np.array([adv_arr[rec[0], rec[1]] for rec in trig_step_records], dtype=np.float32)
+
+    cf_flat = np.concatenate(c_feats_list, axis=0)
+    ret_flat = ret_arr.reshape(-1)
+    val_flat = vals_arr.reshape(-1)
+
+    pg_loss, vf_loss, ent_mean = agent.ppo_update(
+        trig_obs_list=trig_obs,
+        trig_actions=trig_acts,
+        trig_old_logp=trig_old_lp,
+        trig_adv=trig_adv,
+        critic_feats=cf_flat,
+        critic_returns=ret_flat,
+        critic_old_vals=val_flat,
+        rng=rng,
+        ppo_epochs=ppo_epochs,
+        ent_coef=ent_coef,
+    )
+    return ep_rew_sum, pg_loss, vf_loss, ent_mean, len(trig_obs), env.get_episode_summary()
 
 
 def train_mappo_ho(
@@ -463,16 +547,45 @@ def train_mappo_ho(
     val_seeds: tuple[int, ...] = (9001, 9002, 9003, 9004),
     save_dir: str = "handover/checkpoints_paper",
     seed: int = 42,
+    service_mode: str = "surrogate",
+    init_ckpt: str | None = None,
+    train_seed_offset: int = 0,
+    surrogate_mix_frac: float = 0.0,
     device: str = "cpu",
     verbose: bool = True,
 ) -> dict:
-    """Train MAPPO-HO on-policy with full-trajectory GAE and trigger-step Actor loss masking."""
+    """Train or closed-loop fine-tune MAPPO-HO with full-trajectory GAE and trigger-step Actor loss masking."""
+    val_seed_set = {int(s) for s in val_seeds}
+    forbidden = RESERVED_TEST_SEEDS | val_seed_set
+    planned_train_seeds = {int(train_seed_offset) + int(seed) * 100 + ep for ep in range(1, episodes + 1)}
+    overlap = planned_train_seeds & forbidden
+    if overlap:
+        raise ValueError(
+            f"Training seeds overlap reserved test/validation seeds: {sorted(overlap)}. "
+            "Adjust --seed or --train-seed-offset."
+        )
+
     torch.manual_seed(seed)
     np.random.seed(seed)
     rng = np.random.default_rng(seed)
 
     agent = MAPPOHOAgent(cfg=cfg, lr_actor=lr_actor, lr_critic=lr_critic, device=device)
-    env = DynamicLEOHandoverEnv(cfg, service_mode="surrogate", force_only_trigger=False, traffic_aware_trigger=True)
+    if init_ckpt:
+        agent.load(init_ckpt)
+        agent.actor.train()
+        agent.critic.train()
+        if verbose:
+            print(f"[MAPPO-HO   ] Loaded init checkpoint -> {init_ckpt} (service_mode={service_mode})", flush=True)
+
+    env = DynamicLEOHandoverEnv(cfg, service_mode=service_mode, force_only_trigger=False, traffic_aware_trigger=True)
+    use_surr_mix = (service_mode != "surrogate") and (float(surrogate_mix_frac) > 0.0)
+    surr_env = (
+        DynamicLEOHandoverEnv(cfg, service_mode="surrogate", force_only_trigger=False, traffic_aware_trigger=True)
+        if use_surr_mix
+        else None
+    )
+    surr_interval = max(1, int(round((1.0 - float(surrogate_mix_frac)) / max(float(surrogate_mix_frac), 1e-6)))) if use_surr_mix else 0
+
     actor_sched = torch.optim.lr_scheduler.CosineAnnealingLR(
         agent.actor_opt, T_max=max(1, episodes), eta_min=lr_actor * 0.2
     )
@@ -486,91 +599,118 @@ def train_mappo_ho(
     history = []
     t0 = time.perf_counter()
 
+    os.makedirs(save_dir, exist_ok=True)
+    ckpt_path = os.path.join(save_dir, "mappo_ho.pt")
+    hist_path = os.path.join(save_dir, "mappo_ho_history.json")
+
+    def _save_snapshot() -> None:
+        cur_a = copy.deepcopy(agent.actor.state_dict())
+        cur_c = copy.deepcopy(agent.critic.state_dict())
+        agent.actor.load_state_dict(best_actor_state)
+        agent.critic.load_state_dict(best_critic_state)
+        agent.save(
+            ckpt_path,
+            extra={
+                "algo_key": "mappo_ho",
+                "service_mode": service_mode,
+                "init_ckpt": init_ckpt,
+                "train_seed_offset": int(train_seed_offset),
+                "surrogate_mix_frac": float(surrogate_mix_frac),
+                "best_val_ret": best_val_ret,
+                "val_seeds": list(val_seeds),
+                "history": history,
+            },
+        )
+        agent.actor.load_state_dict(cur_a)
+        agent.critic.load_state_dict(cur_c)
+        with open(hist_path, "w") as hf:
+            json.dump(
+                {
+                    "algo_key": "mappo_ho",
+                    "display": "MAPPO-HO",
+                    "service_mode": service_mode,
+                    "init_ckpt": init_ckpt,
+                    "best_val_ret": best_val_ret,
+                    "history": history,
+                },
+                hf,
+                indent=2,
+            )
+
+    # Zero-shot baseline anchor when fine-tuning so we never save a degraded checkpoint
+    if init_ckpt:
+        val_ret0, val_m0 = evaluate_mappo_ho(
+            agent, cfg, seeds=tuple(val_seeds), duration_s=val_duration_s, service_mode=service_mode
+        )
+        best_val_ret = val_ret0
+        best_actor_state = copy.deepcopy(agent.actor.state_dict())
+        best_critic_state = copy.deepcopy(agent.critic.state_dict())
+        history.append({"episode": 0, "val_ret": val_ret0, "val_metrics": val_m0})
+        if verbose:
+            print(
+                f"[MAPPO-HO   ] ep   0/{episodes} (zero-shot) | val_ret={val_ret0:6.1f} | "
+                f"HO={val_m0['total_handovers']:4.0f} PP={val_m0['ping_pong_rate']*100:4.1f}% "
+                f"Out={val_m0['outage_rate']*100:4.2f}% Drop={val_m0['rt_drop_rate']*100:4.1f}% "
+                f"Tput={val_m0['effective_tput_mbps']:5.2f} Var={val_m0['load_variance']:.2f} | "
+                f"{time.perf_counter()-t0:.1f}s",
+                flush=True,
+            )
+        _save_snapshot()
+
     # Exact same randomized load/user distribution as train.py for fair comparison
     train_rates = [22.0, 26.0, 28.0, 32.0, 35.0]
     train_users = [180, 200, 220, 240]
+    ent_start = 0.008 if init_ckpt else 0.015
+    ent_end = 0.003 if init_ckpt else 0.004
 
     for ep in range(1, episodes + 1):
         frac = (ep - 1) / max(episodes - 1, 1)
-        ent_coef = float(0.015 * (1.0 - frac) + 0.004 * frac)
+        ent_coef = float(ent_start * (1.0 - frac) + ent_end * frac)
 
         ep_rate = float(rng.choice(train_rates))
         ep_users = int(rng.choice(train_users))
-        out = env.reset(seed=seed * 100 + ep, duration_s=train_duration_s, num_users=ep_users, input_rate_mbps=ep_rate)
+        ep_seed = int(train_seed_offset) + int(seed) * 100 + ep
 
-        c_feats_list: list[np.ndarray] = []
-        vals_list: list[np.ndarray] = []
-        rews_list: list[np.ndarray] = []
-        trig_step_records: list[tuple[int, int, CellGraphObs, int, float]] = []
-
-        step_idx = 0
-        ep_rew_sum = 0.0
-        while not out.done:
-            prev_out = out
-            cf = extract_critic_features(out, env)  # (M, 26)
-            v_est = agent.predict_values(cf)        # (M,)
-            prop, fb, t_recs = agent.select_actions_rollout(out, env, deterministic=False)
-
-            out = env.step(prop, fallback_rankings=fb)
-            r_tot, _, _ = compute_step_rewards(prev_out, out, env)
-            ep_rew_sum += float(r_tot.mean())
-
-            c_feats_list.append(cf)
-            vals_list.append(v_est)
-            rews_list.append(r_tot)
-            for m, obs_m, act_m, logp_m in t_recs:
-                trig_step_records.append((step_idx, m, obs_m, act_m, logp_m))
-            step_idx += 1
-
-        # Compute full-trajectory GAE(gamma, lambda) across all T steps and all M=144 cells
-        T_ep = len(rews_list)
-        rews_arr = np.stack(rews_list, axis=0)   # (T, M)
-        vals_arr = np.stack(vals_list, axis=0)   # (T, M)
-        adv_arr = np.zeros((T_ep, cfg.M), dtype=np.float32)
-        gae = np.zeros(cfg.M, dtype=np.float32)
-        next_v = np.zeros(cfg.M, dtype=np.float32)
-        gamma = float(cfg.gamma)
-        lam = float(agent.gae_lambda)
-        for t in reversed(range(T_ep)):
-            delta = rews_arr[t] + gamma * next_v - vals_arr[t]
-            gae = delta + gamma * lam * gae
-            adv_arr[t] = gae
-            next_v = vals_arr[t]
-        ret_arr = adv_arr + vals_arr
-
-        # Slice out strictly triggered steps (i_trig == 1) for Actor PPO-Clip & entropy updates
-        trig_obs = [rec[2] for rec in trig_step_records]
-        trig_acts = np.array([rec[3] for rec in trig_step_records], dtype=np.int64)
-        trig_old_lp = np.array([rec[4] for rec in trig_step_records], dtype=np.float32)
-        trig_adv = np.array([adv_arr[rec[0], rec[1]] for rec in trig_step_records], dtype=np.float32)
-
-        cf_flat = np.concatenate(c_feats_list, axis=0)      # (T*M, 26)
-        ret_flat = ret_arr.reshape(-1)                      # (T*M,)
-        val_flat = vals_arr.reshape(-1)                     # (T*M,)
-
-        pg_loss, vf_loss, ent_mean = agent.ppo_update(
-            trig_obs_list=trig_obs,
-            trig_actions=trig_acts,
-            trig_old_logp=trig_old_lp,
-            trig_adv=trig_adv,
-            critic_feats=cf_flat,
-            critic_returns=ret_flat,
-            critic_old_vals=val_flat,
+        ep_rew_sum, pg_loss, vf_loss, ent_mean, n_trig, ep_sum = _run_mappo_rollout_and_update(
+            agent=agent,
+            env=env,
+            cfg=cfg,
+            ep_seed=ep_seed,
+            duration_s=train_duration_s,
+            ep_users=ep_users,
+            ep_rate=ep_rate,
             rng=rng,
             ppo_epochs=ppo_epochs,
             ent_coef=ent_coef,
         )
+
+        # Interleaved lightweight surrogate PPO anchor to prevent catastrophic forgetting during closed-loop FT
+        if surr_env is not None and surr_interval > 0 and (ep % surr_interval == 0):
+            s_rate = float(rng.choice(train_rates))
+            s_users = int(rng.choice(train_users))
+            _run_mappo_rollout_and_update(
+                agent=agent,
+                env=surr_env,
+                cfg=cfg,
+                ep_seed=ep_seed + 500000,
+                duration_s=train_duration_s,
+                ep_users=s_users,
+                ep_rate=s_rate,
+                rng=rng,
+                ppo_epochs=max(1, ppo_epochs // 2),
+                ent_coef=ent_coef,
+            )
+
         actor_sched.step()
         critic_sched.step()
 
-        ep_sum = env.get_episode_summary()
         rec = {
             "episode": ep,
             "train_ret": ep_rew_sum,
             "loss": vf_loss,
             "pg_loss": pg_loss,
             "entropy": ent_mean,
-            "n_trig_samples": len(trig_obs),
+            "n_trig_samples": n_trig,
             "ho": ep_sum["total_handovers"],
             "outage": ep_sum["outage_rate"],
             "rt_drop": ep_sum["rt_drop_rate"],
@@ -583,7 +723,9 @@ def train_mappo_ho(
         else:
             val_interval = episodes if episodes <= 5 else (10 if episodes >= 20 else max(1, episodes // 5))
         if ep % val_interval == 0 or ep == episodes:
-            val_ret, val_m = evaluate_mappo_ho(agent, cfg, seeds=tuple(val_seeds), duration_s=val_duration_s)
+            val_ret, val_m = evaluate_mappo_ho(
+                agent, cfg, seeds=tuple(val_seeds), duration_s=val_duration_s, service_mode=service_mode
+            )
             rec["val_ret"] = val_ret
             rec["val_metrics"] = val_m
             if val_ret > best_val_ret:
@@ -599,20 +741,12 @@ def train_mappo_ho(
                     f"Var={val_m['load_variance']:.3f} | {time.perf_counter()-t0:.1f}s",
                     flush=True,
                 )
-        history.append(rec)
+            history.append(rec)
+            _save_snapshot()
+        else:
+            history.append(rec)
 
-    os.makedirs(save_dir, exist_ok=True)
-    ckpt_path = os.path.join(save_dir, "mappo_ho.pt")
-    agent.actor.load_state_dict(best_actor_state)
-    agent.critic.load_state_dict(best_critic_state)
-    agent.save(ckpt_path, extra={"algo_key": "mappo_ho", "best_val_ret": best_val_ret, "history": history})
-    hist_path = os.path.join(save_dir, "mappo_ho_history.json")
-    with open(hist_path, "w") as hf:
-        json.dump(
-            {"algo_key": "mappo_ho", "display": "MAPPO-HO", "best_val_ret": best_val_ret, "history": history},
-            hf,
-            indent=2,
-        )
+    _save_snapshot()
     if verbose:
         print(f"Saved best MAPPO-HO checkpoint -> {ckpt_path} (best_val_ret={best_val_ret:.2f})", flush=True)
     return {"algo_key": "mappo_ho", "ckpt_path": ckpt_path, "best_val_ret": best_val_ret, "history": history}

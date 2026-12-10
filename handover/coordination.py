@@ -176,16 +176,19 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
     def reset(self) -> None:
         self.agent.reset()
 
-    def select_actions(
-        self, out: EnvStepOutput, env: DynamicLEOHandoverEnv
-    ) -> tuple[np.ndarray, list[list[int]] | None]:
+    def _build_edge_utilities(
+        self,
+        out: EnvStepOutput,
+        env: DynamicLEOHandoverEnv,
+        trig_cells: np.ndarray,
+        obs_list: list,
+        masked_scores: np.ndarray,
+        rng: np.random.Generator | None = None,
+    ) -> dict[int, dict[int, float]]:
         cfg = env.cfg
         snap = out.snap
         trig = out.trigger
-
-        trig_cells, obs_list, masked_scores = self.agent.score_triggered_cells(out, env)
-        if len(trig_cells) == 0:
-            return np.full(cfg.M, -1, dtype=np.int32), [[] for _ in range(cfg.M)]
+        eps = float(getattr(self.agent, "epsilon", 0.0)) if rng is not None else 0.0
 
         edge_utilities: dict[int, dict[int, float]] = {}
         for idx, raw_m in enumerate(trig_cells):
@@ -195,8 +198,10 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
             vis = np.flatnonzero(snap.V_geo[:, m] == 1)
             u_map: dict[int, float] = {}
 
-            valid_vals = [float(scores_m[a]) for a in range(len(scores_m)) if obs_m.action_mask[a] > 0.5]
+            valid_acts = [a for a in range(len(scores_m)) if obs_m.action_mask[a] > 0.5]
+            valid_vals = [float(scores_m[a]) for a in valid_acts]
             min_valid = min(valid_vals) if valid_vals else -10.0
+            max_valid = max(valid_vals) if valid_vals else 0.0
 
             # Map valid learned actions (Stay -> cur_sat_local; 1..C -> cand_local_sats[c])
             if obs_m.action_mask[0] > 0.5 and obs_m.cur_sat_local >= 0 and snap.V_geo[obs_m.cur_sat_local, m] == 1:
@@ -206,6 +211,13 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
                 sat_loc = int(obs_m.cand_local_sats[c])
                 if sat_loc >= 0 and obs_m.action_mask[1 + c] > 0.5:
                     u_map[sat_loc] = float(scores_m[1 + c])
+
+            # Capacity-feasible epsilon-exploration: boost a random valid action before MCMF matching
+            if eps > 0.0 and rng is not None and len(valid_acts) > 1 and float(rng.random()) < eps:
+                a_rand = int(rng.choice(valid_acts))
+                sat_rand = int(obs_m.cur_sat_local) if a_rand == 0 else int(obs_m.cand_local_sats[a_rand - 1])
+                if sat_rand in u_map:
+                    u_map[sat_rand] = max_valid + 2.5
 
             # Assign strict fallback utility to remaining visible satellites (below all valid learned actions,
             # well above overflow -1000.0) so maximum connectivity is preserved without distorting learned preferences.
@@ -222,6 +234,17 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
                         u_map[n] = min_valid - 15.0 + 0.5 * min(float(snap.rvt_s[n, m]) / 120.0, 1.0)
 
             edge_utilities[m] = u_map
+        return edge_utilities
+
+    def select_actions(
+        self, out: EnvStepOutput, env: DynamicLEOHandoverEnv
+    ) -> tuple[np.ndarray, list[list[int]] | None]:
+        cfg = env.cfg
+        trig_cells, obs_list, masked_scores = self.agent.score_triggered_cells(out, env)
+        if len(trig_cells) == 0:
+            return np.full(cfg.M, -1, dtype=np.int32), [[] for _ in range(cfg.M)]
+
+        edge_utilities = self._build_edge_utilities(out, env, trig_cells, obs_list, masked_scores, rng=None)
 
         sat_cost_fn = None
         if self.sat_bal_tiebreak > 0.0:
@@ -235,6 +258,48 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
             edge_utilities=edge_utilities,
             sat_arc_cost_fn=sat_cost_fn,
         )
+
+    def select_actions_with_obs(
+        self,
+        out: EnvStepOutput,
+        env: DynamicLEOHandoverEnv,
+        rng: np.random.Generator | None = None,
+    ) -> tuple[np.ndarray, list[list[int]], dict[int, tuple]]:
+        """Coordinated rollout helper returning (prop, fallbacks, decisions) with exact matched discrete actions."""
+        cfg = env.cfg
+        trig_cells, obs_list, masked_scores = self.agent.score_triggered_cells(out, env)
+        if len(trig_cells) == 0:
+            return np.full(cfg.M, -1, dtype=np.int32), [[] for _ in range(cfg.M)], {}
+
+        edge_utilities = self._build_edge_utilities(out, env, trig_cells, obs_list, masked_scores, rng=rng)
+        sat_cost_fn = None
+        if self.sat_bal_tiebreak > 0.0:
+            w_tie = self.sat_bal_tiebreak
+            sat_cost_fn = lambda _n, kf, l, _rf: w_tie * float(kf + l)
+
+        prop, fallbacks = solve_capacity_matching(
+            out=out,
+            env=env,
+            trig_cells=trig_cells,
+            edge_utilities=edge_utilities,
+            sat_arc_cost_fn=sat_cost_fn,
+        )
+
+        decisions: dict[int, tuple] = {}
+        for idx, raw_m in enumerate(trig_cells):
+            m = int(raw_m)
+            obs_m = obs_list[idx]
+            chosen_sat = int(prop[m])
+            if chosen_sat < 0:
+                if obs_m.action_mask[0] > 0.5:
+                    decisions[m] = (obs_m, 0)
+            else:
+                matches = np.flatnonzero(obs_m.cand_local_sats == chosen_sat)
+                if len(matches) > 0:
+                    act = 1 + int(matches[0])
+                    if obs_m.action_mask[act] > 0.5:
+                        decisions[m] = (obs_m, act)
+        return prop, fallbacks, decisions
 
 
 class MCMFAtomicPolicy(MCMFHOPolicy):

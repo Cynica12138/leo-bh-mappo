@@ -126,25 +126,29 @@ class StratifiedSMDPReplayBuffer:
                 self._stay_buf[self._stay_ptr] = tr
             self._stay_ptr = (self._stay_ptr + 1) % self.cap_stay
 
-    def sample(self, batch_size: int, rng: np.random.Generator) -> dict[str, np.ndarray]:
+    def sample_transitions(self, batch_size: int, rng: np.random.Generator) -> list[SMDPTransition]:
         n_ho_avail = len(self._ho_buf)
         n_st_avail = len(self._stay_buf)
         if n_ho_avail + n_st_avail == 0:
             raise RuntimeError("Cannot sample from empty replay buffer.")
+        if batch_size <= 0:
+            return []
 
         if n_ho_avail > 0 and n_st_avail > 0:
             n_ho = min(n_ho_avail, max(1, int(round(batch_size * self.ho_sample_frac))))
             n_st = batch_size - n_ho
             idx_ho = rng.integers(0, n_ho_avail, size=n_ho)
             idx_st = rng.integers(0, n_st_avail, size=n_st)
-            batch = [self._ho_buf[i] for i in idx_ho] + [self._stay_buf[i] for i in idx_st]
+            return [self._ho_buf[i] for i in idx_ho] + [self._stay_buf[i] for i in idx_st]
         elif n_ho_avail > 0:
             idx = rng.integers(0, n_ho_avail, size=batch_size)
-            batch = [self._ho_buf[i] for i in idx]
+            return [self._ho_buf[i] for i in idx]
         else:
             idx = rng.integers(0, n_st_avail, size=batch_size)
-            batch = [self._stay_buf[i] for i in idx]
+            return [self._stay_buf[i] for i in idx]
 
+    @staticmethod
+    def collate_transitions(batch: list[SMDPTransition]) -> dict[str, np.ndarray]:
         obs_b = collate_cell_graphs([tr.obs for tr in batch])
         next_obs_b = collate_cell_graphs([tr.next_obs for tr in batch])
         return {
@@ -155,3 +159,6 @@ class StratifiedSMDPReplayBuffer:
             "delta_t": np.array([tr.delta_t for tr in batch], dtype=np.float32),
             "done": np.array([1.0 if tr.done else 0.0 for tr in batch], dtype=np.float32),
         }
+
+    def sample(self, batch_size: int, rng: np.random.Generator) -> dict[str, np.ndarray]:
+        return self.collate_transitions(self.sample_transitions(batch_size, rng))

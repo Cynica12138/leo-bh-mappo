@@ -53,9 +53,11 @@ class DynamicLEOHandoverEnv:
         ckpt_path: str | None = None,
         cci_sig_ratio: float = 0.24,
         beam_eff_scale: float = 0.78,
+        warmup_exclude_s: int = 10,
     ):
         self.cfg = cfg if cfg is not None else HandoverConfig()
         self.service_mode = service_mode
+        self.warmup_exclude_s = max(0, int(warmup_exclude_s))
         self.geom = DynamicGeometry(self.cfg)
         self.channel = DynamicChannelModel(self.cfg, self.geom.layout)
         self.traffic_model = DynamicTrafficModel(self.cfg, self.geom.layout)
@@ -240,6 +242,20 @@ class DynamicLEOHandoverEnv:
             "zeta_max_sum": 0.0,
             "rejected_proactive": 0,
             "rejected_mandatory": 0,
+            # Steady-state post-warmup accumulators (cur_t >= warmup_exclude_s)
+            "pw_steps": 0,
+            "pw_sim_time_s": 0.0,
+            "pw_handovers": 0,
+            "pw_ping_pongs": 0,
+            "pw_outage_cell_steps": 0,
+            "pw_delivered_bits": 0.0,
+            "pw_served_rt_pkts": 0.0,
+            "pw_expired_rt_pkts": 0.0,
+            "pw_rt_deliv_delay_weighted_ms": 0.0,
+            "pw_cell_served_rt_pkts": np.zeros(self.cfg.M, dtype=np.float64),
+            "pw_cell_expired_rt_pkts": np.zeros(self.cfg.M, dtype=np.float64),
+            "pw_load_var_sum": 0.0,
+            "pw_jain_sum": 0.0,
         }
 
         # Step t = 0: topology + P0-safe ISA initial association (shared fair starting point!)
@@ -412,13 +428,35 @@ class DynamicLEOHandoverEnv:
         self.ep_stats["rejected_mandatory"] += adm.rejected_mandatory
 
         if len(self.sat_rho) > 0:
-            self.ep_stats["load_var_sum"] += float(np.var(self.sat_rho))
+            step_load_var = float(np.var(self.sat_rho))
+            self.ep_stats["load_var_sum"] += step_load_var
             rho_sq_sum = float(np.dot(self.sat_rho, self.sat_rho))
             rho_sum = float(self.sat_rho.sum())
             jain = (rho_sum ** 2) / (len(self.sat_rho) * rho_sq_sum) if rho_sq_sum > 1e-12 else 1.0
             self.ep_stats["jain_sum"] += jain
             self.ep_stats["rho_mean_sum"] += float(self.sat_rho.mean())
             self.ep_stats["zeta_max_sum"] += float(self.sat_zeta.max())
+        else:
+            step_load_var = 0.0
+            jain = 1.0
+
+        if cur_t >= self.warmup_exclude_s:
+            self.ep_stats["pw_steps"] += 1
+            self.ep_stats["pw_sim_time_s"] += step_dur_s
+            self.ep_stats["pw_handovers"] += int(adm.handover_flags.sum())
+            self.ep_stats["pw_ping_pongs"] += int(ping_pong.sum())
+            self.ep_stats["pw_outage_cell_steps"] += int(adm.outage_flags.sum())
+            self.ep_stats["pw_delivered_bits"] += float(srv.cell_delivered_bits.sum())
+            self.ep_stats["pw_served_rt_pkts"] += step_served
+            self.ep_stats["pw_expired_rt_pkts"] += step_expired
+            self.ep_stats["pw_rt_deliv_delay_weighted_ms"] += float(
+                np.dot(srv.cell_served_rt_pkts, srv.cell_rt_deliv_delay_ms)
+            )
+            self.ep_stats["pw_cell_served_rt_pkts"] += srv.cell_served_rt_pkts
+            self.ep_stats["pw_cell_expired_rt_pkts"] += srv.cell_expired_rt_pkts
+            if len(self.sat_rho) > 0:
+                self.ep_stats["pw_load_var_sum"] += step_load_var
+                self.ep_stats["pw_jain_sum"] += jain
 
         # Advance to next macro step t + 1
         next_t = cur_t + 1
@@ -502,7 +540,56 @@ class DynamicLEOHandoverEnv:
         else:
             rt_drop_step_cvar10 = 0.0
 
-        return {
+        # Steady-state post-warmup metrics (excluding common initial transient cur_t < warmup_exclude_s)
+        pw_steps = s["pw_steps"]
+        if pw_steps > 0:
+            pw_ho = s["pw_handovers"]
+            pw_rt_exit = s["pw_served_rt_pkts"] + s["pw_expired_rt_pkts"]
+            pw_cell_exit = s["pw_cell_served_rt_pkts"] + s["pw_cell_expired_rt_pkts"]
+            pw_active = pw_cell_exit > 0.0
+            if np.any(pw_active):
+                pw_cell_drops = s["pw_cell_expired_rt_pkts"][pw_active] / pw_cell_exit[pw_active]
+                pw_p95 = float(np.percentile(pw_cell_drops, 95))
+                pw_k5 = max(1, int(np.ceil(0.05 * len(pw_cell_drops))))
+                pw_cvar05 = float(np.sort(pw_cell_drops)[-pw_k5:].mean())
+            else:
+                pw_p95 = 0.0
+                pw_cvar05 = 0.0
+            pw_metrics = {
+                "post_warmup_handovers": float(pw_ho),
+                "post_warmup_ping_pong_rate": float(s["pw_ping_pongs"]) / max(pw_ho, 1),
+                "post_warmup_outage_rate": float(s["pw_outage_cell_steps"]) / float(pw_steps * self.cfg.M),
+                "post_warmup_rt_drop_rate": float(s["pw_expired_rt_pkts"]) / max(pw_rt_exit, 1.0),
+                "post_warmup_rt_drop_cell_p95": pw_p95,
+                "post_warmup_rt_drop_cell_cvar05": pw_cvar05,
+                "post_warmup_rt_delivered_delay_ms": (
+                    float(s["pw_rt_deliv_delay_weighted_ms"]) / max(s["pw_served_rt_pkts"], 1.0)
+                ),
+                "post_warmup_effective_tput_mbps": (
+                    float(s["pw_delivered_bits"]) / (max(s["pw_sim_time_s"], 1e-9) * max(u_cnt, 1) * 1e6)
+                ),
+                "post_warmup_load_variance": float(s["pw_load_var_sum"]) / pw_steps,
+                "post_warmup_jain_fairness": float(s["pw_jain_sum"]) / pw_steps,
+            }
+        else:
+            pw_metrics = {
+                "post_warmup_handovers": float(ho),
+                "post_warmup_ping_pong_rate": float(s["total_ping_pongs"]) / max(ho, 1),
+                "post_warmup_outage_rate": float(s["total_outage_cell_steps"]) / float(steps * self.cfg.M),
+                "post_warmup_rt_drop_rate": float(s["total_expired_rt_pkts"]) / max(rt_exit, 1.0),
+                "post_warmup_rt_drop_cell_p95": rt_drop_cell_p95,
+                "post_warmup_rt_drop_cell_cvar05": rt_drop_cell_cvar05,
+                "post_warmup_rt_delivered_delay_ms": (
+                    float(s["total_rt_deliv_delay_weighted_ms"]) / max(s["total_served_rt_pkts"], 1.0)
+                ),
+                "post_warmup_effective_tput_mbps": (
+                    float(s["total_delivered_bits"]) / (max(s["total_sim_time_s"], 1e-9) * max(u_cnt, 1) * 1e6)
+                ),
+                "post_warmup_load_variance": float(s["load_var_sum"]) / steps,
+                "post_warmup_jain_fairness": float(s["jain_sum"]) / steps,
+            }
+
+        out_summary = {
             "total_handovers": float(ho),
             "ping_pong_rate": float(s["total_ping_pongs"]) / max(ho, 1),
             "outage_rate": float(s["total_outage_cell_steps"]) / float(steps * self.cfg.M),
@@ -521,3 +608,5 @@ class DynamicLEOHandoverEnv:
             "rejected_proactive": float(s["rejected_proactive"]),
             "rejected_mandatory": float(s["rejected_mandatory"]),
         }
+        out_summary.update(pw_metrics)
+        return out_summary

@@ -515,9 +515,24 @@ def plot_fig6_closed_loop(out_dir: str, fig_dir: str) -> dict | None:
     with open(p) as f:
         data = json.load(f)
     res = data["results"]
-    algos = [a for a in ALL_11_ORDER if a in res]
-    trad_cnt = sum(1 for a in ["Max-RVT", "ISA-HO", "Swap-HO", "RA-HO", "MCMF-HO", "RH-STG"] if a in res)
-    x = np.arange(len(algos))
+
+    drl_names = ["MAPPO-HO", "Hyst-MADQN", "Cell-RL", "MA-HGDQN", "TRA-HGDRL"]
+    has_cl_ft = any(f"{a} (CL-FT)" in res for a in drl_names)
+
+    # Primary 11-method bar chart (uses CL-FT entries for DRL methods when available, else zero-shot)
+    algos_disp = []
+    algos_keys = []
+    for a in ALL_11_ORDER:
+        ft_key = f"{a} (CL-FT)"
+        if has_cl_ft and a in drl_names and ft_key in res:
+            algos_disp.append(a)
+            algos_keys.append(ft_key)
+        elif a in res:
+            algos_disp.append(a)
+            algos_keys.append(a)
+
+    trad_cnt = sum(1 for a in ["Max-RVT", "ISA-HO", "Swap-HO", "RA-HO", "MCMF-HO", "RH-STG"] if a in algos_disp)
+    x = np.arange(len(algos_disp))
 
     fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.7))
     metrics = [
@@ -526,14 +541,14 @@ def plot_fig6_closed_loop(out_dir: str, fig_dir: str) -> dict | None:
         ("effective_tput_mbps", "Effective Throughput (Mbps)", 1.0, "{:.2f}"),
     ]
     for ax, (key, title, scale, fmt) in zip(axes, metrics):
-        means = [res[a]["mean"][key] * scale for a in algos]
-        cis = [res[a]["ci95"][key] * scale for a in algos]
-        colors = [ALGO_COLORS[a] for a in algos]
+        means = [res[k]["mean"][key] * scale for k in algos_keys]
+        cis = [res[k]["ci95"][key] * scale for k in algos_keys]
+        colors = [ALGO_COLORS[a] for a in algos_disp]
         bars = ax.bar(x, means, yerr=cis, capsize=2.8, color=colors, alpha=0.92, edgecolor="black", linewidth=0.55)
-        for bar, a in zip(bars, algos):
+        for bar, a in zip(bars, algos_disp):
             if a == "TRA-HGDRL":
                 bar.set_linewidth(1.5)
-        if 0 < trad_cnt < len(algos):
+        if 0 < trad_cnt < len(algos_disp):
             ax.axvline(trad_cnt - 0.5, color="#444444", linestyle="--", linewidth=1.0, alpha=0.7)
         ymax = max(m + c for m, c in zip(means, cis))
         ymin = 0.0 if key != "effective_tput_mbps" else max(0.0, min(means) * 0.90)
@@ -547,21 +562,128 @@ def plot_fig6_closed_loop(out_dir: str, fig_dir: str) -> dict | None:
                 ha="center",
                 va="bottom",
                 fontsize=7.2,
-                rotation=28 if len(algos) >= 9 else 0,
+                rotation=28 if len(algos_disp) >= 9 else 0,
             )
         ax.set_xticks(x)
-        ax.set_xticklabels(algos, rotation=32, ha="right")
+        ax.set_xticklabels(algos_disp, rotation=32, ha="right")
         ax.set_title(title)
     slots_per_s = data.get("micro_slots_per_s", 500)
+    dur_s = data.get("duration", 30)
+    tag = "Closed-Loop Fine-Tuned DRL" if has_cl_ft else "Zero-Shot DRL"
     fig.suptitle(
-        f"Cross-Timescale Verification Coupled with Frozen Chapter 3 MAPPO-APG-Local (2 ms, {slots_per_s} slots/s, {len(data['seeds'])} Seeds, All {len(algos)} Methods)",
-        fontsize=12.0,
+        f"Cross-Timescale Verification Coupled with Frozen Chapter 3 MAPPO-APG-Local "
+        f"(2 ms, {slots_per_s} slots/s, {dur_s}s, {len(data['seeds'])} Seeds, {tag})",
+        fontsize=11.5,
         fontweight="bold",
         y=1.01,
     )
     fig.tight_layout()
     _save_fig(fig, fig_dir, "fig6_mappo_closed_loop")
+
+    # Paired Zero-Shot vs CL-FT adaptation chart when both exist
+    if has_cl_ft:
+        paired = [a for a in drl_names if a in res and f"{a} (CL-FT)" in res]
+        if paired:
+            fig2, axes2 = plt.subplots(1, 3, figsize=(14.5, 4.6))
+            xp = np.arange(len(paired))
+            w = 0.36
+            for ax, (key, title, scale, fmt) in zip(axes2, metrics):
+                zs_m = [res[a]["mean"][key] * scale for a in paired]
+                zs_c = [res[a]["ci95"][key] * scale for a in paired]
+                ft_m = [res[f"{a} (CL-FT)"]["mean"][key] * scale for a in paired]
+                ft_c = [res[f"{a} (CL-FT)"]["ci95"][key] * scale for a in paired]
+                b1 = ax.bar(
+                    xp - w / 2, zs_m, yerr=zs_c, width=w, capsize=2.8,
+                    color="#9E9E9E", alpha=0.80, edgecolor="black", linewidth=0.6, hatch="//", label="Zero-Shot Transfer",
+                )
+                b2 = ax.bar(
+                    xp + w / 2, ft_m, yerr=ft_c, width=w, capsize=2.8,
+                    color=[ALGO_COLORS[a] for a in paired], alpha=0.95, edgecolor="black", linewidth=0.75, label="Closed-Loop Fine-Tuned (CL-FT)",
+                )
+                ref_vals = []
+                if "MCMF-HO" in res:
+                    ref_v = res["MCMF-HO"]["mean"][key] * scale
+                    ref_vals.append(ref_v)
+                    ax.axhline(ref_v, color="#8C564B", linestyle="--", linewidth=1.3, label=f"MCMF-HO ({fmt.format(ref_v)})")
+                all_hi = [m + c for m, c in zip(zs_m + ft_m, zs_c + ft_c)] + ref_vals
+                all_lo = zs_m + ft_m + ref_vals
+                ymax = max(all_hi)
+                ymin = 0.0 if key != "effective_tput_mbps" else max(0.0, min(all_lo) * 0.90)
+                span = max(ymax - ymin, 1e-6)
+                ax.set_ylim(ymin, ymax + span * 0.25)
+                for bar, m, c in zip(list(b1) + list(b2), zs_m + ft_m, zs_c + ft_c):
+                    ax.text(
+                        bar.get_x() + bar.get_width() / 2.0,
+                        m + c + span * 0.025,
+                        fmt.format(m),
+                        ha="center",
+                        va="bottom",
+                        fontsize=7.0,
+                        rotation=22,
+                    )
+                ax.set_xticks(xp)
+                ax.set_xticklabels(paired, rotation=24, ha="right")
+                ax.set_title(title)
+                ax.legend(loc="best", fontsize=7.6, frameon=True)
+            fig2.suptitle(
+                f"Sim-to-Real Closed-Loop Adaptation: Zero-Shot vs. CL-FT in 2 ms MAPPO Loop ({dur_s}s, {len(data['seeds'])} Seeds)",
+                fontsize=11.8,
+                fontweight="bold",
+                y=1.01,
+            )
+            fig2.tight_layout()
+            _save_fig(fig2, fig_dir, "fig6b_closed_loop_adaptation")
     return data
+
+
+def plot_fig6c_cl_ft_convergence(ft_ckpt_dir: str | None, fig_dir: str) -> None:
+    """Plot closed-loop fine-tuning validation adaptation curves (ep 0 zero-shot -> final) if ft_ckpt_dir is provided."""
+    if not ft_ckpt_dir or not os.path.isdir(ft_ckpt_dir):
+        return
+    models = [
+        ("mappo_ho", "MAPPO-HO"),
+        ("hyst_madqn", "Hyst-MADQN"),
+        ("cell_rl", "Cell-RL"),
+        ("ma_hgdqn", "MA-HGDQN"),
+        ("tra_hgdrl", "TRA-HGDRL"),
+    ]
+    loaded = []
+    for key, disp in models:
+        hp = os.path.join(ft_ckpt_dir, f"{key}_history.json")
+        if os.path.exists(hp):
+            with open(hp) as f:
+                loaded.append((disp, json.load(f).get("history", [])))
+    if not loaded:
+        return
+
+    fig, axes = plt.subplots(1, 3, figsize=(15.0, 4.4))
+    for disp, hist in loaded:
+        val_pts = [r for r in hist if "val_ret" in r and "val_metrics" in r]
+        if not val_pts:
+            continue
+        eps = [r["episode"] for r in val_pts]
+        rets = [r["val_ret"] for r in val_pts]
+        drops = [r["val_metrics"]["rt_drop_rate"] * 100.0 for r in val_pts]
+        outs = [r["val_metrics"]["outage_rate"] * 100.0 for r in val_pts]
+        lw = 2.4 if disp == "TRA-HGDRL" else 1.5
+        mk = "o" if disp == "TRA-HGDRL" else "s"
+        c = ALGO_COLORS.get(disp, "#333333")
+        axes[0].plot(eps, rets, marker=mk, linewidth=lw, markersize=4.5, color=c, label=disp)
+        axes[1].plot(eps, drops, marker=mk, linewidth=lw, markersize=4.5, color=c, label=disp)
+        axes[2].plot(eps, outs, marker=mk, linewidth=lw, markersize=4.5, color=c, label=disp)
+
+    axes[0].set_title("(a) 2 ms Closed-Loop Validation Return")
+    axes[0].set_ylabel("Validation Episode Return")
+    axes[1].set_title("(b) 2 ms Closed-Loop Val RT Drop (%)")
+    axes[1].set_ylabel("RT Packet Drop Rate (%)")
+    axes[2].set_title("(c) 2 ms Closed-Loop Val Outage (%)")
+    axes[2].set_ylabel("Service Outage Rate (%)")
+    for ax in axes:
+        ax.set_xlabel("Closed-Loop Fine-Tuning Episode (ep 0 = Zero-Shot)")
+        ax.legend(loc="best", fontsize=8.0, frameon=True)
+    fig.suptitle("Matched-Budget Fine-Tuning Adaptation Curves in Frozen Chapter 3 2 ms MAPPO Loop", fontsize=11.8, fontweight="bold", y=1.01)
+    fig.tight_layout()
+    _save_fig(fig, fig_dir, "fig6c_cl_ft_convergence")
 
 
 def write_markdown_summary(out_dir: str, d1, d2, d3, d4, d5, d6) -> None:
@@ -607,12 +729,46 @@ def write_markdown_summary(out_dir: str, d1, d2, d3, d4, d5, d6) -> None:
             _table(f"5. Constellation Generalization — {pr} (600 s, 3 Seeds)", d5["by_preset"][pr], ALL_11_ORDER)
     if d6 is not None:
         slots_s6 = d6.get("micro_slots_per_s", 500)
-        s6_order = ALL_11_ORDER + ["MA-HGDQN+Coord", "TRA-HGDRL(w/o Coord)"]
+        ft_order = [
+            "MAPPO-HO (CL-FT)",
+            "Hyst-MADQN (CL-FT)",
+            "Cell-RL (CL-FT)",
+            "MA-HGDQN (CL-FT)",
+            "TRA-HGDRL (CL-FT)",
+            "MA-HGDQN+Coord (CL-FT)",
+            "TRA-HGDRL(w/o Coord, CL-FT)",
+        ]
+        s6_order = ALL_11_ORDER + ["MA-HGDQN+Coord", "TRA-HGDRL(w/o Coord)"] + [k for k in ft_order if k in d6["results"]]
         _table(
-            f"6. Cross-Timescale Frozen Chapter 3 MAPPO-APG-Local Closed-Loop ({d6['duration']}s, {slots_s6} slots/s = exact 1.0 s alignment, {len(d6['seeds'])} Seeds)",
+            f"6a. Cross-Timescale Frozen Chapter 3 MAPPO-APG-Local Closed-Loop — Full Horizon ({d6['duration']}s, {slots_s6} slots/s = exact 1.0 s alignment, {len(d6['seeds'])} Seeds)",
             d6["results"],
             s6_order,
         )
+        # Print post-warmup steady-state table if present in results
+        sample_m = next(iter(d6["results"].values()))["mean"] if d6["results"] else {}
+        if "post_warmup_rt_drop_rate" in sample_m:
+            w_s = d6.get("warmup_exclude_s", 10)
+            lines.append(
+                f"## 6b. Suite 6 Steady-State Post-Warmup (t = {w_s}..{d6['duration']}s, excluding initial {w_s}s common transient, {len(d6['seeds'])} Seeds)\n"
+            )
+            lines.append("| Algorithm | HO (PW) | Ping-Pong (%) | Outage (%) | RT Drop (%) | P95 Drop (%) | C5 Tail (%) | RT Delay (ms) | Tput (Mbps) | Load Var | Jain |")
+            lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+            for a in s6_order:
+                if a not in d6["results"]:
+                    continue
+                m = d6["results"][a]["mean"]
+                c = d6["results"][a]["ci95"]
+                lines.append(
+                    f"| {a} | {m['post_warmup_handovers']:.1f} ± {c['post_warmup_handovers']:.1f} | "
+                    f"{m['post_warmup_ping_pong_rate']*100:.2f} ± {c['post_warmup_ping_pong_rate']*100:.2f} | "
+                    f"{m['post_warmup_outage_rate']*100:.2f} ± {c['post_warmup_outage_rate']*100:.2f} | "
+                    f"{m['post_warmup_rt_drop_rate']*100:.2f} ± {c['post_warmup_rt_drop_rate']*100:.2f} | "
+                    f"{m['post_warmup_rt_drop_cell_p95']*100:.2f} | {m['post_warmup_rt_drop_cell_cvar05']*100:.2f} | "
+                    f"{m['post_warmup_rt_delivered_delay_ms']:.2f} | "
+                    f"{m['post_warmup_effective_tput_mbps']:.2f} ± {c['post_warmup_effective_tput_mbps']:.2f} | "
+                    f"{m['post_warmup_load_variance']:.3f} | {m['post_warmup_jain_fairness']:.3f} |"
+                )
+            lines.append("")
 
     out_md = os.path.join(out_dir, "PAPER_SUMMARY.md")
     with open(out_md, "w") as f:
@@ -792,6 +948,7 @@ def plot_fig7_quantile_cvar_mechanism(ckpt_dir: str, fig_dir: str) -> None:
 def main():
     parser = argparse.ArgumentParser(description="Generate Chapter 4 paper figures and summary tables")
     parser.add_argument("--ckpt-dir", type=str, default="handover/checkpoints_paper")
+    parser.add_argument("--ft-ckpt-dir", type=str, default=None, help="Optional CL-FT checkpoint dir for Fig 6c adaptation curves")
     parser.add_argument("--results-dir", type=str, default="handover/results/paper")
     args = parser.parse_args()
 
@@ -803,6 +960,7 @@ def main():
     d3 = plot_fig4_load_drift(args.results_dir, fig_dir)
     d4, d5 = plot_fig5_robustness_constellation(args.results_dir, fig_dir)
     d6 = plot_fig6_closed_loop(args.results_dir, fig_dir)
+    plot_fig6c_cl_ft_convergence(args.ft_ckpt_dir, fig_dir)
     plot_fig7_quantile_cvar_mechanism(args.ckpt_dir, fig_dir)
     write_markdown_summary(args.results_dir, d1, d2, d3, d4, d5, d6)
 
