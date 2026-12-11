@@ -1,0 +1,32 @@
+{
+  "cell_rl": {
+    "zero_shot_val_ret": -7.783271967899054,
+    "best_val_ret": -7.783271967899054,
+    "ckpt_path": "handover/checkpoints_paper_cl/cell_rl.pt",
+    "max_episode": 100
+  },
+  "hyst_madqn": {
+    "zero_shot_val_ret": -7.603043964016251,
+    "best_val_ret": -6.492623008554801,
+    "ckpt_path": "handover/checkpoints_paper_cl/hyst_madqn.pt",
+    "max_episode": 100
+  },
+  "ma_hgdqn": {
+    "zero_shot_val_ret": -6.491250210237922,
+    "best_val_ret": -6.491250210237922,
+    "ckpt_path": "handover/checkpoints_paper_cl/ma_hgdqn.pt",
+    "max_episode": 100
+  },
+  "mappo_ho": {
+    "zero_shot_val_ret": -8.017730823718011,
+    "best_val_ret": -7.701469877269119,
+    "ckpt_path": "handover/checkpoints_paper_cl/mappo_ho.pt",
+    "max_episode": 100
+  },
+  "tra_hgdrl": {
+    "zero_shot_val_ret": -4.749845822050702,
+    "best_val_ret": -3.514375547038071,
+    "ckpt_path": "handover/checkpoints_paper_cl/tra_hgdrl.pt",
+    "max_episode": 100
+  }
+}

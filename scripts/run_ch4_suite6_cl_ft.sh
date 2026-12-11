@@ -140,7 +140,7 @@ run_one_ft() {
         --buffer-capacity "$BUFFER_CAP" \
         --val-every "$VAL_EVERY" \
         --val-seeds "${VAL_SEEDS_ARR[@]}" \
-        "${extra_flags[@]}" \
+        ${extra_flags[@]+"${extra_flags[@]}"} \
         --seed "$seed" \
         --threads "$THREADS" \
         --save-dir "$FT_SAVE_DIR" \
@@ -234,7 +234,7 @@ fi
     --closed-loop-workers "$EVAL_WORKERS" \
     --out-dir "$RESULTS_DIR" \
     --threads "$EVAL_THREADS" \
-    "${eval_extra[@]}"
+    ${eval_extra[@]+"${eval_extra[@]}"}
 
 echo "[Plot] Generating Fig 6, Fig 6b (Zero-Shot vs CL-FT), Fig 6c (FT Curves), and PAPER_SUMMARY.md ..."
 "$PYTHON_BIN" -m handover.plot_results \
