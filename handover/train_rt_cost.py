@@ -56,18 +56,21 @@ def calibration(predictions, costs, exits, gamma, horizon=30):
                 mean_abs_error=float(np.abs(ret - quantiles.mean(axis=1)).mean()))
 
 
-def run_episode(agent, cfg, seed, service="surrogate", replay=None, rng=None):
+def run_episode(agent, cfg, seed, service="surrogate", replay=None, rng=None, calibration_heads=None):
     """Use a second decision pass only in diagnostics, never to change the actual trajectory."""
     agent.cfg = agent.base.cfg = cfg
     policy = CoordinatedValuePolicy(agent, barrier="adaptive")
     baseline = CoordinatedValuePolicy(agent.base, barrier="adaptive")
     env = DynamicLEOHandoverEnv(cfg, service_mode=service)
+    env.service.track_beams = getattr(agent, "feedback", False)
     training = replay is not None
     policy.reset()
     if training:
         replay.reset_episode()
     out = env.reset(seed=seed, duration_s=cfg.episode_duration_s)
     predictions, costs, exits = [], [], []
+    # Optionally score several frozen critics on the same realized neutral trajectory.
+    samples = [] if calibration_heads else None
     changed_raw = changed_match = triggers = 0
     digest = hashlib.sha256()
     while not out.done:
@@ -95,6 +98,8 @@ def run_episode(agent, cfg, seed, service="surrogate", replay=None, rng=None):
                 action = decisions[m][1]
                 if training:
                     executed[m] = features[i, action]
+                elif samples is not None:
+                    samples.append((len(costs), int(m), features[i, action].copy()))
                 else:
                     predictions.append((len(costs), int(m), quantiles[i, action].copy()))
         if training:
@@ -107,6 +112,17 @@ def run_episode(agent, cfg, seed, service="surrogate", replay=None, rng=None):
     if training:
         return dict(intervals=replay.accepted, empty=replay.empty, outages=replay.unassigned,
                     masked=replay.masked, drop=metrics["rt_drop_rate"])
+    if samples is not None:
+        if not samples:
+            raise RuntimeError("No executed calibration actions")
+        times, cells, values = zip(*samples)
+        estimates = {}
+        with torch.no_grad():
+            features = torch.from_numpy(np.stack(values))
+            for label, head in calibration_heads.items():
+                z = head.c_head(features[:, :head.feature_dim]).numpy()
+                estimates[label] = calibration(list(zip(times, cells, z)), costs, exits, cfg.gamma)
+        return estimates
     return dict(seed=seed, metrics=metrics, triggers=triggers, changed_raw=changed_raw,
                 changed_match=changed_match, assignment_sha256=digest.hexdigest(),
                 calibration=calibration(predictions, costs, exits, cfg.gamma))

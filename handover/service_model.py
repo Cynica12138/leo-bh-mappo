@@ -36,6 +36,35 @@ class MacroServiceMetrics:
     system_rt_deliv_delay_ms: float
 
 
+class BeamHistory:
+    """Read-only instrumentation for the preceding macro interval, including warmup."""
+
+    def __init__(self, cells, step_ms):
+        self.step_ms = step_ms
+        self.total = np.zeros(cells)
+        self.run = np.zeros(cells)
+        self.longest = np.zeros(cells)
+        self.count = 0
+
+    def observe(self, allocation, demand):
+        # Idle time without any backlog is not a service failure.
+        self.total += allocation
+        self.count += 1
+        self.run = np.where(demand & (allocation <= 0), self.run + 1, 0)
+        np.maximum(self.longest, self.run, out=self.longest)
+
+    def finish(self, buckets, user_cell=None):
+        # Bucket 0 was just inserted. At the boundary, age is index * step_ms.
+        total = buckets.sum(axis=1)
+        urgent = buckets[:, int(np.ceil(60.0 / self.step_ms)):].sum(axis=1)
+        if user_cell is not None:
+            total = np.bincount(user_cell, weights=total, minlength=len(self.total))
+            urgent = np.bincount(user_cell, weights=urgent, minlength=len(self.total))
+        ratio = np.divide(urgent, total, out=np.zeros_like(total, dtype=float), where=total > 0)
+        return np.stack([self.total / self.count, self.longest * self.step_ms / 80., ratio],
+                        axis=-1).astype(np.float32)
+
+
 class SurrogateServiceModel:
     """Mode A: Fast vectorized 20 ms sub-frame (50/sec) beam-hopping & 80 ms RT-TTL surrogate.
 
@@ -164,6 +193,7 @@ class SurrogateServiceModel:
         sat_bin = np.where(has_sat, cell_sat, n_act)
         n_bins = n_act + 1
 
+        history = BeamHistory(m_cnt, self.SUBFRAME_MS) if getattr(self, "track_beams", False) else None
         for _ in range(self.NUM_SUBFRAMES):
             # 1. Handover interruption pause fraction in this 20 ms sub-frame
             paused_ms = np.minimum(self.ho_remaining_ms, self.SUBFRAME_MS)
@@ -191,6 +221,8 @@ class SurrogateServiceModel:
             add_alloc = np.where(uncapped, rem_b[sat_bin] * w_uncap / np.maximum(sat_w_uncap[sat_bin], 1e-12), 0.0)
             alloc_frac = np.minimum(alloc_frac + add_alloc, avail_frac)
 
+            if history is not None:
+                history.observe(alloc_frac, tot_q > 1e-6)
             cap_pkts = beam_cap_pkts_sub * alloc_frac
             rem_cap = cap_pkts.copy()
 
@@ -225,6 +257,8 @@ class SurrogateServiceModel:
             u_flip = rng.random(m_cnt)
             self.cell_on = np.where(self.cell_on, u_flip > self.p_10, u_flip < self.p_01)
 
+        if history is not None:
+            self.previous_beams = history.finish(self.rt_buckets)
         # Aggregate 1 s statistics
         cell_deliv_bits = tot_deliv_pkts * lp
         rt_exit = tot_served_rt + tot_expired_rt
@@ -478,6 +512,7 @@ class MicroSlotServiceModel:
 
         sat_ids_list = snap.active_sat_ids.tolist()
 
+        history = BeamHistory(m_cnt, self.cfg.T_SLOT * 1000) if getattr(self, "track_beams", False) else None
         for _ in range(slots):
             # Mask out cells currently in handover interruption pause
             paused_cells = self.ho_remaining_slots > 0
@@ -585,6 +620,10 @@ class MicroSlotServiceModel:
             has_backlog = (rt_q + self.bulk_queue) > 1e-9
 
             active_n, active_j = np.where(b > 0.5)
+            if history is not None:
+                allocation = np.zeros(m_cnt)
+                allocation[cand_cells[active_n, active_j]] = 1.
+                history.observe(allocation, cell_f5[:, 0] > 0)
             for n, j in zip(active_n, active_j):
                 m = int(cand_cells[n, j])
                 us = traffic.cell_users_arr[m]
@@ -658,6 +697,8 @@ class MicroSlotServiceModel:
             np.add.at(cell_arrived_rt, traffic.user_cell, new_rt_u)
 
         cell_deliv_bits = cell_deliv_pkts * self.cfg.L_P
+        if history is not None:
+            self.previous_beams = history.finish(self.rt_buckets, traffic.user_cell)
         rt_exit = cell_served_rt + cell_expired_rt
         cell_rt_drop = np.where(rt_exit > 1e-9, cell_expired_rt / np.maximum(rt_exit, 1e-9), 0.0)
         slot_ms = self.cfg.T_SLOT * 1000.0

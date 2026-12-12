@@ -24,7 +24,7 @@ def compute_upper_cvar(quantiles, tail=0.20):
 
 
 def risk_adjusted_score(reward, cost, batch, mode, weight, tail):
-    if mode not in MODES or not math.isfinite(weight) or weight < 0:
+    if mode not in (*MODES, "G", "H") or not math.isfinite(weight) or weight < 0:
         raise ValueError("Unknown risk control or invalid lambda")
     if mode == "B" or weight == 0:
         return reward
@@ -35,13 +35,32 @@ def risk_adjusted_score(reward, cost, batch, mode, weight, tail):
         penalty = compute_upper_cvar(cost, tail)
         if mode in ("E", "F"):
             penalty = (penalty - mean).clamp_min(0.0)
-        if mode == "F":
+        if mode in ("F", "G", "H"):
             # Causal scalars from the decision snapshot, never the step's outcome.
             urgency = (batch["rt_frac"] + batch["rt_urg"] + batch["rt_drop"]).clamp(0, 1)
+            if mode == "H":
+                urgency = torch.maximum(urgency, batch["gap"].clamp(0, 1))
             penalty = penalty * urgency[:, None]
     # No learned risk estimate for cells with no offered RT traffic.
     active = (batch["rt_frac"] > 0) & (batch["x_cell"][:, 0, 0] > 0)
     return reward - weight * penalty * active[:, None]
+
+
+def beam_features(out, observations, history, users):
+    """Cell history + previous satellite averages + known flag, mapped by global ID."""
+    ids = out.snap.active_sat_ids
+    loc = np.array([[o.cur_sat_local, *o.cand_local_sats] for o in observations], dtype=int)
+    result = np.zeros((*loc.shape, 7), np.float32)
+    result[:, :, :3] = history[[o.cell_id for o in observations], None, :]
+    # The local index may change after handover or a satellite leaving view.
+    # Include only previously associated, populated cells. Zero is a valid observation.
+    if len(ids):
+        membership = (ids[:, None] == out.cell_sat_id[None, :]) & (users[None, :] > 0)
+        n = membership.sum(axis=1)
+        stats = np.column_stack(((membership @ history) / np.maximum(n[:, None], 1), n > 0))
+        result[:, :, 3:][loc >= 0] = stats[loc[loc >= 0]]
+    result[:, :, [1, 4]] = np.minimum(result[:, :, [1, 4]], 3.)
+    return torch.from_numpy(result)
 
 
 class FrozenRTAgent:
@@ -49,7 +68,7 @@ class FrozenRTAgent:
     name = "TRA-RT"
     traffic_aware = True
 
-    def __init__(self, cfg, ckpt_dir, mode="B", weight=0.0, tail=0.2):
+    def __init__(self, cfg, ckpt_dir, mode="B", weight=0.0, tail=0.2, feedback=False):
         base, _ = load_drl_agent(str(ckpt_dir), cfg, "wo_risk", twin_eval_mode="mean")
         if base is None:
             raise FileNotFoundError(Path(ckpt_dir) / "wo_risk.pt")
@@ -60,7 +79,10 @@ class FrozenRTAgent:
         self.mode, self.weight, self.tail = mode, weight, tail
         self.epsilon = 0.0
         self.net = base.net.eval().requires_grad_(False)
-        self.feature_dim = self.net.q_head_1[0].in_features
+        self.feedback = feedback
+        if mode == "H" and not feedback:
+            raise ValueError("H requires beam history")
+        self.feature_dim = self.net.q_head_1[0].in_features + (7 if feedback else 0)
         h = cfg.hgat_hidden_dim
         self.c_head = nn.Sequential(
             nn.Linear(self.feature_dim, h), nn.ReLU(), nn.Linear(h, h), nn.ReLU(),
@@ -86,6 +108,11 @@ class FrozenRTAgent:
         features, h_self = self.net._encode_actions(batch)
         q1, q2 = self.net.reward_quantiles(features, h_self, batch["action_mask"])
         reward = self.base._action_scores(q1, q2, batch["rt_frac"], batch["rt_urg"], eval_mode=True)
+        if self.feedback:
+            extra = beam_features(out, observations, env.service.previous_beams,
+                                  env.traffic.cell_user_counts)
+            batch["gap"] = extra[:, 0, 1]
+            features = torch.cat((features, extra), dim=-1)
         cost = self.c_head(features)
         adjusted = risk_adjusted_score(reward, cost, batch, self.mode, self.weight, self.tail)
         invalid = batch["action_mask"] < 0.5
