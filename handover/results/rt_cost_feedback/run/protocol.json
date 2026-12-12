@@ -1,0 +1,12 @@
+{
+  "base_sha256": "a204f1a2a037320089bf9dfee20bb987229ca24fbbd61c4d8f033720be073f0f",
+  "scheduler_sha256": "a725f6c1bd584a00250ff5795206cd7c48327cabf6937e3a100b621b840edad2",
+  "head_sha256": "e5fc11c0737341765cca0175bcb8fb469c67ff6722702a6fba98c0650585d2bb",
+  "code_sha256": "c9ce23217ff97afcd35ea9adbad8e8e3d0ee03f79c6fbd27008887de3ec50fb8",
+  "gamma": 0.85,
+  "smoke": false,
+  "torch": "2.15.0",
+  "tail": 0.2,
+  "barrier": "adaptive",
+  "twin": "mean"
+}

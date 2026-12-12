@@ -1,0 +1,3557 @@
+[
+  {
+    "epoch": 1,
+    "data": [
+      {
+        "intervals": 1276,
+        "empty": 739,
+        "outages": 6,
+        "masked": 232,
+        "drop": 0.0742530694493514,
+        "service": "surrogate",
+        "seed": 51001,
+        "epoch": 1,
+        "epsilon": 0.1484375,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 22.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 425,
+        "empty": 398,
+        "outages": 0,
+        "masked": 13,
+        "drop": 0.1851443784628064,
+        "service": "mappo_local",
+        "seed": 52001,
+        "epoch": 1,
+        "epsilon": 0.1484375,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 2.52487326040864,
+      "mixed": 2.873473022133112,
+      "feedback": 2.866490200161934
+    }
+  },
+  {
+    "epoch": 2,
+    "data": [
+      {
+        "intervals": 1114,
+        "empty": 828,
+        "outages": 10,
+        "masked": 223,
+        "drop": 0.20929719372741762,
+        "service": "surrogate",
+        "seed": 51002,
+        "epoch": 2,
+        "epsilon": 0.14687499999999998,
+        "drift": false,
+        "shadow": 1.2355639187522223,
+        "users": 240,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 1.9221991579979658,
+      "mixed": 2.1668478809297085,
+      "feedback": 2.156805858016014
+    }
+  },
+  {
+    "epoch": 3,
+    "data": [
+      {
+        "intervals": 1334,
+        "empty": 682,
+        "outages": 35,
+        "masked": 299,
+        "drop": 0.18403383871177312,
+        "service": "surrogate",
+        "seed": 51003,
+        "epoch": 3,
+        "epsilon": 0.14531249999999998,
+        "drift": false,
+        "shadow": 1.7545696871075511,
+        "users": 240,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 1.5598448943346739,
+      "mixed": 1.7064229492098093,
+      "feedback": 1.6972884871065617
+    }
+  },
+  {
+    "epoch": 4,
+    "data": [
+      {
+        "intervals": 1237,
+        "empty": 878,
+        "outages": 6,
+        "masked": 165,
+        "drop": 0.29520712895424733,
+        "service": "surrogate",
+        "seed": 51004,
+        "epoch": 4,
+        "epsilon": 0.14375,
+        "drift": true,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 1.4855397455394268,
+      "mixed": 1.6161205135285854,
+      "feedback": 1.6092072650790215
+    }
+  },
+  {
+    "epoch": 5,
+    "data": [
+      {
+        "intervals": 1128,
+        "empty": 842,
+        "outages": 28,
+        "masked": 125,
+        "drop": 0.08437523707456132,
+        "service": "surrogate",
+        "seed": 51005,
+        "epoch": 5,
+        "epsilon": 0.1421875,
+        "drift": false,
+        "shadow": 1.4391057623185979,
+        "users": 200,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.9638480674475431,
+      "mixed": 1.2610155586153269,
+      "feedback": 1.2581177167594433
+    }
+  },
+  {
+    "epoch": 6,
+    "data": [
+      {
+        "intervals": 1121,
+        "empty": 912,
+        "outages": 33,
+        "masked": 237,
+        "drop": 0.11741826253467076,
+        "service": "surrogate",
+        "seed": 51006,
+        "epoch": 6,
+        "epsilon": 0.140625,
+        "drift": false,
+        "shadow": 1.5563749902058661,
+        "users": 180,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8862941768020391,
+      "mixed": 1.1633880604058504,
+      "feedback": 1.1586137376725674
+    }
+  },
+  {
+    "epoch": 7,
+    "data": [
+      {
+        "intervals": 931,
+        "empty": 883,
+        "outages": 14,
+        "masked": 269,
+        "drop": 0.2087096942282236,
+        "service": "surrogate",
+        "seed": 51007,
+        "epoch": 7,
+        "epsilon": 0.1390625,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 180,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8213907582685351,
+      "mixed": 1.1292897444218397,
+      "feedback": 1.1251737773418427
+    }
+  },
+  {
+    "epoch": 8,
+    "data": [
+      {
+        "intervals": 1270,
+        "empty": 815,
+        "outages": 11,
+        "masked": 166,
+        "drop": 0.16658292253148974,
+        "service": "surrogate",
+        "seed": 51008,
+        "epoch": 8,
+        "epsilon": 0.13749999999999998,
+        "drift": true,
+        "shadow": 1.03569948194354,
+        "users": 180,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.9054427482187748,
+      "mixed": 1.0653695557266474,
+      "feedback": 1.060389081016183
+    }
+  },
+  {
+    "epoch": 9,
+    "data": [
+      {
+        "intervals": 1157,
+        "empty": 924,
+        "outages": 6,
+        "masked": 251,
+        "drop": 0.22426058246941957,
+        "service": "surrogate",
+        "seed": 51009,
+        "epoch": 9,
+        "epsilon": 0.1359375,
+        "drift": false,
+        "shadow": 1.6457471550642662,
+        "users": 240,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8808516217395663,
+      "mixed": 1.1480626109987497,
+      "feedback": 1.1446448341012
+    }
+  },
+  {
+    "epoch": 10,
+    "data": [
+      {
+        "intervals": 1076,
+        "empty": 800,
+        "outages": 15,
+        "masked": 274,
+        "drop": 0.1303862865299777,
+        "service": "surrogate",
+        "seed": 51010,
+        "epoch": 10,
+        "epsilon": 0.134375,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.9263239298015833,
+      "mixed": 1.2176162973046303,
+      "feedback": 1.212748808786273
+    }
+  },
+  {
+    "epoch": 11,
+    "data": [
+      {
+        "intervals": 1082,
+        "empty": 1023,
+        "outages": 39,
+        "masked": 413,
+        "drop": 0.18934910669291088,
+        "service": "surrogate",
+        "seed": 51011,
+        "epoch": 11,
+        "epsilon": 0.1328125,
+        "drift": false,
+        "shadow": 1.066059577014152,
+        "users": 200,
+        "rate": 35.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 466,
+        "empty": 349,
+        "outages": 26,
+        "masked": 242,
+        "drop": 0.2933406757104564,
+        "service": "mappo_local",
+        "seed": 52002,
+        "epoch": 11,
+        "epsilon": 0.1328125,
+        "drift": true,
+        "shadow": 1.5,
+        "users": 220,
+        "rate": 32.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.8601693380624056,
+      "mixed": 1.3528906553983688,
+      "feedback": 1.3505617901682854
+    }
+  },
+  {
+    "epoch": 12,
+    "data": [
+      {
+        "intervals": 1074,
+        "empty": 921,
+        "outages": 32,
+        "masked": 357,
+        "drop": 0.2101159986349367,
+        "service": "surrogate",
+        "seed": 51012,
+        "epoch": 12,
+        "epsilon": 0.13125,
+        "drift": true,
+        "shadow": 1.7152130655628117,
+        "users": 180,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.9199309349060059,
+      "mixed": 1.4536851439625025,
+      "feedback": 1.4460575133562088
+    }
+  },
+  {
+    "epoch": 13,
+    "data": [
+      {
+        "intervals": 1128,
+        "empty": 920,
+        "outages": 61,
+        "masked": 185,
+        "drop": 0.1904232248139432,
+        "service": "surrogate",
+        "seed": 51013,
+        "epoch": 13,
+        "epsilon": 0.1296875,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.882401667535305,
+      "mixed": 1.3640824034810066,
+      "feedback": 1.3595772348344326
+    }
+  },
+  {
+    "epoch": 14,
+    "data": [
+      {
+        "intervals": 1004,
+        "empty": 961,
+        "outages": 2,
+        "masked": 198,
+        "drop": 0.27766479698218616,
+        "service": "surrogate",
+        "seed": 51014,
+        "epoch": 14,
+        "epsilon": 0.128125,
+        "drift": false,
+        "shadow": 1.121602177325993,
+        "users": 200,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8769372906535864,
+      "mixed": 1.3195020332932472,
+      "feedback": 1.3164937477558851
+    }
+  },
+  {
+    "epoch": 15,
+    "data": [
+      {
+        "intervals": 1057,
+        "empty": 853,
+        "outages": 98,
+        "masked": 282,
+        "drop": 0.15972935830283,
+        "service": "surrogate",
+        "seed": 51015,
+        "epoch": 15,
+        "epsilon": 0.1265625,
+        "drift": false,
+        "shadow": 1.0460467886290403,
+        "users": 180,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8770672027021646,
+      "mixed": 1.3470100238919258,
+      "feedback": 1.3480093497782946
+    }
+  },
+  {
+    "epoch": 16,
+    "data": [
+      {
+        "intervals": 1181,
+        "empty": 931,
+        "outages": 4,
+        "masked": 196,
+        "drop": 0.19714694637370594,
+        "service": "surrogate",
+        "seed": 51016,
+        "epoch": 16,
+        "epsilon": 0.125,
+        "drift": true,
+        "shadow": 1.0,
+        "users": 180,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8161363489925861,
+      "mixed": 1.2630203943699598,
+      "feedback": 1.2628939878195524
+    }
+  },
+  {
+    "epoch": 17,
+    "data": [
+      {
+        "intervals": 1277,
+        "empty": 783,
+        "outages": 68,
+        "masked": 274,
+        "drop": 0.33785517516737684,
+        "service": "surrogate",
+        "seed": 51017,
+        "epoch": 17,
+        "epsilon": 0.12343749999999999,
+        "drift": false,
+        "shadow": 1.3153468002342432,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8489332646131516,
+      "mixed": 1.268692059442401,
+      "feedback": 1.2737992946058512
+    }
+  },
+  {
+    "epoch": 18,
+    "data": [
+      {
+        "intervals": 1181,
+        "empty": 855,
+        "outages": 27,
+        "masked": 183,
+        "drop": 0.1958491221400472,
+        "service": "surrogate",
+        "seed": 51018,
+        "epoch": 18,
+        "epsilon": 0.121875,
+        "drift": false,
+        "shadow": 1.3543786681928873,
+        "users": 240,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8707300834357738,
+      "mixed": 1.3202220425009727,
+      "feedback": 1.3271554168313742
+    }
+  },
+  {
+    "epoch": 19,
+    "data": [
+      {
+        "intervals": 1113,
+        "empty": 963,
+        "outages": 48,
+        "masked": 209,
+        "drop": 0.1780497927302001,
+        "service": "surrogate",
+        "seed": 51019,
+        "epoch": 19,
+        "epsilon": 0.1203125,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8873065952211618,
+      "mixed": 1.270215580239892,
+      "feedback": 1.2786538191139698
+    }
+  },
+  {
+    "epoch": 20,
+    "data": [
+      {
+        "intervals": 950,
+        "empty": 1068,
+        "outages": 49,
+        "masked": 299,
+        "drop": 0.36871988436443187,
+        "service": "surrogate",
+        "seed": 51020,
+        "epoch": 20,
+        "epsilon": 0.11875,
+        "drift": true,
+        "shadow": 1.7609770463853123,
+        "users": 200,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8735035452991724,
+      "mixed": 1.336778026074171,
+      "feedback": 1.3417397271841764
+    }
+  },
+  {
+    "epoch": 21,
+    "data": [
+      {
+        "intervals": 1081,
+        "empty": 955,
+        "outages": 12,
+        "masked": 207,
+        "drop": 0.09632085001540064,
+        "service": "surrogate",
+        "seed": 51021,
+        "epoch": 21,
+        "epsilon": 0.1171875,
+        "drift": false,
+        "shadow": 1.6096196075725373,
+        "users": 180,
+        "rate": 22.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 497,
+        "empty": 334,
+        "outages": 101,
+        "masked": 325,
+        "drop": 0.20225676400009512,
+        "service": "mappo_local",
+        "seed": 52003,
+        "epoch": 21,
+        "epsilon": 0.1171875,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.803759329020977,
+      "mixed": 1.1695366371423006,
+      "feedback": 1.1729144975543022
+    }
+  },
+  {
+    "epoch": 22,
+    "data": [
+      {
+        "intervals": 1193,
+        "empty": 707,
+        "outages": 12,
+        "masked": 200,
+        "drop": 0.20673767233267126,
+        "service": "surrogate",
+        "seed": 51022,
+        "epoch": 22,
+        "epsilon": 0.115625,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 240,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7934309877455235,
+      "mixed": 1.1240985505282879,
+      "feedback": 1.1317442283034325
+    }
+  },
+  {
+    "epoch": 23,
+    "data": [
+      {
+        "intervals": 1186,
+        "empty": 877,
+        "outages": 65,
+        "masked": 290,
+        "drop": 0.3639983333647088,
+        "service": "surrogate",
+        "seed": 51023,
+        "epoch": 23,
+        "epsilon": 0.11406249999999998,
+        "drift": false,
+        "shadow": 1.5944989283999613,
+        "users": 200,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8934268783777952,
+      "mixed": 1.170860344544053,
+      "feedback": 1.1799936834722757
+    }
+  },
+  {
+    "epoch": 24,
+    "data": [
+      {
+        "intervals": 1008,
+        "empty": 974,
+        "outages": 6,
+        "masked": 283,
+        "drop": 0.3100877264597461,
+        "service": "surrogate",
+        "seed": 51024,
+        "epoch": 24,
+        "epsilon": 0.11249999999999999,
+        "drift": true,
+        "shadow": 1.538149345779009,
+        "users": 180,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.809212226420641,
+      "mixed": 1.0978994313627481,
+      "feedback": 1.108308533206582
+    }
+  },
+  {
+    "epoch": 25,
+    "data": [
+      {
+        "intervals": 1136,
+        "empty": 932,
+        "outages": 68,
+        "masked": 163,
+        "drop": 0.10290025850065894,
+        "service": "surrogate",
+        "seed": 51025,
+        "epoch": 25,
+        "epsilon": 0.11093749999999998,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8151106173172593,
+      "mixed": 1.2256593443453312,
+      "feedback": 1.2343476004898548
+    }
+  },
+  {
+    "epoch": 26,
+    "data": [
+      {
+        "intervals": 1109,
+        "empty": 834,
+        "outages": 26,
+        "masked": 294,
+        "drop": 0.13065904095686373,
+        "service": "surrogate",
+        "seed": 51026,
+        "epoch": 26,
+        "epsilon": 0.10937500000000001,
+        "drift": false,
+        "shadow": 1.3323640766565403,
+        "users": 200,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8139326246455312,
+      "mixed": 1.1209469605237246,
+      "feedback": 1.126611191779375
+    }
+  },
+  {
+    "epoch": 27,
+    "data": [
+      {
+        "intervals": 1193,
+        "empty": 870,
+        "outages": 41,
+        "masked": 257,
+        "drop": 0.11285457425580882,
+        "service": "surrogate",
+        "seed": 51027,
+        "epoch": 27,
+        "epsilon": 0.10781249999999999,
+        "drift": false,
+        "shadow": 1.3016411207742258,
+        "users": 220,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8443971173837781,
+      "mixed": 1.139413632452488,
+      "feedback": 1.1462908145040274
+    }
+  },
+  {
+    "epoch": 28,
+    "data": [
+      {
+        "intervals": 1250,
+        "empty": 902,
+        "outages": 43,
+        "masked": 323,
+        "drop": 0.13382028236881274,
+        "service": "surrogate",
+        "seed": 51028,
+        "epoch": 28,
+        "epsilon": 0.10624999999999998,
+        "drift": true,
+        "shadow": 1.0,
+        "users": 180,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7857020767405629,
+      "mixed": 1.1231515780091286,
+      "feedback": 1.130592230707407
+    }
+  },
+  {
+    "epoch": 29,
+    "data": [
+      {
+        "intervals": 1248,
+        "empty": 714,
+        "outages": 3,
+        "masked": 208,
+        "drop": 0.26306568971306593,
+        "service": "surrogate",
+        "seed": 51029,
+        "epoch": 29,
+        "epsilon": 0.1046875,
+        "drift": false,
+        "shadow": 1.248288561419025,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8042364092543721,
+      "mixed": 1.1338092852383852,
+      "feedback": 1.1373358014971018
+    }
+  },
+  {
+    "epoch": 30,
+    "data": [
+      {
+        "intervals": 1286,
+        "empty": 825,
+        "outages": 20,
+        "masked": 293,
+        "drop": 0.22572951540968578,
+        "service": "surrogate",
+        "seed": 51030,
+        "epoch": 30,
+        "epsilon": 0.103125,
+        "drift": false,
+        "shadow": 1.0539369157437224,
+        "users": 240,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8587538413703442,
+      "mixed": 1.169857358559966,
+      "feedback": 1.1745584849268198
+    }
+  },
+  {
+    "epoch": 31,
+    "data": [
+      {
+        "intervals": 1050,
+        "empty": 1021,
+        "outages": 25,
+        "masked": 243,
+        "drop": 0.23189990211444486,
+        "service": "surrogate",
+        "seed": 51031,
+        "epoch": 31,
+        "epsilon": 0.10156249999999999,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 525,
+        "empty": 308,
+        "outages": 11,
+        "masked": 342,
+        "drop": 0.14868615516126638,
+        "service": "mappo_local",
+        "seed": 52004,
+        "epoch": 31,
+        "epsilon": 0.10156249999999999,
+        "drift": true,
+        "shadow": 1.5,
+        "users": 220,
+        "rate": 32.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.8265897985547781,
+      "mixed": 1.1487216465175152,
+      "feedback": 1.155467376112938
+    }
+  },
+  {
+    "epoch": 32,
+    "data": [
+      {
+        "intervals": 1295,
+        "empty": 809,
+        "outages": 27,
+        "masked": 245,
+        "drop": 0.21204833044944135,
+        "service": "surrogate",
+        "seed": 51032,
+        "epoch": 32,
+        "epsilon": 0.1,
+        "drift": true,
+        "shadow": 1.3531204846934992,
+        "users": 220,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.866550100967288,
+      "mixed": 1.1797902900725603,
+      "feedback": 1.1868065483868122
+    }
+  },
+  {
+    "epoch": 33,
+    "data": [
+      {
+        "intervals": 1269,
+        "empty": 798,
+        "outages": 10,
+        "masked": 246,
+        "drop": 0.2362123330221304,
+        "service": "surrogate",
+        "seed": 51033,
+        "epoch": 33,
+        "epsilon": 0.0984375,
+        "drift": false,
+        "shadow": 1.5549047033028323,
+        "users": 240,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.814062905497849,
+      "mixed": 1.1916397660970688,
+      "feedback": 1.193329332396388
+    }
+  },
+  {
+    "epoch": 34,
+    "data": [
+      {
+        "intervals": 1001,
+        "empty": 784,
+        "outages": 37,
+        "masked": 194,
+        "drop": 0.09102697836827219,
+        "service": "surrogate",
+        "seed": 51034,
+        "epoch": 34,
+        "epsilon": 0.09687499999999999,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 180,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7657907269895077,
+      "mixed": 1.103718128055334,
+      "feedback": 1.1074870508164167
+    }
+  },
+  {
+    "epoch": 35,
+    "data": [
+      {
+        "intervals": 1153,
+        "empty": 883,
+        "outages": 25,
+        "masked": 233,
+        "drop": 0.32388580211685475,
+        "service": "surrogate",
+        "seed": 51035,
+        "epoch": 35,
+        "epsilon": 0.09531250000000001,
+        "drift": false,
+        "shadow": 1.572404153491963,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8897270616143942,
+      "mixed": 1.1547199469059706,
+      "feedback": 1.159637352451682
+    }
+  },
+  {
+    "epoch": 36,
+    "data": [
+      {
+        "intervals": 1028,
+        "empty": 926,
+        "outages": 6,
+        "masked": 196,
+        "drop": 0.2945122055823829,
+        "service": "surrogate",
+        "seed": 51036,
+        "epoch": 36,
+        "epsilon": 0.09375,
+        "drift": true,
+        "shadow": 1.538337604415682,
+        "users": 180,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8224706128239632,
+      "mixed": 1.1594611275941133,
+      "feedback": 1.1650518402457237
+    }
+  },
+  {
+    "epoch": 37,
+    "data": [
+      {
+        "intervals": 1150,
+        "empty": 906,
+        "outages": 15,
+        "masked": 204,
+        "drop": 0.04958377116358714,
+        "service": "surrogate",
+        "seed": 51037,
+        "epoch": 37,
+        "epsilon": 0.09218749999999999,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7864050688222051,
+      "mixed": 1.099272258579731,
+      "feedback": 1.1010086983442307
+    }
+  },
+  {
+    "epoch": 38,
+    "data": [
+      {
+        "intervals": 1178,
+        "empty": 965,
+        "outages": 9,
+        "masked": 213,
+        "drop": 0.253756726786158,
+        "service": "surrogate",
+        "seed": 51038,
+        "epoch": 38,
+        "epsilon": 0.09062500000000001,
+        "drift": false,
+        "shadow": 1.6618894616017208,
+        "users": 180,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7974409628659487,
+      "mixed": 1.1330574471503496,
+      "feedback": 1.136932024732232
+    }
+  },
+  {
+    "epoch": 39,
+    "data": [
+      {
+        "intervals": 1094,
+        "empty": 988,
+        "outages": 9,
+        "masked": 198,
+        "drop": 0.2987093094959137,
+        "service": "surrogate",
+        "seed": 51039,
+        "epoch": 39,
+        "epsilon": 0.0890625,
+        "drift": false,
+        "shadow": 1.7544176226365598,
+        "users": 220,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.6928408266976476,
+      "mixed": 0.9991640001535416,
+      "feedback": 0.9966954682022333
+    }
+  },
+  {
+    "epoch": 40,
+    "data": [
+      {
+        "intervals": 1054,
+        "empty": 915,
+        "outages": 37,
+        "masked": 306,
+        "drop": 0.355301174974015,
+        "service": "surrogate",
+        "seed": 51040,
+        "epoch": 40,
+        "epsilon": 0.08749999999999998,
+        "drift": true,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.802514080889523,
+      "mixed": 1.2070059701800346,
+      "feedback": 1.2091832850128412
+    },
+    "calibration": {
+      "standard": {
+        "proxy": {
+          "samples": 1008,
+          "horizon": 30,
+          "pinball": 0.024839105476555882,
+          "coverage80": 0.8869047619047619,
+          "coverage80_strict": 0.8869047619047619,
+          "mean_abs_error": 0.07274775686639269
+        },
+        "mixed": {
+          "samples": 1008,
+          "horizon": 30,
+          "pinball": 0.02626343076549027,
+          "coverage80": 0.9037698412698413,
+          "coverage80_strict": 0.9037698412698413,
+          "mean_abs_error": 0.07944683006715982
+        },
+        "feedback": {
+          "samples": 1008,
+          "horizon": 30,
+          "pinball": 0.0263856544058621,
+          "coverage80": 0.9027777777777778,
+          "coverage80_strict": 0.9027777777777778,
+          "mean_abs_error": 0.07939051535199573
+        }
+      },
+      "stress": {
+        "proxy": {
+          "samples": 915,
+          "horizon": 30,
+          "pinball": 0.047952811284223476,
+          "coverage80": 0.8426229508196721,
+          "coverage80_strict": 0.8426229508196721,
+          "mean_abs_error": 0.13475319834438573
+        },
+        "mixed": {
+          "samples": 915,
+          "horizon": 30,
+          "pinball": 0.05436513430802883,
+          "coverage80": 0.8579234972677595,
+          "coverage80_strict": 0.8579234972677595,
+          "mean_abs_error": 0.15821329441723617
+        },
+        "feedback": {
+          "samples": 915,
+          "horizon": 30,
+          "pinball": 0.055035071049864284,
+          "coverage80": 0.8590163934426229,
+          "coverage80_strict": 0.8590163934426229,
+          "mean_abs_error": 0.1599319634263598
+        }
+      },
+      "closed": {
+        "proxy": {
+          "samples": 260,
+          "horizon": 30,
+          "pinball": 0.0850294027525983,
+          "coverage80": 0.8,
+          "coverage80_strict": 0.8,
+          "mean_abs_error": 0.22208545082830025
+        },
+        "mixed": {
+          "samples": 260,
+          "horizon": 30,
+          "pinball": 0.05622740823059031,
+          "coverage80": 0.8461538461538461,
+          "coverage80_strict": 0.8461538461538461,
+          "mean_abs_error": 0.1634884812687405
+        },
+        "feedback": {
+          "samples": 260,
+          "horizon": 30,
+          "pinball": 0.05498570099033463,
+          "coverage80": 0.8423076923076923,
+          "coverage80_strict": 0.8423076923076923,
+          "mean_abs_error": 0.1609611408422019
+        }
+      }
+    },
+    "score": 0.0522771859364226
+  },
+  {
+    "epoch": 41,
+    "data": [
+      {
+        "intervals": 1434,
+        "empty": 703,
+        "outages": 10,
+        "masked": 196,
+        "drop": 0.257866654571333,
+        "service": "surrogate",
+        "seed": 51041,
+        "epoch": 41,
+        "epsilon": 0.08593750000000001,
+        "drift": false,
+        "shadow": 1.6636746805116196,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 474,
+        "empty": 400,
+        "outages": 1,
+        "masked": 109,
+        "drop": 0.16165203237939396,
+        "service": "mappo_local",
+        "seed": 52005,
+        "epoch": 41,
+        "epsilon": 0.08593750000000001,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.8073302255943418,
+      "mixed": 1.1433775275945663,
+      "feedback": 1.1487920749932528
+    }
+  },
+  {
+    "epoch": 42,
+    "data": [
+      {
+        "intervals": 1317,
+        "empty": 948,
+        "outages": 16,
+        "masked": 251,
+        "drop": 0.15154726281085407,
+        "service": "surrogate",
+        "seed": 51042,
+        "epoch": 42,
+        "epsilon": 0.08437499999999999,
+        "drift": false,
+        "shadow": 1.5542929053496595,
+        "users": 240,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7717745890840888,
+      "mixed": 1.0230960119515657,
+      "feedback": 1.020657155662775
+    }
+  },
+  {
+    "epoch": 43,
+    "data": [
+      {
+        "intervals": 1226,
+        "empty": 945,
+        "outages": 10,
+        "masked": 289,
+        "drop": 0.32809947282103014,
+        "service": "surrogate",
+        "seed": 51043,
+        "epoch": 43,
+        "epsilon": 0.08281249999999998,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8070979733020067,
+      "mixed": 1.1088217180222273,
+      "feedback": 1.1056451965123415
+    }
+  },
+  {
+    "epoch": 44,
+    "data": [
+      {
+        "intervals": 1158,
+        "empty": 815,
+        "outages": 43,
+        "masked": 375,
+        "drop": 0.3621721467826556,
+        "service": "surrogate",
+        "seed": 51044,
+        "epoch": 44,
+        "epsilon": 0.08125,
+        "drift": true,
+        "shadow": 1.0636657543488086,
+        "users": 240,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8346341140568256,
+      "mixed": 1.1677469462156296,
+      "feedback": 1.172030409798026
+    }
+  },
+  {
+    "epoch": 45,
+    "data": [
+      {
+        "intervals": 1222,
+        "empty": 942,
+        "outages": 31,
+        "masked": 175,
+        "drop": 0.25891573782732386,
+        "service": "surrogate",
+        "seed": 51045,
+        "epoch": 45,
+        "epsilon": 0.0796875,
+        "drift": false,
+        "shadow": 1.7255861469951073,
+        "users": 200,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7749810870736837,
+      "mixed": 1.0598368719220161,
+      "feedback": 1.0584835521876812
+    }
+  },
+  {
+    "epoch": 46,
+    "data": [
+      {
+        "intervals": 1292,
+        "empty": 869,
+        "outages": 20,
+        "masked": 305,
+        "drop": 0.26507385079006224,
+        "service": "surrogate",
+        "seed": 51046,
+        "epoch": 46,
+        "epsilon": 0.07812499999999999,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8660823218524456,
+      "mixed": 1.1649441327899694,
+      "feedback": 1.1560364365577698
+    }
+  },
+  {
+    "epoch": 47,
+    "data": [
+      {
+        "intervals": 1169,
+        "empty": 1027,
+        "outages": 69,
+        "masked": 209,
+        "drop": 0.3251692016406919,
+        "service": "surrogate",
+        "seed": 51047,
+        "epoch": 47,
+        "epsilon": 0.0765625,
+        "drift": false,
+        "shadow": 1.7583688642553357,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.846432245336473,
+      "mixed": 1.104712475091219,
+      "feedback": 1.1010725181549788
+    }
+  },
+  {
+    "epoch": 48,
+    "data": [
+      {
+        "intervals": 1240,
+        "empty": 900,
+        "outages": 21,
+        "masked": 227,
+        "drop": 0.280752460080836,
+        "service": "surrogate",
+        "seed": 51048,
+        "epoch": 48,
+        "epsilon": 0.075,
+        "drift": true,
+        "shadow": 1.0498484272269755,
+        "users": 240,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7886978397145867,
+      "mixed": 1.1089590694755316,
+      "feedback": 1.1095891743898392
+    }
+  },
+  {
+    "epoch": 49,
+    "data": [
+      {
+        "intervals": 1184,
+        "empty": 1043,
+        "outages": 28,
+        "masked": 207,
+        "drop": 0.20924141739074614,
+        "service": "surrogate",
+        "seed": 51049,
+        "epoch": 49,
+        "epsilon": 0.0734375,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 240,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8012303877621889,
+      "mixed": 1.0801330227404833,
+      "feedback": 1.0756585262715816
+    }
+  },
+  {
+    "epoch": 50,
+    "data": [
+      {
+        "intervals": 910,
+        "empty": 1107,
+        "outages": 22,
+        "masked": 253,
+        "drop": 0.3610470086844296,
+        "service": "surrogate",
+        "seed": 51050,
+        "epoch": 50,
+        "epsilon": 0.071875,
+        "drift": false,
+        "shadow": 1.134693942810192,
+        "users": 180,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8413026724010706,
+      "mixed": 1.1366015989333391,
+      "feedback": 1.1356899254024029
+    }
+  },
+  {
+    "epoch": 51,
+    "data": [
+      {
+        "intervals": 996,
+        "empty": 988,
+        "outages": 32,
+        "masked": 184,
+        "drop": 0.38079467646232873,
+        "service": "surrogate",
+        "seed": 51051,
+        "epoch": 51,
+        "epsilon": 0.0703125,
+        "drift": false,
+        "shadow": 1.264359226306512,
+        "users": 200,
+        "rate": 32.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 424,
+        "empty": 385,
+        "outages": 40,
+        "masked": 83,
+        "drop": 0.450372117114171,
+        "service": "mappo_local",
+        "seed": 52006,
+        "epoch": 51,
+        "epsilon": 0.0703125,
+        "drift": true,
+        "shadow": 1.5,
+        "users": 220,
+        "rate": 32.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.8645829241722822,
+      "mixed": 1.1372222136706114,
+      "feedback": 1.1386747676879168
+    }
+  },
+  {
+    "epoch": 52,
+    "data": [
+      {
+        "intervals": 1156,
+        "empty": 866,
+        "outages": 12,
+        "masked": 232,
+        "drop": 0.43682804864641195,
+        "service": "surrogate",
+        "seed": 51052,
+        "epoch": 52,
+        "epsilon": 0.06875,
+        "drift": true,
+        "shadow": 1.0,
+        "users": 240,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8388293264433742,
+      "mixed": 1.1026541143655777,
+      "feedback": 1.102015795186162
+    }
+  },
+  {
+    "epoch": 53,
+    "data": [
+      {
+        "intervals": 1177,
+        "empty": 776,
+        "outages": 33,
+        "masked": 192,
+        "drop": 0.11973709564914622,
+        "service": "surrogate",
+        "seed": 51053,
+        "epoch": 53,
+        "epsilon": 0.0671875,
+        "drift": false,
+        "shadow": 1.0194713871382024,
+        "users": 200,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8467183923348784,
+      "mixed": 1.130102064460516,
+      "feedback": 1.1233218610286713
+    }
+  },
+  {
+    "epoch": 54,
+    "data": [
+      {
+        "intervals": 1269,
+        "empty": 980,
+        "outages": 11,
+        "masked": 193,
+        "drop": 0.2312814305676452,
+        "service": "surrogate",
+        "seed": 51054,
+        "epoch": 54,
+        "epsilon": 0.065625,
+        "drift": false,
+        "shadow": 1.034409160145263,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8295594044029713,
+      "mixed": 1.166497552767396,
+      "feedback": 1.161411825567484
+    }
+  },
+  {
+    "epoch": 55,
+    "data": [
+      {
+        "intervals": 1262,
+        "empty": 847,
+        "outages": 3,
+        "masked": 144,
+        "drop": 0.2855159700968884,
+        "service": "surrogate",
+        "seed": 51055,
+        "epoch": 55,
+        "epsilon": 0.06406250000000001,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8748997673392296,
+      "mixed": 1.231664601713419,
+      "feedback": 1.224795438349247
+    }
+  },
+  {
+    "epoch": 56,
+    "data": [
+      {
+        "intervals": 1298,
+        "empty": 889,
+        "outages": 18,
+        "masked": 268,
+        "drop": 0.3220324484342799,
+        "service": "surrogate",
+        "seed": 51056,
+        "epoch": 56,
+        "epsilon": 0.06249999999999999,
+        "drift": true,
+        "shadow": 1.6566323775918637,
+        "users": 220,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8554390035569668,
+      "mixed": 1.1347446162253618,
+      "feedback": 1.1249495223164558
+    }
+  },
+  {
+    "epoch": 57,
+    "data": [
+      {
+        "intervals": 982,
+        "empty": 1179,
+        "outages": 45,
+        "masked": 186,
+        "drop": 0.24603990474104748,
+        "service": "surrogate",
+        "seed": 51057,
+        "epoch": 57,
+        "epsilon": 0.0609375,
+        "drift": false,
+        "shadow": 1.2942280747980839,
+        "users": 180,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8923220802098513,
+      "mixed": 1.1776254046708345,
+      "feedback": 1.174193536862731
+    }
+  },
+  {
+    "epoch": 58,
+    "data": [
+      {
+        "intervals": 1116,
+        "empty": 929,
+        "outages": 2,
+        "masked": 125,
+        "drop": 0.3584536747926735,
+        "service": "surrogate",
+        "seed": 51058,
+        "epoch": 58,
+        "epsilon": 0.059375000000000004,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8783300332725048,
+      "mixed": 1.1918516978621483,
+      "feedback": 1.1916035618633032
+    }
+  },
+  {
+    "epoch": 59,
+    "data": [
+      {
+        "intervals": 1090,
+        "empty": 906,
+        "outages": 58,
+        "masked": 202,
+        "drop": 0.2990616850633242,
+        "service": "surrogate",
+        "seed": 51059,
+        "epoch": 59,
+        "epsilon": 0.05781249999999999,
+        "drift": false,
+        "shadow": 1.3854597575605476,
+        "users": 220,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.9057110864669085,
+      "mixed": 1.2430110089480877,
+      "feedback": 1.2381567005068064
+    }
+  },
+  {
+    "epoch": 60,
+    "data": [
+      {
+        "intervals": 1019,
+        "empty": 1024,
+        "outages": 9,
+        "masked": 271,
+        "drop": 0.20030734242979087,
+        "service": "surrogate",
+        "seed": 51060,
+        "epoch": 60,
+        "epsilon": 0.056249999999999994,
+        "drift": true,
+        "shadow": 1.4749975883415107,
+        "users": 180,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8238569833338261,
+      "mixed": 1.136228809133172,
+      "feedback": 1.1334960423409939
+    }
+  },
+  {
+    "epoch": 61,
+    "data": [
+      {
+        "intervals": 1381,
+        "empty": 776,
+        "outages": 1,
+        "masked": 186,
+        "drop": 0.15699738941063648,
+        "service": "surrogate",
+        "seed": 51061,
+        "epoch": 61,
+        "epsilon": 0.05468750000000001,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 26.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 425,
+        "empty": 374,
+        "outages": 17,
+        "masked": 161,
+        "drop": 0.2191370164410101,
+        "service": "mappo_local",
+        "seed": 52007,
+        "epoch": 61,
+        "epsilon": 0.05468750000000001,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.8287307769060135,
+      "mixed": 1.1303955167531967,
+      "feedback": 1.1258334200829268
+    }
+  },
+  {
+    "epoch": 62,
+    "data": [
+      {
+        "intervals": 1280,
+        "empty": 786,
+        "outages": 20,
+        "masked": 263,
+        "drop": 0.10423837492324892,
+        "service": "surrogate",
+        "seed": 51062,
+        "epoch": 62,
+        "epsilon": 0.05312499999999999,
+        "drift": false,
+        "shadow": 1.58460578104426,
+        "users": 180,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8187770880758762,
+      "mixed": 1.1283032968640327,
+      "feedback": 1.1250285282731056
+    }
+  },
+  {
+    "epoch": 63,
+    "data": [
+      {
+        "intervals": 1279,
+        "empty": 908,
+        "outages": 40,
+        "masked": 179,
+        "drop": 0.0986558166770197,
+        "service": "surrogate",
+        "seed": 51063,
+        "epoch": 63,
+        "epsilon": 0.0515625,
+        "drift": false,
+        "shadow": 1.4533924929313111,
+        "users": 180,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8425797410309315,
+      "mixed": 1.1134930569678545,
+      "feedback": 1.1125930063426495
+    }
+  },
+  {
+    "epoch": 64,
+    "data": [
+      {
+        "intervals": 1051,
+        "empty": 1046,
+        "outages": 43,
+        "masked": 356,
+        "drop": 0.22295308429376723,
+        "service": "surrogate",
+        "seed": 51064,
+        "epoch": 64,
+        "epsilon": 0.05,
+        "drift": true,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8382082050666213,
+      "mixed": 1.1484754662960768,
+      "feedback": 1.1435768194496632
+    }
+  },
+  {
+    "epoch": 65,
+    "data": [
+      {
+        "intervals": 1127,
+        "empty": 1088,
+        "outages": 5,
+        "masked": 199,
+        "drop": 0.241406381133376,
+        "service": "surrogate",
+        "seed": 51065,
+        "epoch": 65,
+        "epsilon": 0.048437499999999994,
+        "drift": false,
+        "shadow": 1.1805438981681318,
+        "users": 200,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8658419288694859,
+      "mixed": 1.1126247700303793,
+      "feedback": 1.1075356807559729
+    }
+  },
+  {
+    "epoch": 66,
+    "data": [
+      {
+        "intervals": 1196,
+        "empty": 946,
+        "outages": 16,
+        "masked": 271,
+        "drop": 0.3751147715506178,
+        "service": "surrogate",
+        "seed": 51066,
+        "epoch": 66,
+        "epsilon": 0.046875,
+        "drift": false,
+        "shadow": 1.3908914651571138,
+        "users": 240,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8268364444375038,
+      "mixed": 1.1199749652296305,
+      "feedback": 1.1168490648269653
+    }
+  },
+  {
+    "epoch": 67,
+    "data": [
+      {
+        "intervals": 1062,
+        "empty": 859,
+        "outages": 75,
+        "masked": 283,
+        "drop": 0.1650550677979611,
+        "service": "surrogate",
+        "seed": 51067,
+        "epoch": 67,
+        "epsilon": 0.045312500000000006,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 180,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8789173774421215,
+      "mixed": 1.118409901857376,
+      "feedback": 1.1174932587891817
+    }
+  },
+  {
+    "epoch": 68,
+    "data": [
+      {
+        "intervals": 1200,
+        "empty": 922,
+        "outages": 5,
+        "masked": 247,
+        "drop": 0.3147161979312365,
+        "service": "surrogate",
+        "seed": 51068,
+        "epoch": 68,
+        "epsilon": 0.04374999999999999,
+        "drift": true,
+        "shadow": 1.5560432218186093,
+        "users": 200,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8462222497910261,
+      "mixed": 1.1067787427455187,
+      "feedback": 1.1079964637756348
+    }
+  },
+  {
+    "epoch": 69,
+    "data": [
+      {
+        "intervals": 1133,
+        "empty": 966,
+        "outages": 34,
+        "masked": 194,
+        "drop": 0.12160881671414706,
+        "service": "surrogate",
+        "seed": 51069,
+        "epoch": 69,
+        "epsilon": 0.042187499999999996,
+        "drift": false,
+        "shadow": 1.2460291797238816,
+        "users": 180,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7929630670696497,
+      "mixed": 1.1490782368928194,
+      "feedback": 1.15391680970788
+    }
+  },
+  {
+    "epoch": 70,
+    "data": [
+      {
+        "intervals": 1145,
+        "empty": 1052,
+        "outages": 67,
+        "masked": 165,
+        "drop": 0.3330347668838016,
+        "service": "surrogate",
+        "seed": 51070,
+        "epoch": 70,
+        "epsilon": 0.040625,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8420885056257248,
+      "mixed": 1.1455841045826674,
+      "feedback": 1.1422362234443426
+    }
+  },
+  {
+    "epoch": 71,
+    "data": [
+      {
+        "intervals": 1154,
+        "empty": 916,
+        "outages": 36,
+        "masked": 335,
+        "drop": 0.23677109215492625,
+        "service": "surrogate",
+        "seed": 51071,
+        "epoch": 71,
+        "epsilon": 0.03906249999999999,
+        "drift": false,
+        "shadow": 1.1451132648615716,
+        "users": 240,
+        "rate": 26.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 454,
+        "empty": 436,
+        "outages": 0,
+        "masked": 16,
+        "drop": 0.351005450203805,
+        "service": "mappo_local",
+        "seed": 52008,
+        "epoch": 71,
+        "epsilon": 0.03906249999999999,
+        "drift": true,
+        "shadow": 1.5,
+        "users": 220,
+        "rate": 32.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.7960459496825933,
+      "mixed": 1.0932913515716791,
+      "feedback": 1.0950579103082418
+    }
+  },
+  {
+    "epoch": 72,
+    "data": [
+      {
+        "intervals": 1273,
+        "empty": 1045,
+        "outages": 3,
+        "masked": 167,
+        "drop": 0.20399814492313703,
+        "service": "surrogate",
+        "seed": 51072,
+        "epoch": 72,
+        "epsilon": 0.0375,
+        "drift": true,
+        "shadow": 1.6171251199311787,
+        "users": 220,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8794886004179716,
+      "mixed": 1.1682712249457836,
+      "feedback": 1.1764861233532429
+    }
+  },
+  {
+    "epoch": 73,
+    "data": [
+      {
+        "intervals": 1547,
+        "empty": 722,
+        "outages": 14,
+        "masked": 203,
+        "drop": 0.18380444384308828,
+        "service": "surrogate",
+        "seed": 51073,
+        "epoch": 73,
+        "epsilon": 0.035937500000000004,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 240,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8323161927983165,
+      "mixed": 1.073608711361885,
+      "feedback": 1.0644798390567303
+    }
+  },
+  {
+    "epoch": 74,
+    "data": [
+      {
+        "intervals": 1252,
+        "empty": 944,
+        "outages": 11,
+        "masked": 242,
+        "drop": 0.2739247688757334,
+        "service": "surrogate",
+        "seed": 51074,
+        "epoch": 74,
+        "epsilon": 0.034374999999999996,
+        "drift": false,
+        "shadow": 1.1557478103234522,
+        "users": 220,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.819554915651679,
+      "mixed": 1.1677725035697222,
+      "feedback": 1.1653307229280472
+    }
+  },
+  {
+    "epoch": 75,
+    "data": [
+      {
+        "intervals": 1192,
+        "empty": 915,
+        "outages": 33,
+        "masked": 291,
+        "drop": 0.23455748393988718,
+        "service": "surrogate",
+        "seed": 51075,
+        "epoch": 75,
+        "epsilon": 0.0328125,
+        "drift": false,
+        "shadow": 1.1981213380564626,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8512892872095108,
+      "mixed": 1.1411841195076704,
+      "feedback": 1.1396289002150297
+    }
+  },
+  {
+    "epoch": 76,
+    "data": [
+      {
+        "intervals": 1290,
+        "empty": 873,
+        "outages": 3,
+        "masked": 252,
+        "drop": 0.2371524115009678,
+        "service": "surrogate",
+        "seed": 51076,
+        "epoch": 76,
+        "epsilon": 0.03125000000000001,
+        "drift": true,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8097805418074131,
+      "mixed": 0.9981882404536009,
+      "feedback": 0.9976136181503534
+    }
+  },
+  {
+    "epoch": 77,
+    "data": [
+      {
+        "intervals": 1137,
+        "empty": 882,
+        "outages": 35,
+        "masked": 331,
+        "drop": 0.17816028050778857,
+        "service": "surrogate",
+        "seed": 51077,
+        "epoch": 77,
+        "epsilon": 0.02968749999999999,
+        "drift": false,
+        "shadow": 1.216636286331441,
+        "users": 220,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8053942928090692,
+      "mixed": 1.0585566330701113,
+      "feedback": 1.0504890959709883
+    }
+  },
+  {
+    "epoch": 78,
+    "data": [
+      {
+        "intervals": 1477,
+        "empty": 826,
+        "outages": 5,
+        "masked": 271,
+        "drop": 0.1594467480272685,
+        "service": "surrogate",
+        "seed": 51078,
+        "epoch": 78,
+        "epsilon": 0.028124999999999997,
+        "drift": false,
+        "shadow": 1.2126597657340485,
+        "users": 240,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8334979489445686,
+      "mixed": 1.085374504327774,
+      "feedback": 1.0782713387161493
+    }
+  },
+  {
+    "epoch": 79,
+    "data": [
+      {
+        "intervals": 1145,
+        "empty": 964,
+        "outages": 66,
+        "masked": 241,
+        "drop": 0.23402272211190311,
+        "service": "surrogate",
+        "seed": 51079,
+        "epoch": 79,
+        "epsilon": 0.026562500000000006,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.822733549401164,
+      "mixed": 1.1189241781830788,
+      "feedback": 1.109545074403286
+    }
+  },
+  {
+    "epoch": 80,
+    "data": [
+      {
+        "intervals": 1112,
+        "empty": 1077,
+        "outages": 43,
+        "masked": 249,
+        "drop": 0.20312991533315222,
+        "service": "surrogate",
+        "seed": 51080,
+        "epoch": 80,
+        "epsilon": 0.024999999999999994,
+        "drift": true,
+        "shadow": 1.7145914794394443,
+        "users": 180,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8282218556851149,
+      "mixed": 1.0936678051948547,
+      "feedback": 1.0962673891335726
+    },
+    "calibration": {
+      "standard": {
+        "proxy": {
+          "samples": 1008,
+          "horizon": 30,
+          "pinball": 0.021997372816219704,
+          "coverage80": 0.8888888888888888,
+          "coverage80_strict": 0.8888888888888888,
+          "mean_abs_error": 0.06624865679553002
+        },
+        "mixed": {
+          "samples": 1008,
+          "horizon": 30,
+          "pinball": 0.023273134156182207,
+          "coverage80": 0.8978174603174603,
+          "coverage80_strict": 0.8978174603174603,
+          "mean_abs_error": 0.0709301703790808
+        },
+        "feedback": {
+          "samples": 1008,
+          "horizon": 30,
+          "pinball": 0.023316727740177803,
+          "coverage80": 0.8998015873015873,
+          "coverage80_strict": 0.8998015873015873,
+          "mean_abs_error": 0.07087597444965771
+        }
+      },
+      "stress": {
+        "proxy": {
+          "samples": 915,
+          "horizon": 30,
+          "pinball": 0.04468380989558704,
+          "coverage80": 0.8601092896174863,
+          "coverage80_strict": 0.8601092896174863,
+          "mean_abs_error": 0.1262583137093125
+        },
+        "mixed": {
+          "samples": 915,
+          "horizon": 30,
+          "pinball": 0.044132746218139306,
+          "coverage80": 0.8939890710382513,
+          "coverage80_strict": 0.8939890710382513,
+          "mean_abs_error": 0.13077667429667317
+        },
+        "feedback": {
+          "samples": 915,
+          "horizon": 30,
+          "pinball": 0.04428320009586661,
+          "coverage80": 0.8885245901639345,
+          "coverage80_strict": 0.8885245901639345,
+          "mean_abs_error": 0.13063943385207005
+        }
+      },
+      "closed": {
+        "proxy": {
+          "samples": 260,
+          "horizon": 30,
+          "pinball": 0.09092140737506059,
+          "coverage80": 0.8346153846153846,
+          "coverage80_strict": 0.8346153846153846,
+          "mean_abs_error": 0.23560689927283412
+        },
+        "mixed": {
+          "samples": 260,
+          "horizon": 30,
+          "pinball": 0.05557745787649678,
+          "coverage80": 0.8769230769230769,
+          "coverage80_strict": 0.8769230769230769,
+          "mean_abs_error": 0.16466454075992407
+        },
+        "feedback": {
+          "samples": 260,
+          "horizon": 30,
+          "pinball": 0.054290872153910666,
+          "coverage80": 0.8807692307692307,
+          "coverage80_strict": 0.8807692307692307,
+          "mean_abs_error": 0.1606138257177644
+        }
+      }
+    },
+    "score": 0.050272205477759055
+  },
+  {
+    "epoch": 81,
+    "data": [
+      {
+        "intervals": 1366,
+        "empty": 911,
+        "outages": 63,
+        "masked": 262,
+        "drop": 0.2831179889416078,
+        "service": "surrogate",
+        "seed": 51081,
+        "epoch": 81,
+        "epsilon": 0.0234375,
+        "drift": false,
+        "shadow": 1.5560838212887025,
+        "users": 220,
+        "rate": 35.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 503,
+        "empty": 326,
+        "outages": 67,
+        "masked": 85,
+        "drop": 0.08689305173333542,
+        "service": "mappo_local",
+        "seed": 52009,
+        "epoch": 81,
+        "epsilon": 0.0234375,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.8537751380354166,
+      "mixed": 1.0754655580967665,
+      "feedback": 1.07518164627254
+    }
+  },
+  {
+    "epoch": 82,
+    "data": [
+      {
+        "intervals": 1285,
+        "empty": 912,
+        "outages": 9,
+        "masked": 182,
+        "drop": 0.2226059768795576,
+        "service": "surrogate",
+        "seed": 51082,
+        "epoch": 82,
+        "epsilon": 0.021875000000000006,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 240,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8588531371206045,
+      "mixed": 1.0790475197136402,
+      "feedback": 1.0721381958574057
+    }
+  },
+  {
+    "epoch": 83,
+    "data": [
+      {
+        "intervals": 1174,
+        "empty": 1050,
+        "outages": 1,
+        "masked": 194,
+        "drop": 0.2074199456296158,
+        "service": "surrogate",
+        "seed": 51083,
+        "epoch": 83,
+        "epsilon": 0.020312499999999994,
+        "drift": false,
+        "shadow": 1.6448755178740844,
+        "users": 220,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8079722924157977,
+      "mixed": 1.0144283678382635,
+      "feedback": 1.0141134299337864
+    }
+  },
+  {
+    "epoch": 84,
+    "data": [
+      {
+        "intervals": 1062,
+        "empty": 1075,
+        "outages": 17,
+        "masked": 216,
+        "drop": 0.33696749872864984,
+        "service": "surrogate",
+        "seed": 51084,
+        "epoch": 84,
+        "epsilon": 0.01875,
+        "drift": true,
+        "shadow": 1.7841426205398023,
+        "users": 220,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7959730718284845,
+      "mixed": 1.042439240962267,
+      "feedback": 1.0355526767671108
+    }
+  },
+  {
+    "epoch": 85,
+    "data": [
+      {
+        "intervals": 1339,
+        "empty": 982,
+        "outages": 12,
+        "masked": 190,
+        "drop": 0.2553611585218029,
+        "service": "surrogate",
+        "seed": 51085,
+        "epoch": 85,
+        "epsilon": 0.017187500000000005,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8055663676932454,
+      "mixed": 1.0544117745012045,
+      "feedback": 1.0520448610186577
+    }
+  },
+  {
+    "epoch": 86,
+    "data": [
+      {
+        "intervals": 1552,
+        "empty": 901,
+        "outages": 40,
+        "masked": 140,
+        "drop": 0.16010771893127618,
+        "service": "surrogate",
+        "seed": 51086,
+        "epoch": 86,
+        "epsilon": 0.015624999999999993,
+        "drift": false,
+        "shadow": 1.2387699403722365,
+        "users": 240,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7877758555114269,
+      "mixed": 1.0516052525490522,
+      "feedback": 1.044952791184187
+    }
+  },
+  {
+    "epoch": 87,
+    "data": [
+      {
+        "intervals": 1278,
+        "empty": 905,
+        "outages": 39,
+        "masked": 215,
+        "drop": 0.2288715272555729,
+        "service": "surrogate",
+        "seed": 51087,
+        "epoch": 87,
+        "epsilon": 0.014062499999999999,
+        "drift": false,
+        "shadow": 1.0013180070199241,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7674697544425726,
+      "mixed": 1.0276767536997795,
+      "feedback": 1.0253988411277533
+    }
+  },
+  {
+    "epoch": 88,
+    "data": [
+      {
+        "intervals": 1148,
+        "empty": 899,
+        "outages": 10,
+        "masked": 200,
+        "drop": 0.4786049193289675,
+        "service": "surrogate",
+        "seed": 51088,
+        "epoch": 88,
+        "epsilon": 0.012500000000000006,
+        "drift": true,
+        "shadow": 1.0,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7964541036635637,
+      "mixed": 0.9998493622988462,
+      "feedback": 1.0042066313326359
+    }
+  },
+  {
+    "epoch": 89,
+    "data": [
+      {
+        "intervals": 1158,
+        "empty": 1030,
+        "outages": 7,
+        "masked": 260,
+        "drop": 0.2006009388364935,
+        "service": "surrogate",
+        "seed": 51089,
+        "epoch": 89,
+        "epsilon": 0.010937499999999994,
+        "drift": false,
+        "shadow": 1.4768153802386577,
+        "users": 200,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7884405385702848,
+      "mixed": 1.0377590376883745,
+      "feedback": 1.0324659384787083
+    }
+  },
+  {
+    "epoch": 90,
+    "data": [
+      {
+        "intervals": 1232,
+        "empty": 1014,
+        "outages": 50,
+        "masked": 219,
+        "drop": 0.3195391769596287,
+        "service": "surrogate",
+        "seed": 51090,
+        "epoch": 90,
+        "epsilon": 0.009375,
+        "drift": false,
+        "shadow": 1.345061253454006,
+        "users": 240,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8975369986146688,
+      "mixed": 1.1310984250158072,
+      "feedback": 1.1315179243683815
+    }
+  },
+  {
+    "epoch": 91,
+    "data": [
+      {
+        "intervals": 1296,
+        "empty": 1088,
+        "outages": 0,
+        "masked": 159,
+        "drop": 0.1252376164982817,
+        "service": "surrogate",
+        "seed": 51091,
+        "epoch": 91,
+        "epsilon": 0.007812500000000005,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 26.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 393,
+        "empty": 439,
+        "outages": 32,
+        "masked": 375,
+        "drop": 0.24056112679279384,
+        "service": "mappo_local",
+        "seed": 52010,
+        "epoch": 91,
+        "epsilon": 0.007812500000000005,
+        "drift": true,
+        "shadow": 1.5,
+        "users": 220,
+        "rate": 32.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.7881266186013818,
+      "mixed": 1.1076195742934942,
+      "feedback": 1.0966241527348757
+    }
+  },
+  {
+    "epoch": 92,
+    "data": [
+      {
+        "intervals": 1322,
+        "empty": 945,
+        "outages": 45,
+        "masked": 214,
+        "drop": 0.4025166420655216,
+        "service": "surrogate",
+        "seed": 51092,
+        "epoch": 92,
+        "epsilon": 0.006249999999999994,
+        "drift": true,
+        "shadow": 1.7321589121781427,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.81513287499547,
+      "mixed": 1.1217286624014378,
+      "feedback": 1.1163635849952698
+    }
+  },
+  {
+    "epoch": 93,
+    "data": [
+      {
+        "intervals": 1230,
+        "empty": 1025,
+        "outages": 6,
+        "masked": 211,
+        "drop": 0.1932602974987441,
+        "service": "surrogate",
+        "seed": 51093,
+        "epoch": 93,
+        "epsilon": 0.0046875,
+        "drift": false,
+        "shadow": 1.3250790768639196,
+        "users": 220,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8068107170984149,
+      "mixed": 1.1070929560810328,
+      "feedback": 1.1045516710728407
+    }
+  },
+  {
+    "epoch": 94,
+    "data": [
+      {
+        "intervals": 1093,
+        "empty": 1257,
+        "outages": 91,
+        "masked": 187,
+        "drop": 0.285085738407322,
+        "service": "surrogate",
+        "seed": 51094,
+        "epoch": 94,
+        "epsilon": 0.0031250000000000054,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 240,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8298609275370836,
+      "mixed": 1.1320348754525185,
+      "feedback": 1.1333912555128336
+    }
+  },
+  {
+    "epoch": 95,
+    "data": [
+      {
+        "intervals": 1316,
+        "empty": 965,
+        "outages": 43,
+        "masked": 219,
+        "drop": 0.22649986271542602,
+        "service": "surrogate",
+        "seed": 51095,
+        "epoch": 95,
+        "epsilon": 0.0015624999999999944,
+        "drift": false,
+        "shadow": 1.475227017430854,
+        "users": 220,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8023714376613498,
+      "mixed": 1.0359850712120533,
+      "feedback": 1.0295816902071238
+    }
+  },
+  {
+    "epoch": 96,
+    "data": [
+      {
+        "intervals": 1154,
+        "empty": 1011,
+        "outages": 32,
+        "masked": 299,
+        "drop": 0.43149258568073,
+        "service": "surrogate",
+        "seed": 51096,
+        "epoch": 96,
+        "epsilon": 0.0,
+        "drift": true,
+        "shadow": 1.206961429502591,
+        "users": 240,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7835382763296366,
+      "mixed": 1.0515788868069649,
+      "feedback": 1.0445349346846342
+    }
+  },
+  {
+    "epoch": 97,
+    "data": [
+      {
+        "intervals": 1136,
+        "empty": 1018,
+        "outages": 8,
+        "masked": 204,
+        "drop": 0.21523869287008204,
+        "service": "surrogate",
+        "seed": 51097,
+        "epoch": 97,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7897729156538844,
+      "mixed": 1.0671783611178398,
+      "feedback": 1.0673748850822449
+    }
+  },
+  {
+    "epoch": 98,
+    "data": [
+      {
+        "intervals": 1265,
+        "empty": 1048,
+        "outages": 29,
+        "masked": 288,
+        "drop": 0.11010628687738991,
+        "service": "surrogate",
+        "seed": 51098,
+        "epoch": 98,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.7253108853499557,
+        "users": 220,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7952488102018833,
+      "mixed": 1.1618250291794538,
+      "feedback": 1.154614383354783
+    }
+  },
+  {
+    "epoch": 99,
+    "data": [
+      {
+        "intervals": 1501,
+        "empty": 801,
+        "outages": 32,
+        "masked": 330,
+        "drop": 0.24968047047210135,
+        "service": "surrogate",
+        "seed": 51099,
+        "epoch": 99,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.5244403730811373,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.797284796833992,
+      "mixed": 1.1051097605377436,
+      "feedback": 1.1076535061001778
+    }
+  },
+  {
+    "epoch": 100,
+    "data": [
+      {
+        "intervals": 1235,
+        "empty": 1196,
+        "outages": 7,
+        "masked": 238,
+        "drop": 0.2075634487415868,
+        "service": "surrogate",
+        "seed": 51100,
+        "epoch": 100,
+        "epsilon": 0.0,
+        "drift": true,
+        "shadow": 1.0,
+        "users": 180,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8073189873248339,
+      "mixed": 1.022469848394394,
+      "feedback": 1.016965862363577
+    }
+  },
+  {
+    "epoch": 101,
+    "data": [
+      {
+        "intervals": 1237,
+        "empty": 1048,
+        "outages": 12,
+        "masked": 286,
+        "drop": 0.1559781485445156,
+        "service": "surrogate",
+        "seed": 51101,
+        "epoch": 101,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.7721288396571337,
+        "users": 220,
+        "rate": 28.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 538,
+        "empty": 335,
+        "outages": 5,
+        "masked": 219,
+        "drop": 0.12032518709380641,
+        "service": "mappo_local",
+        "seed": 52011,
+        "epoch": 101,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 28.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.8204934298992157,
+      "mixed": 1.0968125127255917,
+      "feedback": 1.0883871633559465
+    }
+  },
+  {
+    "epoch": 102,
+    "data": [
+      {
+        "intervals": 1175,
+        "empty": 1209,
+        "outages": 30,
+        "masked": 188,
+        "drop": 0.2865078454215804,
+        "service": "surrogate",
+        "seed": 51102,
+        "epoch": 102,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.4914826197785518,
+        "users": 240,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7987857479602098,
+      "mixed": 1.0186695363372564,
+      "feedback": 1.0170298498123884
+    }
+  },
+  {
+    "epoch": 103,
+    "data": [
+      {
+        "intervals": 1088,
+        "empty": 1089,
+        "outages": 30,
+        "masked": 321,
+        "drop": 0.2219198995628219,
+        "service": "surrogate",
+        "seed": 51103,
+        "epoch": 103,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 180,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7497691614553332,
+      "mixed": 0.9937148094177246,
+      "feedback": 0.9865288566797972
+    }
+  },
+  {
+    "epoch": 104,
+    "data": [
+      {
+        "intervals": 947,
+        "empty": 1228,
+        "outages": 24,
+        "masked": 320,
+        "drop": 0.2424621600569764,
+        "service": "surrogate",
+        "seed": 51104,
+        "epoch": 104,
+        "epsilon": 0.0,
+        "drift": true,
+        "shadow": 1.7904008720916589,
+        "users": 180,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.869544530287385,
+      "mixed": 1.1402106303721666,
+      "feedback": 1.1289810985326767
+    }
+  },
+  {
+    "epoch": 105,
+    "data": [
+      {
+        "intervals": 1441,
+        "empty": 846,
+        "outages": 1,
+        "masked": 216,
+        "drop": 0.1244065865946666,
+        "service": "surrogate",
+        "seed": 51105,
+        "epoch": 105,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.7245970729623175,
+        "users": 240,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8161343261599541,
+      "mixed": 1.0325290374457836,
+      "feedback": 1.0272399466484785
+    }
+  },
+  {
+    "epoch": 106,
+    "data": [
+      {
+        "intervals": 1280,
+        "empty": 1080,
+        "outages": 0,
+        "masked": 145,
+        "drop": 0.22201124340633963,
+        "service": "surrogate",
+        "seed": 51106,
+        "epoch": 106,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 240,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7687318716198206,
+      "mixed": 1.016376294195652,
+      "feedback": 1.013480357825756
+    }
+  },
+  {
+    "epoch": 107,
+    "data": [
+      {
+        "intervals": 1234,
+        "empty": 996,
+        "outages": 5,
+        "masked": 164,
+        "drop": 0.07086258846481483,
+        "service": "surrogate",
+        "seed": 51107,
+        "epoch": 107,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.621257034241181,
+        "users": 180,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7579932939261198,
+      "mixed": 1.0448502209037542,
+      "feedback": 1.0410815794020891
+    }
+  },
+  {
+    "epoch": 108,
+    "data": [
+      {
+        "intervals": 1075,
+        "empty": 926,
+        "outages": 32,
+        "masked": 272,
+        "drop": 0.40522016493620694,
+        "service": "surrogate",
+        "seed": 51108,
+        "epoch": 108,
+        "epsilon": 0.0,
+        "drift": true,
+        "shadow": 1.320956372273538,
+        "users": 200,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8221953995525837,
+      "mixed": 1.0696305930614471,
+      "feedback": 1.0672952681779861
+    }
+  },
+  {
+    "epoch": 109,
+    "data": [
+      {
+        "intervals": 1175,
+        "empty": 1134,
+        "outages": 32,
+        "masked": 278,
+        "drop": 0.26295779089429866,
+        "service": "surrogate",
+        "seed": 51109,
+        "epoch": 109,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8435462526977062,
+      "mixed": 1.0848266873508692,
+      "feedback": 1.0896990150213242
+    }
+  },
+  {
+    "epoch": 110,
+    "data": [
+      {
+        "intervals": 1311,
+        "empty": 846,
+        "outages": 1,
+        "masked": 264,
+        "drop": 0.0843214776348768,
+        "service": "surrogate",
+        "seed": 51110,
+        "epoch": 110,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.1706942791580768,
+        "users": 200,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7337551107630134,
+      "mixed": 0.9797299019992352,
+      "feedback": 0.9809905346482992
+    }
+  },
+  {
+    "epoch": 111,
+    "data": [
+      {
+        "intervals": 1341,
+        "empty": 1013,
+        "outages": 15,
+        "masked": 229,
+        "drop": 0.22958742927101422,
+        "service": "surrogate",
+        "seed": 51111,
+        "epoch": 111,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.5519469608087801,
+        "users": 180,
+        "rate": 35.0,
+        "seconds": 120
+      },
+      {
+        "intervals": 423,
+        "empty": 405,
+        "outages": 39,
+        "masked": 383,
+        "drop": 0.42586286801891376,
+        "service": "mappo_local",
+        "seed": 52012,
+        "epoch": 111,
+        "epsilon": 0.0,
+        "drift": true,
+        "shadow": 1.5,
+        "users": 220,
+        "rate": 32.0,
+        "seconds": 60
+      }
+    ],
+    "loss": {
+      "proxy": 0.8035649061203003,
+      "mixed": 1.0868348386138678,
+      "feedback": 1.0859263855963945
+    }
+  },
+  {
+    "epoch": 112,
+    "data": [
+      {
+        "intervals": 1213,
+        "empty": 917,
+        "outages": 32,
+        "masked": 274,
+        "drop": 0.2562344919304217,
+        "service": "surrogate",
+        "seed": 51112,
+        "epoch": 112,
+        "epsilon": 0.0,
+        "drift": true,
+        "shadow": 1.0,
+        "users": 180,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7467182409018278,
+      "mixed": 1.0397306568920612,
+      "feedback": 1.040756057947874
+    }
+  },
+  {
+    "epoch": 113,
+    "data": [
+      {
+        "intervals": 1266,
+        "empty": 1041,
+        "outages": 4,
+        "masked": 230,
+        "drop": 0.2688026398742175,
+        "service": "surrogate",
+        "seed": 51113,
+        "epoch": 113,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.799969188982286,
+        "users": 240,
+        "rate": 28.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.748939748853445,
+      "mixed": 1.015481835231185,
+      "feedback": 1.0113819520920515
+    }
+  },
+  {
+    "epoch": 114,
+    "data": [
+      {
+        "intervals": 1305,
+        "empty": 939,
+        "outages": 2,
+        "masked": 126,
+        "drop": 0.28734747807988736,
+        "service": "surrogate",
+        "seed": 51114,
+        "epoch": 114,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.2869273907517693,
+        "users": 240,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7595994863659143,
+      "mixed": 1.0537877604365349,
+      "feedback": 1.0474025160074234
+    }
+  },
+  {
+    "epoch": 115,
+    "data": [
+      {
+        "intervals": 1078,
+        "empty": 1093,
+        "outages": 40,
+        "masked": 271,
+        "drop": 0.16371877681053798,
+        "service": "surrogate",
+        "seed": 51115,
+        "epoch": 115,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 200,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7614666242152452,
+      "mixed": 1.0374920051544905,
+      "feedback": 1.033775320276618
+    }
+  },
+  {
+    "epoch": 116,
+    "data": [
+      {
+        "intervals": 1271,
+        "empty": 991,
+        "outages": 26,
+        "masked": 254,
+        "drop": 0.22667814005580658,
+        "service": "surrogate",
+        "seed": 51116,
+        "epoch": 116,
+        "epsilon": 0.0,
+        "drift": true,
+        "shadow": 1.734583959995015,
+        "users": 220,
+        "rate": 32.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8709722636267543,
+      "mixed": 1.1442490089684725,
+      "feedback": 1.139315776526928
+    }
+  },
+  {
+    "epoch": 117,
+    "data": [
+      {
+        "intervals": 1214,
+        "empty": 1037,
+        "outages": 10,
+        "masked": 222,
+        "drop": 0.1906538792110561,
+        "service": "surrogate",
+        "seed": 51117,
+        "epoch": 117,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.0272702649871688,
+        "users": 240,
+        "rate": 22.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7977874996140599,
+      "mixed": 1.0302049443125725,
+      "feedback": 1.011780271306634
+    }
+  },
+  {
+    "epoch": 118,
+    "data": [
+      {
+        "intervals": 1128,
+        "empty": 944,
+        "outages": 12,
+        "masked": 195,
+        "drop": 0.32013490213565676,
+        "service": "surrogate",
+        "seed": 51118,
+        "epoch": 118,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.0,
+        "users": 220,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7921059709042311,
+      "mixed": 1.0822460167109966,
+      "feedback": 1.0730483643710613
+    }
+  },
+  {
+    "epoch": 119,
+    "data": [
+      {
+        "intervals": 1201,
+        "empty": 1043,
+        "outages": 14,
+        "masked": 301,
+        "drop": 0.26866384571047486,
+        "service": "surrogate",
+        "seed": 51119,
+        "epoch": 119,
+        "epsilon": 0.0,
+        "drift": false,
+        "shadow": 1.063482354866901,
+        "users": 200,
+        "rate": 35.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.7565388651564717,
+      "mixed": 1.0713777430355549,
+      "feedback": 1.0662121698260307
+    }
+  },
+  {
+    "epoch": 120,
+    "data": [
+      {
+        "intervals": 1250,
+        "empty": 983,
+        "outages": 10,
+        "masked": 228,
+        "drop": 0.3705431496576378,
+        "service": "surrogate",
+        "seed": 51120,
+        "epoch": 120,
+        "epsilon": 0.0,
+        "drift": true,
+        "shadow": 1.4031292846904027,
+        "users": 220,
+        "rate": 26.0,
+        "seconds": 120
+      }
+    ],
+    "loss": {
+      "proxy": 0.8627117685973644,
+      "mixed": 1.1133628394454718,
+      "feedback": 1.1001401469111443
+    },
+    "calibration": {
+      "standard": {
+        "proxy": {
+          "samples": 1008,
+          "horizon": 30,
+          "pinball": 0.022461321974493933,
+          "coverage80": 0.875,
+          "coverage80_strict": 0.875,
+          "mean_abs_error": 0.0637099939277153
+        },
+        "mixed": {
+          "samples": 1008,
+          "horizon": 30,
+          "pinball": 0.02278816429574612,
+          "coverage80": 0.8660714285714286,
+          "coverage80_strict": 0.8660714285714286,
+          "mean_abs_error": 0.06517154376888777
+        },
+        "feedback": {
+          "samples": 1008,
+          "horizon": 30,
+          "pinball": 0.022714515090228673,
+          "coverage80": 0.8660714285714286,
+          "coverage80_strict": 0.8660714285714286,
+          "mean_abs_error": 0.06500090083825216
+        }
+      },
+      "stress": {
+        "proxy": {
+          "samples": 915,
+          "horizon": 30,
+          "pinball": 0.04267211941935884,
+          "coverage80": 0.8524590163934426,
+          "coverage80_strict": 0.8524590163934426,
+          "mean_abs_error": 0.11723572918835494
+        },
+        "mixed": {
+          "samples": 915,
+          "horizon": 30,
+          "pinball": 0.04373081394999319,
+          "coverage80": 0.8568306010928962,
+          "coverage80_strict": 0.8568306010928962,
+          "mean_abs_error": 0.12356967710041586
+        },
+        "feedback": {
+          "samples": 915,
+          "horizon": 30,
+          "pinball": 0.044887893293321275,
+          "coverage80": 0.8557377049180328,
+          "coverage80_strict": 0.8557377049180328,
+          "mean_abs_error": 0.1268671432443097
+        }
+      },
+      "closed": {
+        "proxy": {
+          "samples": 260,
+          "horizon": 30,
+          "pinball": 0.08974988490016596,
+          "coverage80": 0.8192307692307692,
+          "coverage80_strict": 0.8192307692307692,
+          "mean_abs_error": 0.2278286482440462
+        },
+        "mixed": {
+          "samples": 260,
+          "horizon": 30,
+          "pinball": 0.05055273810086619,
+          "coverage80": 0.8692307692307693,
+          "coverage80_strict": 0.8692307692307693,
+          "mean_abs_error": 0.14386895498849092
+        },
+        "feedback": {
+          "samples": 260,
+          "horizon": 30,
+          "pinball": 0.05061711091384527,
+          "coverage80": 0.8653846153846154,
+          "coverage80_strict": 0.8653846153846154,
+          "mean_abs_error": 0.14679234796275067
+        }
+      }
+    },
+    "score": 0.048424524654408066
+  }
+]

@@ -1,0 +1,3455 @@
+{
+  "stage": "screen",
+  "protocol": {
+    "base_sha256": "a204f1a2a037320089bf9dfee20bb987229ca24fbbd61c4d8f033720be073f0f",
+    "scheduler_sha256": "a725f6c1bd584a00250ff5795206cd7c48327cabf6937e3a100b621b840edad2",
+    "head_sha256": "e5fc11c0737341765cca0175bcb8fb469c67ff6722702a6fba98c0650585d2bb",
+    "code_sha256": "c9ce23217ff97afcd35ea9adbad8e8e3d0ee03f79c6fbd27008887de3ec50fb8",
+    "gamma": 0.85,
+    "smoke": false,
+    "torch": "2.15.0",
+    "tail": 0.2,
+    "barrier": "adaptive",
+    "twin": "mean"
+  },
+  "seeds": [
+    54001,
+    54002,
+    54003
+  ],
+  "durations": {
+    "standard": 600,
+    "stress": 600,
+    "closed": 120
+  },
+  "controls": {
+    "B": [
+      "pilot",
+      "B",
+      0.0
+    ],
+    "D": [
+      "pilot",
+      "D",
+      2.8
+    ],
+    "F": [
+      "pilot",
+      "F",
+      1.0
+    ],
+    "G": [
+      "pilot",
+      "G",
+      2.8
+    ]
+  },
+  "hashes": {
+    "pilot": "e5fc11c0737341765cca0175bcb8fb469c67ff6722702a6fba98c0650585d2bb"
+  },
+  "results": {
+    "B": {
+      "standard": {
+        "mean": {
+          "rt_drop_rate": 0.2130691318807081,
+          "rt_drop_cell_p95": 0.2455558256278937,
+          "rt_drop_cell_cvar05": 0.44841490472797546,
+          "rt_drop_step_cvar10": 0.30526943859903516,
+          "effective_tput_mbps": 18.624408103071953,
+          "total_handovers": 2594.0,
+          "outage_rate": 0.0002469135802469136,
+          "ping_pong_rate": 0.10359743568999334,
+          "load_variance": 0.9987081116578763
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "total_handovers": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "outage_rate": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "load_variance": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "triggers": 39360,
+        "raw_change": 0.0,
+        "match_change": 0.0,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 2628.0,
+              "ping_pong_rate": 0.09855403348554033,
+              "outage_rate": 0.00016203703703703703,
+              "total_outage_cell_steps": 14.0,
+              "rt_drop_rate": 0.18314989391228456,
+              "rt_drop_cell_p95": 0.3164275612331147,
+              "rt_drop_cell_cvar05": 0.4376223909321803,
+              "rt_drop_step_cvar10": 0.2603094786564125,
+              "rt_delivered_delay_ms": 28.33074209031172,
+              "effective_tput_mbps": 17.83829560087315,
+              "load_variance": 1.1603409938608522,
+              "jain_fairness": 0.571106967830229,
+              "mean_sat_rho": 1.1989497577997252,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2610.0,
+              "post_warmup_ping_pong_rate": 0.09923371647509578,
+              "post_warmup_outage_rate": 0.0001647834274952919,
+              "post_warmup_rt_drop_rate": 0.18299428678338636,
+              "post_warmup_rt_drop_cell_p95": 0.3158422766152922,
+              "post_warmup_rt_drop_cell_cvar05": 0.4374704786538056,
+              "post_warmup_rt_delivered_delay_ms": 28.323868842987455,
+              "post_warmup_effective_tput_mbps": 17.827689554965772,
+              "post_warmup_load_variance": 1.1702190916199684,
+              "post_warmup_jain_fairness": 0.5690626010951735
+            },
+            "triggers": 12550,
+            "changed_raw": 0,
+            "changed_match": 0,
+            "assignment_sha256": "cc00ab6f9a37444d8ec2c74e61ccced91cffb03defcbc110b517f1ec33f1d63c",
+            "calibration": {
+              "samples": 6424,
+              "horizon": 30,
+              "pinball": 0.030461478232371293,
+              "coverage80": 0.8915006226650062,
+              "coverage80_strict": 0.8915006226650062,
+              "mean_abs_error": 0.08761553547893913
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 2572.0,
+              "ping_pong_rate": 0.09992223950233281,
+              "outage_rate": 0.00030092592592592595,
+              "total_outage_cell_steps": 26.0,
+              "rt_drop_rate": 0.2544260945668798,
+              "rt_drop_cell_p95": 0.2601468828670438,
+              "rt_drop_cell_cvar05": 0.5052854313031138,
+              "rt_drop_step_cvar10": 0.36212665612666045,
+              "rt_delivered_delay_ms": 22.174479363898765,
+              "effective_tput_mbps": 18.628427083152566,
+              "load_variance": 0.9316850992034995,
+              "jain_fairness": 0.609313447091359,
+              "mean_sat_rho": 1.1716509389058194,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2550.0,
+              "post_warmup_ping_pong_rate": 0.1007843137254902,
+              "post_warmup_outage_rate": 0.00030602636534839925,
+              "post_warmup_rt_drop_rate": 0.25408478953038266,
+              "post_warmup_rt_drop_cell_p95": 0.2599177907068632,
+              "post_warmup_rt_drop_cell_cvar05": 0.5052158082364998,
+              "post_warmup_rt_delivered_delay_ms": 22.185552100611595,
+              "post_warmup_effective_tput_mbps": 18.620455063950793,
+              "post_warmup_load_variance": 0.942547637351324,
+              "post_warmup_jain_fairness": 0.6061197269121353
+            },
+            "triggers": 13297,
+            "changed_raw": 0,
+            "changed_match": 0,
+            "assignment_sha256": "29eed6ae258b7ea4c3747d1d036416616ef30d475ed7b5379a6904de64af80e4",
+            "calibration": {
+              "samples": 6131,
+              "horizon": 30,
+              "pinball": 0.015333712422556486,
+              "coverage80": 0.9350839993475779,
+              "coverage80_strict": 0.9350839993475779,
+              "mean_abs_error": 0.04672682698433231
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 2582.0,
+              "ping_pong_rate": 0.1123160340821069,
+              "outage_rate": 0.0002777777777777778,
+              "total_outage_cell_steps": 24.0,
+              "rt_drop_rate": 0.20163140716296005,
+              "rt_drop_cell_p95": 0.16009303278352247,
+              "rt_drop_cell_cvar05": 0.4023368919486323,
+              "rt_drop_step_cvar10": 0.29337218101403256,
+              "rt_delivered_delay_ms": 23.918911138857933,
+              "effective_tput_mbps": 19.406501625190153,
+              "load_variance": 0.9040982419092773,
+              "jain_fairness": 0.6299588677237679,
+              "mean_sat_rho": 1.2164947219372955,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2549.0,
+              "post_warmup_ping_pong_rate": 0.10749313456257356,
+              "post_warmup_outage_rate": 0.0002236346516007533,
+              "post_warmup_rt_drop_rate": 0.20156702494844228,
+              "post_warmup_rt_drop_cell_p95": 0.15965290785885464,
+              "post_warmup_rt_drop_cell_cvar05": 0.40234273069124893,
+              "post_warmup_rt_delivered_delay_ms": 23.887034120857653,
+              "post_warmup_effective_tput_mbps": 19.433153993399618,
+              "post_warmup_load_variance": 0.9046476862861794,
+              "post_warmup_jain_fairness": 0.6303160832004109
+            },
+            "triggers": 13513,
+            "changed_raw": 0,
+            "changed_match": 0,
+            "assignment_sha256": "52be4b2a52b8259f8e1513de1fc65d317be5665974e7005d8ee0eca151a3de58",
+            "calibration": {
+              "samples": 6827,
+              "horizon": 30,
+              "pinball": 0.01975086974952429,
+              "coverage80": 0.9030320785117915,
+              "coverage80_strict": 0.9030320785117915,
+              "mean_abs_error": 0.05661643872338759
+            }
+          }
+        ]
+      },
+      "stress": {
+        "mean": {
+          "rt_drop_rate": 0.27425147384460086,
+          "rt_drop_cell_p95": 0.3954403491396507,
+          "rt_drop_cell_cvar05": 0.535099475886409,
+          "rt_drop_step_cvar10": 0.39142441262065364,
+          "effective_tput_mbps": 18.17387099035455,
+          "total_handovers": 3058.3333333333335,
+          "outage_rate": 0.00046682098765432096,
+          "ping_pong_rate": 0.0986439231188605,
+          "load_variance": 2.695479465775707
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "total_handovers": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "outage_rate": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "load_variance": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "triggers": 41135,
+        "raw_change": 0.0,
+        "match_change": 0.0,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 3136.0,
+              "ping_pong_rate": 0.08928571428571429,
+              "outage_rate": 0.0004166666666666667,
+              "total_outage_cell_steps": 36.0,
+              "rt_drop_rate": 0.27166251407943376,
+              "rt_drop_cell_p95": 0.48690106875201905,
+              "rt_drop_cell_cvar05": 0.5267256105593419,
+              "rt_drop_step_cvar10": 0.37616037450244905,
+              "rt_delivered_delay_ms": 30.08681571401093,
+              "effective_tput_mbps": 17.51642985709225,
+              "load_variance": 2.778349686790653,
+              "jain_fairness": 0.575147548955024,
+              "mean_sat_rho": 1.836921280984845,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 3118.0,
+              "post_warmup_ping_pong_rate": 0.08980115458627325,
+              "post_warmup_outage_rate": 0.000423728813559322,
+              "post_warmup_rt_drop_rate": 0.2726815333260888,
+              "post_warmup_rt_drop_cell_p95": 0.4878128895659225,
+              "post_warmup_rt_drop_cell_cvar05": 0.5276594177292958,
+              "post_warmup_rt_delivered_delay_ms": 30.121935398428914,
+              "post_warmup_effective_tput_mbps": 17.4961592078238,
+              "post_warmup_load_variance": 2.8070577295506487,
+              "post_warmup_jain_fairness": 0.5729003597923552
+            },
+            "triggers": 13041,
+            "changed_raw": 0,
+            "changed_match": 0,
+            "assignment_sha256": "d61fa40218746dd02bde837d4f950b3af868536548c01b8407ed4d0dbdcaca18",
+            "calibration": {
+              "samples": 6665,
+              "horizon": 30,
+              "pinball": 0.03748877209627807,
+              "coverage80": 0.8675168792198049,
+              "coverage80_strict": 0.8675168792198049,
+              "mean_abs_error": 0.10568025622925724
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 3033.0,
+              "ping_pong_rate": 0.10451697988789976,
+              "outage_rate": 0.00037037037037037035,
+              "total_outage_cell_steps": 32.0,
+              "rt_drop_rate": 0.2616029102117962,
+              "rt_drop_cell_p95": 0.34064398618482744,
+              "rt_drop_cell_cvar05": 0.5343076215160178,
+              "rt_drop_step_cvar10": 0.3583390979518485,
+              "rt_delivered_delay_ms": 26.08119183151162,
+              "effective_tput_mbps": 18.235110699375376,
+              "load_variance": 2.4685791912290926,
+              "jain_fairness": 0.6126667634366897,
+              "mean_sat_rho": 1.819928656944496,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 3009.0,
+              "post_warmup_ping_pong_rate": 0.10535061482220007,
+              "post_warmup_outage_rate": 0.0003766478342749529,
+              "post_warmup_rt_drop_rate": 0.262316324629568,
+              "post_warmup_rt_drop_cell_p95": 0.3410740603412879,
+              "post_warmup_rt_drop_cell_cvar05": 0.5346974494497538,
+              "post_warmup_rt_delivered_delay_ms": 26.130144214664554,
+              "post_warmup_effective_tput_mbps": 18.216205409433822,
+              "post_warmup_load_variance": 2.497844093228659,
+              "post_warmup_jain_fairness": 0.6099560768373493
+            },
+            "triggers": 13994,
+            "changed_raw": 0,
+            "changed_match": 0,
+            "assignment_sha256": "7285b46a462074dcde94be79f2aa7d29549e490211532e7bf728502462d7b00b",
+            "calibration": {
+              "samples": 6781,
+              "horizon": 30,
+              "pinball": 0.029202021535668737,
+              "coverage80": 0.9007521014599617,
+              "coverage80_strict": 0.9007521014599617,
+              "mean_abs_error": 0.08586876089750245
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 3006.0,
+              "ping_pong_rate": 0.1021290751829674,
+              "outage_rate": 0.0006134259259259259,
+              "total_outage_cell_steps": 53.0,
+              "rt_drop_rate": 0.28948899724257254,
+              "rt_drop_cell_p95": 0.3587759924821056,
+              "rt_drop_cell_cvar05": 0.5442651955838673,
+              "rt_drop_step_cvar10": 0.4397737654076635,
+              "rt_delivered_delay_ms": 26.747172722900267,
+              "effective_tput_mbps": 18.77007241459603,
+              "load_variance": 2.839509519307376,
+              "jain_fairness": 0.6305703958408242,
+              "mean_sat_rho": 1.9120587438219487,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2982.0,
+              "post_warmup_ping_pong_rate": 0.09959758551307847,
+              "post_warmup_outage_rate": 0.0004354990583804143,
+              "post_warmup_rt_drop_rate": 0.2900604280034515,
+              "post_warmup_rt_drop_cell_p95": 0.3593402757885843,
+              "post_warmup_rt_drop_cell_cvar05": 0.545156522830126,
+              "post_warmup_rt_delivered_delay_ms": 26.727353695237227,
+              "post_warmup_effective_tput_mbps": 18.788652282443042,
+              "post_warmup_load_variance": 2.8643599591783224,
+              "post_warmup_jain_fairness": 0.6305758887773826
+            },
+            "triggers": 14100,
+            "changed_raw": 0,
+            "changed_match": 0,
+            "assignment_sha256": "bf38cb42b89f9c7cd83d43e1bcf28e440ff48fb1b6331e41db71f3d008332590",
+            "calibration": {
+              "samples": 7328,
+              "horizon": 30,
+              "pinball": 0.030372063131316605,
+              "coverage80": 0.8707696506550219,
+              "coverage80_strict": 0.8707696506550219,
+              "mean_abs_error": 0.08513201808490085
+            }
+          }
+        ]
+      },
+      "closed": {
+        "mean": {
+          "rt_drop_rate": 0.18248485762631125,
+          "rt_drop_cell_p95": 0.24959638533504447,
+          "rt_drop_cell_cvar05": 0.38007226953147183,
+          "rt_drop_step_cvar10": 0.2947321442798245,
+          "effective_tput_mbps": 18.235757450397013,
+          "total_handovers": 760.6666666666666,
+          "outage_rate": 0.0004050925925925926,
+          "ping_pong_rate": 0.07501952416841644,
+          "load_variance": 21.963531551940264
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "total_handovers": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "outage_rate": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "load_variance": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "triggers": 7239,
+        "raw_change": 0.0,
+        "match_change": 0.0,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 783.0,
+              "ping_pong_rate": 0.07279693486590039,
+              "outage_rate": 0.0006944444444444445,
+              "total_outage_cell_steps": 12.0,
+              "rt_drop_rate": 0.15377706099825816,
+              "rt_drop_cell_p95": 0.26213800239459006,
+              "rt_drop_cell_cvar05": 0.3473117677140799,
+              "rt_drop_step_cvar10": 0.2505363117015356,
+              "rt_delivered_delay_ms": 21.241596594509417,
+              "effective_tput_mbps": 16.935061082751016,
+              "load_variance": 25.908128423505556,
+              "jain_fairness": 0.4333343502755982,
+              "mean_sat_rho": 4.197508817144493,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 766.0,
+              "post_warmup_ping_pong_rate": 0.07441253263707572,
+              "post_warmup_outage_rate": 0.0006313131313131314,
+              "post_warmup_rt_drop_rate": 0.14611924557407602,
+              "post_warmup_rt_drop_cell_p95": 0.2561790679392641,
+              "post_warmup_rt_drop_cell_cvar05": 0.33872285846087224,
+              "post_warmup_rt_delivered_delay_ms": 20.82211121217781,
+              "post_warmup_effective_tput_mbps": 17.19226441857071,
+              "post_warmup_load_variance": 26.414752396135714,
+              "post_warmup_jain_fairness": 0.42097384920795533
+            },
+            "triggers": 2232,
+            "changed_raw": 0,
+            "changed_match": 0,
+            "assignment_sha256": "e948a302cb117db2a892b7a6fff6d87b6c8977ab033c33a1c94a86d0bddc8b21",
+            "calibration": {
+              "samples": 906,
+              "horizon": 30,
+              "pinball": 0.11599125914198778,
+              "coverage80": 0.8145695364238411,
+              "coverage80_strict": 0.8145695364238411,
+              "mean_abs_error": 0.2923775212064424
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 764.0,
+              "ping_pong_rate": 0.07198952879581152,
+              "outage_rate": 0.00011574074074074075,
+              "total_outage_cell_steps": 2.0,
+              "rt_drop_rate": 0.2316734432145119,
+              "rt_drop_cell_p95": 0.2856652537933986,
+              "rt_drop_cell_cvar05": 0.45066996056109115,
+              "rt_drop_step_cvar10": 0.36660926046294606,
+              "rt_delivered_delay_ms": 18.79481998271963,
+              "effective_tput_mbps": 18.014373341103667,
+              "load_variance": 26.36798387391753,
+              "jain_fairness": 0.4471365317856254,
+              "mean_sat_rho": 4.169173100736426,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 742.0,
+              "post_warmup_ping_pong_rate": 0.07412398921832884,
+              "post_warmup_outage_rate": 0.00012626262626262626,
+              "post_warmup_rt_drop_rate": 0.22656044578102089,
+              "post_warmup_rt_drop_cell_p95": 0.2759786149784963,
+              "post_warmup_rt_drop_cell_cvar05": 0.4403833175709846,
+              "post_warmup_rt_delivered_delay_ms": 18.650805820819166,
+              "post_warmup_effective_tput_mbps": 18.289374318519005,
+              "post_warmup_load_variance": 25.032438459029336,
+              "post_warmup_jain_fairness": 0.4423526925778228
+            },
+            "triggers": 2425,
+            "changed_raw": 0,
+            "changed_match": 0,
+            "assignment_sha256": "db3066f5539bb83b9ac731c7ad59a5885faa5d860c8d8fe65ae7b96078f20f21",
+            "calibration": {
+              "samples": 893,
+              "horizon": 30,
+              "pinball": 0.07446800437471661,
+              "coverage80": 0.832026875699888,
+              "coverage80_strict": 0.832026875699888,
+              "mean_abs_error": 0.1880506548375012
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 735.0,
+              "ping_pong_rate": 0.08027210884353742,
+              "outage_rate": 0.0004050925925925926,
+              "total_outage_cell_steps": 7.0,
+              "rt_drop_rate": 0.16200406866616365,
+              "rt_drop_cell_p95": 0.20098589981714476,
+              "rt_drop_cell_cvar05": 0.34223508031924454,
+              "rt_drop_step_cvar10": 0.2670508606749919,
+              "rt_delivered_delay_ms": 17.500825399629086,
+              "effective_tput_mbps": 19.757837927336354,
+              "load_variance": 13.614482358397712,
+              "jain_fairness": 0.5010435447103408,
+              "mean_sat_rho": 3.518012151741333,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 703.0,
+              "post_warmup_ping_pong_rate": 0.06827880512091039,
+              "post_warmup_outage_rate": 0.00012626262626262626,
+              "post_warmup_rt_drop_rate": 0.15852986339488354,
+              "post_warmup_rt_drop_cell_p95": 0.20432664446266444,
+              "post_warmup_rt_drop_cell_cvar05": 0.33818967426949936,
+              "post_warmup_rt_delivered_delay_ms": 17.2881511583789,
+              "post_warmup_effective_tput_mbps": 19.939430438010753,
+              "post_warmup_load_variance": 13.652601976148617,
+              "post_warmup_jain_fairness": 0.5036092848316287
+            },
+            "triggers": 2582,
+            "changed_raw": 0,
+            "changed_match": 0,
+            "assignment_sha256": "719ae74e2341706c6433100032e0639dd76e97583217fcc2e9a65dc8d8b0cc72",
+            "calibration": {
+              "samples": 1020,
+              "horizon": 30,
+              "pinball": 0.06308487661063346,
+              "coverage80": 0.8862745098039215,
+              "coverage80_strict": 0.8862745098039215,
+              "mean_abs_error": 0.16332647585937643
+            }
+          }
+        ]
+      }
+    },
+    "D": {
+      "standard": {
+        "mean": {
+          "rt_drop_rate": 0.2098987605302266,
+          "rt_drop_cell_p95": 0.24026155086305745,
+          "rt_drop_cell_cvar05": 0.4437649444358751,
+          "rt_drop_step_cvar10": 0.30232373718204547,
+          "effective_tput_mbps": 18.68699502188568,
+          "total_handovers": 2568.3333333333335,
+          "outage_rate": 0.0003587962962962963,
+          "ping_pong_rate": 0.11093360923648717,
+          "load_variance": 1.0024668333561682
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": -0.003170371350481538,
+            "ci95": [
+              -0.009973705545545431,
+              0.0036329628445823546
+            ],
+            "per_seed": [
+              -0.006290572294912644,
+              -0.0020561353266898563,
+              -0.001164406429842113
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": -0.0052942747648362,
+            "ci95": [
+              -0.030452430907989766,
+              0.019863881378317367
+            ],
+            "per_seed": [
+              -0.01606740546370483,
+              -0.0038474323892663254,
+              0.004032013558462555
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": -0.0046499602921003524,
+            "ci95": [
+              -0.007709196067740167,
+              -0.001590724516460538
+            ],
+            "per_seed": [
+              -0.005904039265804906,
+              -0.0034423377296030067,
+              -0.004603503880893145
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": -0.0029457014169897433,
+            "ci95": [
+              -0.007391000211281035,
+              0.0014995973773015486
+            ],
+            "per_seed": [
+              -0.004750311240782568,
+              -0.0029150347425865863,
+              -0.001171758267600076
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": 0.0625869188137204,
+            "ci95": [
+              0.009130492597975451,
+              0.11604334502946535
+            ],
+            "per_seed": [
+              0.08336132389621653,
+              0.04039335978973568,
+              0.06400607275520898
+            ]
+          },
+          "total_handovers": {
+            "mean": -25.666666666666668,
+            "ci95": [
+              -158.75556654436215,
+              107.42223321102882
+            ],
+            "per_seed": [
+              -87.0,
+              -2.0,
+              12.0
+            ]
+          },
+          "outage_rate": {
+            "mean": 0.00011188271604938271,
+            "ci95": [
+              1.09104367075409e-05,
+              0.00021285499539122453
+            ],
+            "per_seed": [
+              0.00015046296296296297,
+              6.94444444444444e-05,
+              0.00011574074074074075
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.007336173546493828,
+            "ci95": [
+              0.0023019032929282503,
+              0.012370443800059406
+            ],
+            "per_seed": [
+              0.009671074739567895,
+              0.006303441431519327,
+              0.006034004468394263
+            ]
+          },
+          "load_variance": {
+            "mean": 0.0037587216982917595,
+            "ci95": [
+              -0.02932098768742922,
+              0.03683843108401274
+            ],
+            "per_seed": [
+              0.014707462061216203,
+              0.007634199493141369,
+              -0.011065496459482294
+            ]
+          }
+        },
+        "triggers": 39280,
+        "raw_change": 0.04154786150712831,
+        "match_change": 0.03396130346232179,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 2541.0,
+              "ping_pong_rate": 0.10822510822510822,
+              "outage_rate": 0.0003125,
+              "total_outage_cell_steps": 27.0,
+              "rt_drop_rate": 0.17685932161737192,
+              "rt_drop_cell_p95": 0.3003601557694099,
+              "rt_drop_cell_cvar05": 0.4317183516663754,
+              "rt_drop_step_cvar10": 0.25555916741562995,
+              "rt_delivered_delay_ms": 28.271065743283142,
+              "effective_tput_mbps": 17.921656924769366,
+              "load_variance": 1.1750484559220684,
+              "jain_fairness": 0.572965954500047,
+              "mean_sat_rho": 1.211497830891536,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2523.0,
+              "post_warmup_ping_pong_rate": 0.10899722552516845,
+              "post_warmup_outage_rate": 0.0003177966101694915,
+              "post_warmup_rt_drop_rate": 0.17690359346046883,
+              "post_warmup_rt_drop_cell_p95": 0.3000084978049414,
+              "post_warmup_rt_drop_cell_cvar05": 0.43150923769610394,
+              "post_warmup_rt_delivered_delay_ms": 28.26890819327003,
+              "post_warmup_effective_tput_mbps": 17.906661845558396,
+              "post_warmup_load_variance": 1.186485903504219,
+              "post_warmup_jain_fairness": 0.570419664279591
+            },
+            "triggers": 12310,
+            "changed_raw": 530,
+            "changed_match": 479,
+            "assignment_sha256": "7d1eb5fb1914a4aead144e8dc80c1d582dcdf41aaab95733511ceaa9e2d5bead",
+            "calibration": {
+              "samples": 6316,
+              "horizon": 30,
+              "pinball": 0.029048902806288256,
+              "coverage80": 0.9083280557314756,
+              "coverage80_strict": 0.9083280557314756,
+              "mean_abs_error": 0.08395201196796168
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 2570.0,
+              "ping_pong_rate": 0.10622568093385214,
+              "outage_rate": 0.00037037037037037035,
+              "total_outage_cell_steps": 32.0,
+              "rt_drop_rate": 0.25236995924018996,
+              "rt_drop_cell_p95": 0.25629945047777747,
+              "rt_drop_cell_cvar05": 0.5018430935735108,
+              "rt_drop_step_cvar10": 0.35921162138407386,
+              "rt_delivered_delay_ms": 22.148934418869725,
+              "effective_tput_mbps": 18.6688204429423,
+              "load_variance": 0.9393192986966409,
+              "jain_fairness": 0.6085872023983823,
+              "mean_sat_rho": 1.1764509050520406,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2548.0,
+              "post_warmup_ping_pong_rate": 0.10714285714285714,
+              "post_warmup_outage_rate": 0.0003766478342749529,
+              "post_warmup_rt_drop_rate": 0.25199225197031233,
+              "post_warmup_rt_drop_cell_p95": 0.25599858877224974,
+              "post_warmup_rt_drop_cell_cvar05": 0.5017053377845788,
+              "post_warmup_rt_delivered_delay_ms": 22.159537072066975,
+              "post_warmup_effective_tput_mbps": 18.661533056957296,
+              "post_warmup_load_variance": 0.9503112300562129,
+              "post_warmup_jain_fairness": 0.6053811729870747
+            },
+            "triggers": 13345,
+            "changed_raw": 483,
+            "changed_match": 388,
+            "assignment_sha256": "e59499d4d7dfaffa81f84ed8b9c13e893eadb5be9f894ceab9b14ea11c1ccb68",
+            "calibration": {
+              "samples": 6237,
+              "horizon": 30,
+              "pinball": 0.015331682188794797,
+              "coverage80": 0.9405162738496072,
+              "coverage80_strict": 0.9405162738496072,
+              "mean_abs_error": 0.046960972832054096
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 2594.0,
+              "ping_pong_rate": 0.11835003855050116,
+              "outage_rate": 0.0003935185185185185,
+              "total_outage_cell_steps": 34.0,
+              "rt_drop_rate": 0.20046700073311793,
+              "rt_drop_cell_p95": 0.16412504634198502,
+              "rt_drop_cell_cvar05": 0.39773338806773917,
+              "rt_drop_step_cvar10": 0.2922004227464325,
+              "rt_delivered_delay_ms": 23.96501302090221,
+              "effective_tput_mbps": 19.47050769794536,
+              "load_variance": 0.893032745449795,
+              "jain_fairness": 0.6343995317039011,
+              "mean_sat_rho": 1.2228288730394237,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2561.0,
+              "post_warmup_ping_pong_rate": 0.11362748926200703,
+              "post_warmup_outage_rate": 0.00034133709981167606,
+              "post_warmup_rt_drop_rate": 0.20038271929634316,
+              "post_warmup_rt_drop_cell_p95": 0.16375753755983463,
+              "post_warmup_rt_drop_cell_cvar05": 0.3976422664897618,
+              "post_warmup_rt_delivered_delay_ms": 23.93396612844132,
+              "post_warmup_effective_tput_mbps": 19.498244914845586,
+              "post_warmup_load_variance": 0.8933946390392484,
+              "post_warmup_jain_fairness": 0.634832012671733
+            },
+            "triggers": 13625,
+            "changed_raw": 619,
+            "changed_match": 467,
+            "assignment_sha256": "32d837e7f2a91881a337e8ee54d3afa377642f22566bd7b6cdc8c9e60ea3578d",
+            "calibration": {
+              "samples": 6969,
+              "horizon": 30,
+              "pinball": 0.019503222015795425,
+              "coverage80": 0.9044339216530348,
+              "coverage80_strict": 0.9044339216530348,
+              "mean_abs_error": 0.055451515613034345
+            }
+          }
+        ]
+      },
+      "stress": {
+        "mean": {
+          "rt_drop_rate": 0.2696265028054998,
+          "rt_drop_cell_p95": 0.39020783722700664,
+          "rt_drop_cell_cvar05": 0.5289648497308127,
+          "rt_drop_step_cvar10": 0.3850792107903916,
+          "effective_tput_mbps": 18.253632370076314,
+          "total_handovers": 2952.0,
+          "outage_rate": 0.00038580246913580245,
+          "ping_pong_rate": 0.09955657370361405,
+          "load_variance": 2.9782197943618005
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": -0.004624971039100996,
+            "ci95": [
+              -0.01136552611762944,
+              0.0021155840394274476
+            ],
+            "per_seed": [
+              -0.007360055847135394,
+              -0.0019337095602659504,
+              -0.004581147709901645
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": -0.0052325119126440485,
+            "ci95": [
+              -0.02972413214935214,
+              0.01925910832406404
+            ],
+            "per_seed": [
+              -0.007077592371888708,
+              0.005418885407187657,
+              -0.014038828773231093
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": -0.006134626155596308,
+            "ci95": [
+              -0.022012539049249838,
+              0.009743286738057223
+            ],
+            "per_seed": [
+              -0.013503358789888287,
+              -0.0020891226011289232,
+              -0.0028113970757717155
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": -0.006345201830262086,
+            "ci95": [
+              -0.022209213651507024,
+              0.009518809990982851
+            ],
+            "per_seed": [
+              -0.0039332465049795595,
+              -0.001516327777182247,
+              -0.01358603120862445
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": 0.07976137972176527,
+            "ci95": [
+              0.012409215109406957,
+              0.14711354433412357
+            ],
+            "per_seed": [
+              0.04895307053704556,
+              0.0903442137563566,
+              0.09998685487189363
+            ]
+          },
+          "total_handovers": {
+            "mean": -106.33333333333333,
+            "ci95": [
+              -356.20021527141375,
+              143.53354860474712
+            ],
+            "per_seed": [
+              -221.0,
+              -65.0,
+              -33.0
+            ]
+          },
+          "outage_rate": {
+            "mean": -8.101851851851853e-05,
+            "ci95": [
+              -0.0003445312291849602,
+              0.00018249419214792317
+            ],
+            "per_seed": [
+              -0.00017361111111111114,
+              3.472222222222223e-05,
+              -0.00010416666666666669
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.000912650584753566,
+            "ci95": [
+              -0.022423371320817384,
+              0.024248672490324516
+            ],
+            "per_seed": [
+              0.005053908355795153,
+              -0.009840430022670654,
+              0.007524473421136199
+            ]
+          },
+          "load_variance": {
+            "mean": 0.28274032858609344,
+            "ci95": [
+              -0.3949652079234297,
+              0.9604458650956166
+            ],
+            "per_seed": [
+              0.3452713870688924,
+              0.518859236688308,
+              -0.01590963799892009
+            ]
+          }
+        },
+        "triggers": 41681,
+        "raw_change": 0.053621554185360236,
+        "match_change": 0.04049806866437945,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 2915.0,
+              "ping_pong_rate": 0.09433962264150944,
+              "outage_rate": 0.00024305555555555555,
+              "total_outage_cell_steps": 21.0,
+              "rt_drop_rate": 0.26430245823229837,
+              "rt_drop_cell_p95": 0.47982347638013034,
+              "rt_drop_cell_cvar05": 0.5132222517694536,
+              "rt_drop_step_cvar10": 0.3722271279974695,
+              "rt_delivered_delay_ms": 30.087350867664792,
+              "effective_tput_mbps": 17.565382927629294,
+              "load_variance": 3.1236210738595456,
+              "jain_fairness": 0.5742568591196144,
+              "mean_sat_rho": 1.8245580154220529,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2897.0,
+              "post_warmup_ping_pong_rate": 0.0949257852951329,
+              "post_warmup_outage_rate": 0.00024717514124293784,
+              "post_warmup_rt_drop_rate": 0.2653797082779954,
+              "post_warmup_rt_drop_cell_p95": 0.4812624781913326,
+              "post_warmup_rt_drop_cell_cvar05": 0.5142643598969809,
+              "post_warmup_rt_delivered_delay_ms": 30.122131308592458,
+              "post_warmup_effective_tput_mbps": 17.54361361232875,
+              "post_warmup_load_variance": 3.16226032256843,
+              "post_warmup_jain_fairness": 0.5713394758329244
+            },
+            "triggers": 13363,
+            "changed_raw": 773,
+            "changed_match": 630,
+            "assignment_sha256": "ec6726ec9becebd8d8d06d90b0b79413ad8bbe39a1fd72f5d090499a4323f581",
+            "calibration": {
+              "samples": 6938,
+              "horizon": 30,
+              "pinball": 0.0383141733145395,
+              "coverage80": 0.8789276448544249,
+              "coverage80_strict": 0.8789276448544249,
+              "mean_abs_error": 0.10958443229515623
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 2968.0,
+              "ping_pong_rate": 0.09467654986522911,
+              "outage_rate": 0.0004050925925925926,
+              "total_outage_cell_steps": 35.0,
+              "rt_drop_rate": 0.25966920065153026,
+              "rt_drop_cell_p95": 0.3460628715920151,
+              "rt_drop_cell_cvar05": 0.5322184989148889,
+              "rt_drop_step_cvar10": 0.35682277017466624,
+              "rt_delivered_delay_ms": 25.892520399329936,
+              "effective_tput_mbps": 18.325454913131733,
+              "load_variance": 2.9874384279174007,
+              "jain_fairness": 0.6252808599543851,
+              "mean_sat_rho": 1.8451669179197154,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2944.0,
+              "post_warmup_ping_pong_rate": 0.09544836956521739,
+              "post_warmup_outage_rate": 0.00041195856873822977,
+              "post_warmup_rt_drop_rate": 0.26031943165823257,
+              "post_warmup_rt_drop_cell_p95": 0.346541537279749,
+              "post_warmup_rt_drop_cell_cvar05": 0.5325261648048938,
+              "post_warmup_rt_delivered_delay_ms": 25.93363792491932,
+              "post_warmup_effective_tput_mbps": 18.311693352908947,
+              "post_warmup_load_variance": 3.025848943595759,
+              "post_warmup_jain_fairness": 0.6226892013872107
+            },
+            "triggers": 14036,
+            "changed_raw": 620,
+            "changed_match": 507,
+            "assignment_sha256": "fe588b8b84ae4d326696336ab08a3d5b0b91d3503e83af2c9360cb7b4f65997b",
+            "calibration": {
+              "samples": 6901,
+              "horizon": 30,
+              "pinball": 0.030017279935884093,
+              "coverage80": 0.9116070134763078,
+              "coverage80_strict": 0.9116070134763078,
+              "mean_abs_error": 0.08913454401855464
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 2973.0,
+              "ping_pong_rate": 0.1096535486041036,
+              "outage_rate": 0.0005092592592592592,
+              "total_outage_cell_steps": 44.0,
+              "rt_drop_rate": 0.2849078495326709,
+              "rt_drop_cell_p95": 0.34473716370887453,
+              "rt_drop_cell_cvar05": 0.5414537985080956,
+              "rt_drop_step_cvar10": 0.42618773419903905,
+              "rt_delivered_delay_ms": 26.686624650965513,
+              "effective_tput_mbps": 18.870059269467923,
+              "load_variance": 2.8235998813084557,
+              "jain_fairness": 0.6422394300991084,
+              "mean_sat_rho": 1.90510909128422,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2949.0,
+              "post_warmup_ping_pong_rate": 0.10715496778569006,
+              "post_warmup_outage_rate": 0.0003295668549905838,
+              "post_warmup_rt_drop_rate": 0.28540439456328826,
+              "post_warmup_rt_drop_cell_p95": 0.3450630983362731,
+              "post_warmup_rt_drop_cell_cvar05": 0.5422997509970054,
+              "post_warmup_rt_delivered_delay_ms": 26.665902215559,
+              "post_warmup_effective_tput_mbps": 18.890333829770388,
+              "post_warmup_load_variance": 2.848180666298065,
+              "post_warmup_jain_fairness": 0.6424427032773327
+            },
+            "triggers": 14282,
+            "changed_raw": 842,
+            "changed_match": 551,
+            "assignment_sha256": "d631f774436d5646fe2c2a41086a7fb810022519aeb1386b1e56473671a8af05",
+            "calibration": {
+              "samples": 7424,
+              "horizon": 30,
+              "pinball": 0.02941206280461936,
+              "coverage80": 0.8782327586206896,
+              "coverage80_strict": 0.8782327586206896,
+              "mean_abs_error": 0.08398619350692481
+            }
+          }
+        ]
+      },
+      "closed": {
+        "mean": {
+          "rt_drop_rate": 0.18094158177535102,
+          "rt_drop_cell_p95": 0.23121405530636205,
+          "rt_drop_cell_cvar05": 0.37301221361578474,
+          "rt_drop_step_cvar10": 0.29239344638109616,
+          "effective_tput_mbps": 18.283234243076507,
+          "total_handovers": 766.3333333333334,
+          "outage_rate": 0.00042438271604938277,
+          "ping_pong_rate": 0.08055389762777275,
+          "load_variance": 19.145476081498277
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": -0.0015432758509602296,
+            "ci95": [
+              -0.006463199215964348,
+              0.003376647514043889
+            ],
+            "per_seed": [
+              -0.00036826056349342773,
+              -0.0038299085265894595,
+              -0.0004316584627978015
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": -0.01838233002868243,
+            "ci95": [
+              -0.05077802727693552,
+              0.014013367219570663
+            ],
+            "per_seed": [
+              -0.025923519635966813,
+              -0.02589961047307604,
+              -0.003323859977004434
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": -0.007060055915687165,
+            "ci95": [
+              -0.03735745328552399,
+              0.02323734145414966
+            ],
+            "per_seed": [
+              0.003254890313669323,
+              -0.020521275970605435,
+              -0.003913782090125384
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": -0.002338697898728389,
+            "ci95": [
+              -0.026548070521979043,
+              0.021870674724522268
+            ],
+            "per_seed": [
+              0.007388978011495406,
+              -0.002302979991886056,
+              -0.012102091715794516
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": 0.04747679267949323,
+            "ci95": [
+              -0.5726147614778653,
+              0.6675683468368517
+            ],
+            "per_seed": [
+              0.33058436204429853,
+              -0.14095922001480332,
+              -0.04719476399101552
+            ]
+          },
+          "total_handovers": {
+            "mean": 5.666666666666667,
+            "ci95": [
+              -53.96988687659667,
+              65.30322020993
+            ],
+            "per_seed": [
+              0.0,
+              32.0,
+              -15.0
+            ]
+          },
+          "outage_rate": {
+            "mean": 1.9290123456790116e-05,
+            "ci95": [
+              -0.00041989772765394596,
+              0.00045847797456752623
+            ],
+            "per_seed": [
+              -0.00017361111111111114,
+              0.0001736111111111111,
+              5.78703703703704e-05
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.005534373459356308,
+            "ci95": [
+              0.00012843751368319875,
+              0.010940309405029417
+            ],
+            "per_seed": [
+              0.006385696040868458,
+              0.007156199847404551,
+              0.0030612244897959134
+            ]
+          },
+          "load_variance": {
+            "mean": -2.8180554704419873,
+            "ci95": [
+              -11.15082632039776,
+              5.514715379513786
+            ],
+            "per_seed": [
+              -5.567075498992256,
+              -3.806617639694828,
+              0.9195267273611218
+            ]
+          }
+        },
+        "triggers": 7353,
+        "raw_change": 0.04895960832313342,
+        "match_change": 0.03046375628994968,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 783.0,
+              "ping_pong_rate": 0.07918263090676884,
+              "outage_rate": 0.0005208333333333333,
+              "total_outage_cell_steps": 9.0,
+              "rt_drop_rate": 0.15340880043476474,
+              "rt_drop_cell_p95": 0.23621448275862325,
+              "rt_drop_cell_cvar05": 0.3505666580277492,
+              "rt_drop_step_cvar10": 0.257925289713031,
+              "rt_delivered_delay_ms": 21.448290247767797,
+              "effective_tput_mbps": 17.265645444795314,
+              "load_variance": 20.3410529245133,
+              "jain_fairness": 0.4698322782392375,
+              "mean_sat_rho": 4.103273305287925,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 766.0,
+              "post_warmup_ping_pong_rate": 0.08093994778067885,
+              "post_warmup_outage_rate": 0.00044191919191919195,
+              "post_warmup_rt_drop_rate": 0.14651727769989326,
+              "post_warmup_rt_drop_cell_p95": 0.21848912572184123,
+              "post_warmup_rt_drop_cell_cvar05": 0.34619642646322174,
+              "post_warmup_rt_delivered_delay_ms": 21.071728397679514,
+              "post_warmup_effective_tput_mbps": 17.555103451690606,
+              "post_warmup_load_variance": 20.474177638713353,
+              "post_warmup_jain_fairness": 0.45811346372624573
+            },
+            "triggers": 2327,
+            "changed_raw": 121,
+            "changed_match": 80,
+            "assignment_sha256": "4da5c55b0c7d8c55e2778c3fc566d3a52fb43e95d80a0a4fc60f1d8ae5a0bdea",
+            "calibration": {
+              "samples": 934,
+              "horizon": 30,
+              "pinball": 0.09758033923435219,
+              "coverage80": 0.8436830835117773,
+              "coverage80_strict": 0.8436830835117773,
+              "mean_abs_error": 0.25127264154677537
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 796.0,
+              "ping_pong_rate": 0.07914572864321608,
+              "outage_rate": 0.00028935185185185184,
+              "total_outage_cell_steps": 5.0,
+              "rt_drop_rate": 0.22784353468792243,
+              "rt_drop_cell_p95": 0.25976564332032254,
+              "rt_drop_cell_cvar05": 0.4301486845904857,
+              "rt_drop_step_cvar10": 0.36430628047106,
+              "rt_delivered_delay_ms": 18.9988606394444,
+              "effective_tput_mbps": 17.873414121088864,
+              "load_variance": 22.561366234222703,
+              "jain_fairness": 0.4650444816105581,
+              "mean_sat_rho": 4.176462496540185,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 774.0,
+              "post_warmup_ping_pong_rate": 0.08139534883720931,
+              "post_warmup_outage_rate": 0.0003156565656565657,
+              "post_warmup_rt_drop_rate": 0.22238050928013936,
+              "post_warmup_rt_drop_cell_p95": 0.2406893018319147,
+              "post_warmup_rt_drop_cell_cvar05": 0.4192194774885917,
+              "post_warmup_rt_delivered_delay_ms": 18.87270616437103,
+              "post_warmup_effective_tput_mbps": 18.135600623957405,
+              "post_warmup_load_variance": 20.87976467027134,
+              "post_warmup_jain_fairness": 0.4618886378413858
+            },
+            "triggers": 2453,
+            "changed_raw": 106,
+            "changed_match": 66,
+            "assignment_sha256": "0d4963a1a751b5b4e71ea968528be8f8488a2045bb6f45a39db6e212f8557f26",
+            "calibration": {
+              "samples": 877,
+              "horizon": 30,
+              "pinball": 0.07599785846913415,
+              "coverage80": 0.806157354618016,
+              "coverage80_strict": 0.806157354618016,
+              "mean_abs_error": 0.19127593068245
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 720.0,
+              "ping_pong_rate": 0.08333333333333333,
+              "outage_rate": 0.000462962962962963,
+              "total_outage_cell_steps": 8.0,
+              "rt_drop_rate": 0.16157241020336585,
+              "rt_drop_cell_p95": 0.19766203984014033,
+              "rt_drop_cell_cvar05": 0.33832129822911916,
+              "rt_drop_step_cvar10": 0.2549487689591974,
+              "rt_delivered_delay_ms": 18.25307174705519,
+              "effective_tput_mbps": 19.71064316334534,
+              "load_variance": 14.534009085758834,
+              "jain_fairness": 0.52499379217363,
+              "mean_sat_rho": 3.690867444537064,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 689.0,
+              "post_warmup_ping_pong_rate": 0.06966618287373004,
+              "post_warmup_outage_rate": 0.0001893939393939394,
+              "post_warmup_rt_drop_rate": 0.1579718021148546,
+              "post_warmup_rt_drop_cell_p95": 0.17884205618565688,
+              "post_warmup_rt_drop_cell_cvar05": 0.3277680626840769,
+              "post_warmup_rt_delivered_delay_ms": 18.104247517770933,
+              "post_warmup_effective_tput_mbps": 19.894050428999375,
+              "post_warmup_load_variance": 14.59454100903551,
+              "post_warmup_jain_fairness": 0.530394964514226
+            },
+            "triggers": 2573,
+            "changed_raw": 133,
+            "changed_match": 78,
+            "assignment_sha256": "3ceeba1654cbf6d5a599500f35d022384fefa6d1e645edc4f88aab577eda7a34",
+            "calibration": {
+              "samples": 1040,
+              "horizon": 30,
+              "pinball": 0.06736964146353272,
+              "coverage80": 0.8740384615384615,
+              "coverage80_strict": 0.8740384615384615,
+              "mean_abs_error": 0.17179359154455603
+            }
+          }
+        ]
+      }
+    },
+    "F": {
+      "standard": {
+        "mean": {
+          "rt_drop_rate": 0.21355588385345994,
+          "rt_drop_cell_p95": 0.24705917028273353,
+          "rt_drop_cell_cvar05": 0.450503290547894,
+          "rt_drop_step_cvar10": 0.3086316615112316,
+          "effective_tput_mbps": 18.564709837501784,
+          "total_handovers": 2590.0,
+          "outage_rate": 0.00033179012345679014,
+          "ping_pong_rate": 0.10375851666926718,
+          "load_variance": 1.0342688991657607
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": 0.00048675197275182175,
+            "ci95": [
+              -0.0005516088200070389,
+              0.0015251127655106823
+            ],
+            "per_seed": [
+              5.164199756449439e-05,
+              0.0005233911499141763,
+              0.0008852227707767946
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": 0.0015033446548398572,
+            "ci95": [
+              -0.022086094259104082,
+              0.025092783568783795
+            ],
+            "per_seed": [
+              -0.006544735835480819,
+              -0.0009220980332012019,
+              0.011976867833201593
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": 0.002088385819918511,
+            "ci95": [
+              -0.00707790378853284,
+              0.011254675428369863
+            ],
+            "per_seed": [
+              0.0063477650146044895,
+              5.2697409057667066e-05,
+              -0.00013530496390662394
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": 0.0033622229121964184,
+            "ci95": [
+              -0.006430384899747397,
+              0.013154830724140235
+            ],
+            "per_seed": [
+              0.0032249926975070897,
+              -0.000509425240004524,
+              0.007371101279086689
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": -0.059698265570170626,
+            "ci95": [
+              -0.20556676103673674,
+              0.08617022989639547
+            ],
+            "per_seed": [
+              -0.04161153912698268,
+              -0.01214933435272414,
+              -0.12533392323080506
+            ]
+          },
+          "total_handovers": {
+            "mean": -4.0,
+            "ci95": [
+              -162.7517548190244,
+              154.7517548190244
+            ],
+            "per_seed": [
+              -76.0,
+              46.0,
+              18.0
+            ]
+          },
+          "outage_rate": {
+            "mean": 8.487654320987654e-05,
+            "ci95": [
+              -0.00010656100281237206,
+              0.00027631408923212516
+            ],
+            "per_seed": [
+              4.6296296296296314e-05,
+              3.4722222222222175e-05,
+              0.0001736111111111111
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.00016108097927383194,
+            "ci95": [
+              -0.017157204073580602,
+              0.01747936603212827
+            ],
+            "per_seed": [
+              0.007637189084992585,
+              -0.0009917582189103435,
+              -0.006162187928260746
+            ]
+          },
+          "load_variance": {
+            "mean": 0.035560787507884196,
+            "ci95": [
+              0.017865994144821425,
+              0.053255580870946964
+            ],
+            "per_seed": [
+              0.029067732360813725,
+              0.03443479710751085,
+              0.04317983305532802
+            ]
+          }
+        },
+        "triggers": 39490,
+        "raw_change": 0.013876930868574323,
+        "match_change": 0.007748797163838947,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 2552.0,
+              "ping_pong_rate": 0.10619122257053291,
+              "outage_rate": 0.00020833333333333335,
+              "total_outage_cell_steps": 18.0,
+              "rt_drop_rate": 0.18320153590984906,
+              "rt_drop_cell_p95": 0.3098828253976339,
+              "rt_drop_cell_cvar05": 0.4439701559467848,
+              "rt_drop_step_cvar10": 0.2635344713539196,
+              "rt_delivered_delay_ms": 28.32884905169606,
+              "effective_tput_mbps": 17.796684061746166,
+              "load_variance": 1.189408726221666,
+              "jain_fairness": 0.5698174361724572,
+              "mean_sat_rho": 1.2106434374829733,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2534.0,
+              "post_warmup_ping_pong_rate": 0.1069455406471981,
+              "post_warmup_outage_rate": 0.000211864406779661,
+              "post_warmup_rt_drop_rate": 0.18304684131419802,
+              "post_warmup_rt_drop_cell_p95": 0.30924702963727274,
+              "post_warmup_rt_drop_cell_cvar05": 0.44397393973811,
+              "post_warmup_rt_delivered_delay_ms": 28.321942251803236,
+              "post_warmup_effective_tput_mbps": 17.7853727355146,
+              "post_warmup_load_variance": 1.1997794974106264,
+              "post_warmup_jain_fairness": 0.5677512129686259
+            },
+            "triggers": 12631,
+            "changed_raw": 197,
+            "changed_match": 121,
+            "assignment_sha256": "a7f301fbedd06b60d78c6e91634bd3826fb2964db9394acaa5e6de8ba21096f5",
+            "calibration": {
+              "samples": 6478,
+              "horizon": 30,
+              "pinball": 0.03134972695873256,
+              "coverage80": 0.8933312750849027,
+              "coverage80_strict": 0.8933312750849027,
+              "mean_abs_error": 0.08991782366109617
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 2618.0,
+              "ping_pong_rate": 0.09893048128342247,
+              "outage_rate": 0.0003356481481481481,
+              "total_outage_cell_steps": 29.0,
+              "rt_drop_rate": 0.254949485716794,
+              "rt_drop_cell_p95": 0.2592247848338426,
+              "rt_drop_cell_cvar05": 0.5053381287121714,
+              "rt_drop_step_cvar10": 0.3616172308866559,
+              "rt_delivered_delay_ms": 22.154021218976784,
+              "effective_tput_mbps": 18.616277748799842,
+              "load_variance": 0.9661198963110104,
+              "jain_fairness": 0.6025019521840682,
+              "mean_sat_rho": 1.178783974109613,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2596.0,
+              "post_warmup_ping_pong_rate": 0.09976887519260401,
+              "post_warmup_outage_rate": 0.00034133709981167606,
+              "post_warmup_rt_drop_rate": 0.2546174469015931,
+              "post_warmup_rt_drop_cell_p95": 0.25897846458318885,
+              "post_warmup_rt_drop_cell_cvar05": 0.5052664758121264,
+              "post_warmup_rt_delivered_delay_ms": 22.164748948695827,
+              "post_warmup_effective_tput_mbps": 18.608099808676844,
+              "post_warmup_load_variance": 0.9775660750877754,
+              "post_warmup_jain_fairness": 0.5991927829386196
+            },
+            "triggers": 13351,
+            "changed_raw": 160,
+            "changed_match": 102,
+            "assignment_sha256": "9a32129c50b775ef4337cef474e16e6ac81c941b2d11a1cd5043fd74aadd265a",
+            "calibration": {
+              "samples": 6190,
+              "horizon": 30,
+              "pinball": 0.014950569268623115,
+              "coverage80": 0.9450726978998385,
+              "coverage80_strict": 0.9450726978998385,
+              "mean_abs_error": 0.045166833700823195
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 2600.0,
+              "ping_pong_rate": 0.10615384615384615,
+              "outage_rate": 0.00045138888888888887,
+              "total_outage_cell_steps": 39.0,
+              "rt_drop_rate": 0.20251662993373684,
+              "rt_drop_cell_p95": 0.17206990061672406,
+              "rt_drop_cell_cvar05": 0.4022015869847257,
+              "rt_drop_step_cvar10": 0.30074328229311925,
+              "rt_delivered_delay_ms": 24.056506708671378,
+              "effective_tput_mbps": 19.281167701959347,
+              "load_variance": 0.9472780749646054,
+              "jain_fairness": 0.6207304763574404,
+              "mean_sat_rho": 1.2168198269749573,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2567.0,
+              "post_warmup_ping_pong_rate": 0.10128554733151539,
+              "post_warmup_outage_rate": 0.00040018832391713747,
+              "post_warmup_rt_drop_rate": 0.20246737587575223,
+              "post_warmup_rt_drop_cell_p95": 0.17261355912880216,
+              "post_warmup_rt_drop_cell_cvar05": 0.40239298910034477,
+              "post_warmup_rt_delivered_delay_ms": 24.026936558337418,
+              "post_warmup_effective_tput_mbps": 19.305695766385245,
+              "post_warmup_load_variance": 0.9485593809187159,
+              "post_warmup_jain_fairness": 0.6209312784210949
+            },
+            "triggers": 13508,
+            "changed_raw": 191,
+            "changed_match": 83,
+            "assignment_sha256": "228382262bd55b196a73133dd8a2795664be0e28367b3fc8ae70701c7112174a",
+            "calibration": {
+              "samples": 6826,
+              "horizon": 30,
+              "pinball": 0.02087706234271542,
+              "coverage80": 0.9068268385584529,
+              "coverage80_strict": 0.9068268385584529,
+              "mean_abs_error": 0.0598475215140841
+            }
+          }
+        ]
+      },
+      "stress": {
+        "mean": {
+          "rt_drop_rate": 0.27495313011288364,
+          "rt_drop_cell_p95": 0.40093853269326424,
+          "rt_drop_cell_cvar05": 0.5355444868830332,
+          "rt_drop_step_cvar10": 0.38856315693854154,
+          "effective_tput_mbps": 18.129469689616055,
+          "total_handovers": 3038.3333333333335,
+          "outage_rate": 0.0004050925925925926,
+          "ping_pong_rate": 0.10007901591374195,
+          "load_variance": 2.690492778675704
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": 0.0007016562682827613,
+            "ci95": [
+              -0.00390445160890293,
+              0.005307764145468453
+            ],
+            "per_seed": [
+              -0.00041518643175714187,
+              0.002842033333306959,
+              -0.00032187809670153333
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": 0.005498183553613552,
+            "ci95": [
+              -0.016605991971787963,
+              0.027602359079015065
+            ],
+            "per_seed": [
+              0.004005591930563435,
+              0.015048217832293431,
+              -0.002559259102016209
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": 0.0004450109966241955,
+            "ci95": [
+              -0.00885187419975618,
+              0.00974189619300457
+            ],
+            "per_seed": [
+              -0.0032786363298034082,
+              0.0042060828319485655,
+              0.00040758648772742934
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": -0.002861255682112096,
+            "ci95": [
+              -0.013918563426772805,
+              0.008196052062548613
+            ],
+            "per_seed": [
+              -0.005882649047990074,
+              0.0022503102991854873,
+              -0.0049514282975317014
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": -0.044401300738498385,
+            "ci95": [
+              -0.1694504664446319,
+              0.08064786496763515
+            ],
+            "per_seed": [
+              -0.03770992749803881,
+              -0.09775139161150648,
+              0.002257416894050124
+            ]
+          },
+          "total_handovers": {
+            "mean": -20.0,
+            "ci95": [
+              -160.50209111197452,
+              120.50209111197452
+            ],
+            "per_seed": [
+              -85.0,
+              18.0,
+              7.0
+            ]
+          },
+          "outage_rate": {
+            "mean": -6.17283950617284e-05,
+            "ci95": [
+              -0.0002443255402285652,
+              0.00012086875010510843
+            ],
+            "per_seed": [
+              -0.00010416666666666669,
+              2.314814814814817e-05,
+              -0.00010416666666666669
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.0014350927948814467,
+            "ci95": [
+              -0.0035712049975263026,
+              0.006441390587289196
+            ],
+            "per_seed": [
+              0.0005209064943578201,
+              3.890342904550037e-05,
+              0.0037454684612410194
+            ]
+          },
+          "load_variance": {
+            "mean": -0.004986687100003421,
+            "ci95": [
+              -0.3744535907803687,
+              0.36448021658036184
+            ],
+            "per_seed": [
+              0.07992979688943702,
+              0.08183243897654746,
+              -0.17672229716599475
+            ]
+          }
+        },
+        "triggers": 41302,
+        "raw_change": 0.020265362452181492,
+        "match_change": 0.00961212532080771,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 3051.0,
+              "ping_pong_rate": 0.08980662078007211,
+              "outage_rate": 0.0003125,
+              "total_outage_cell_steps": 27.0,
+              "rt_drop_rate": 0.2712473276476766,
+              "rt_drop_cell_p95": 0.4909066606825825,
+              "rt_drop_cell_cvar05": 0.5234469742295385,
+              "rt_drop_step_cvar10": 0.370277725454459,
+              "rt_delivered_delay_ms": 30.01439533071019,
+              "effective_tput_mbps": 17.47871992959421,
+              "load_variance": 2.85827948368009,
+              "jain_fairness": 0.5721350491950986,
+              "mean_sat_rho": 1.8285851582533867,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 3033.0,
+              "post_warmup_ping_pong_rate": 0.09033959775799538,
+              "post_warmup_outage_rate": 0.0003177966101694915,
+              "post_warmup_rt_drop_rate": 0.27225983298990586,
+              "post_warmup_rt_drop_cell_p95": 0.49069861749109966,
+              "post_warmup_rt_drop_cell_cvar05": 0.5243279512576123,
+              "post_warmup_rt_delivered_delay_ms": 30.048256007250057,
+              "post_warmup_effective_tput_mbps": 17.45781012901223,
+              "post_warmup_load_variance": 2.888342268760245,
+              "post_warmup_jain_fairness": 0.569836800714465
+            },
+            "triggers": 13147,
+            "changed_raw": 331,
+            "changed_match": 163,
+            "assignment_sha256": "78148ea22161976ca8dd9138b781f9b273c9d1fabe56869aa3d259ca35e28220",
+            "calibration": {
+              "samples": 6781,
+              "horizon": 30,
+              "pinball": 0.03695181940060365,
+              "coverage80": 0.8770092906650937,
+              "coverage80_strict": 0.8770092906650937,
+              "mean_abs_error": 0.1058804631570875
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 3051.0,
+              "ping_pong_rate": 0.10455588331694526,
+              "outage_rate": 0.0003935185185185185,
+              "total_outage_cell_steps": 34.0,
+              "rt_drop_rate": 0.2644449435451032,
+              "rt_drop_cell_p95": 0.35569220401712087,
+              "rt_drop_cell_cvar05": 0.5385137043479664,
+              "rt_drop_step_cvar10": 0.36058940825103397,
+              "rt_delivered_delay_ms": 26.11483362602891,
+              "effective_tput_mbps": 18.13735930776387,
+              "load_variance": 2.55041163020564,
+              "jain_fairness": 0.6124813429922806,
+              "mean_sat_rho": 1.8300397632545968,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 3027.0,
+              "post_warmup_ping_pong_rate": 0.10538486950776346,
+              "post_warmup_outage_rate": 0.00040018832391713747,
+              "post_warmup_rt_drop_rate": 0.26520170476897126,
+              "post_warmup_rt_drop_cell_p95": 0.3563110042624944,
+              "post_warmup_rt_drop_cell_cvar05": 0.5389838365772737,
+              "post_warmup_rt_delivered_delay_ms": 26.164526598935606,
+              "post_warmup_effective_tput_mbps": 18.116797214574667,
+              "post_warmup_load_variance": 2.581063522696334,
+              "post_warmup_jain_fairness": 0.6097675136735435
+            },
+            "triggers": 13963,
+            "changed_raw": 244,
+            "changed_match": 121,
+            "assignment_sha256": "45cf0c1feb7c2382c55a1cd27116981b71017c42219bb9983c3f6b3ff91fd1b6",
+            "calibration": {
+              "samples": 6799,
+              "horizon": 30,
+              "pinball": 0.02863374813058909,
+              "coverage80": 0.8982203265186057,
+              "coverage80_strict": 0.8982203265186057,
+              "mean_abs_error": 0.08480213828528753
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 3013.0,
+              "ping_pong_rate": 0.10587454364420842,
+              "outage_rate": 0.0005092592592592592,
+              "total_outage_cell_steps": 44.0,
+              "rt_drop_rate": 0.289167119145871,
+              "rt_drop_cell_p95": 0.3562167333800894,
+              "rt_drop_cell_cvar05": 0.5446727820715948,
+              "rt_drop_step_cvar10": 0.4348223371101318,
+              "rt_delivered_delay_ms": 26.79005222380132,
+              "effective_tput_mbps": 18.77232983149008,
+              "load_variance": 2.662787222141381,
+              "jain_fairness": 0.6279991416332545,
+              "mean_sat_rho": 1.8990879148481554,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2989.0,
+              "post_warmup_ping_pong_rate": 0.10337905654064905,
+              "post_warmup_outage_rate": 0.0003295668549905838,
+              "post_warmup_rt_drop_rate": 0.2897332892736592,
+              "post_warmup_rt_drop_cell_p95": 0.35673633129877874,
+              "post_warmup_rt_drop_cell_cvar05": 0.5455721765902067,
+              "post_warmup_rt_delivered_delay_ms": 26.770977965302162,
+              "post_warmup_effective_tput_mbps": 18.79094796064038,
+              "post_warmup_load_variance": 2.6846423688400227,
+              "post_warmup_jain_fairness": 0.6279610539900233
+            },
+            "triggers": 14192,
+            "changed_raw": 262,
+            "changed_match": 113,
+            "assignment_sha256": "e198333ce69c8c15fcc6cf2b5ff40b68d1c5349047461e73f372ebf039018dfd",
+            "calibration": {
+              "samples": 7386,
+              "horizon": 30,
+              "pinball": 0.02927204438756642,
+              "coverage80": 0.8725968047657731,
+              "coverage80_strict": 0.8725968047657731,
+              "mean_abs_error": 0.08281261470805434
+            }
+          }
+        ]
+      },
+      "closed": {
+        "mean": {
+          "rt_drop_rate": 0.18480350135177412,
+          "rt_drop_cell_p95": 0.25560070126062245,
+          "rt_drop_cell_cvar05": 0.3740935048602408,
+          "rt_drop_step_cvar10": 0.2981685273030818,
+          "effective_tput_mbps": 18.2168185256602,
+          "total_handovers": 785.0,
+          "outage_rate": 0.0007908950617283951,
+          "ping_pong_rate": 0.07898840290144638,
+          "load_variance": 23.06495015292135
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": 0.0023186437254628656,
+            "ci95": [
+              -0.006171268125332478,
+              0.010808555576258209
+            ],
+            "per_seed": [
+              0.004595767072349599,
+              -0.0016112186516356597,
+              0.003971382755674657
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": 0.006004315925578004,
+            "ci95": [
+              -0.03854942778968088,
+              0.05055805964083689
+            ],
+            "per_seed": [
+              0.006856615424584767,
+              -0.012341934572707103,
+              0.023498266924856348
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": -0.005978764671231078,
+            "ci95": [
+              -0.03584422976771995,
+              0.02388670042525779
+            ],
+            "per_seed": [
+              -0.000919223921654333,
+              -0.019704092745132407,
+              0.002687022653093507
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": 0.0034363830232572723,
+            "ci95": [
+              -0.00942862462074001,
+              0.016301390667254556
+            ],
+            "per_seed": [
+              0.006046891961434486,
+              0.006790479273145522,
+              -0.0025282221648081915
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": -0.018938924736809543,
+            "ci95": [
+              -0.3903592884628666,
+              0.35248143898924755
+            ],
+            "per_seed": [
+              0.14881015616576576,
+              -0.13817535098557698,
+              -0.06745157939061741
+            ]
+          },
+          "total_handovers": {
+            "mean": 24.333333333333332,
+            "ci95": [
+              -24.366748860621993,
+              73.03341552728865
+            ],
+            "per_seed": [
+              22.0,
+              6.0,
+              45.0
+            ]
+          },
+          "outage_rate": {
+            "mean": 0.0003858024691358025,
+            "ci95": [
+              -0.0006239203242826151,
+              0.00139552526255422
+            ],
+            "per_seed": [
+              0.0,
+              0.0008101851851851853,
+              0.00034722222222222224
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.003968878733029937,
+            "ci95": [
+              -0.00552823446278532,
+              0.013465991928845195
+            ],
+            "per_seed": [
+              0.0029794626496275622,
+              0.0007377439314611989,
+              0.008189429618001051
+            ]
+          },
+          "load_variance": {
+            "mean": 1.1014186009810867,
+            "ci95": [
+              -2.68657088282506,
+              4.889408084787233
+            ],
+            "per_seed": [
+              -0.6383224051708822,
+              1.7363265520596336,
+              2.2062516560545085
+            ]
+          }
+        },
+        "triggers": 7272,
+        "raw_change": 0.016364136413641366,
+        "match_change": 0.0024752475247524753,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 805.0,
+              "ping_pong_rate": 0.07577639751552795,
+              "outage_rate": 0.0006944444444444445,
+              "total_outage_cell_steps": 12.0,
+              "rt_drop_rate": 0.15837282807060776,
+              "rt_drop_cell_p95": 0.26899461781917483,
+              "rt_drop_cell_cvar05": 0.34639254379242557,
+              "rt_drop_step_cvar10": 0.2565832036629701,
+              "rt_delivered_delay_ms": 21.245511023584843,
+              "effective_tput_mbps": 17.08387123891678,
+              "load_variance": 25.269806018334673,
+              "jain_fairness": 0.44196032680047065,
+              "mean_sat_rho": 4.196105345281147,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 788.0,
+              "post_warmup_ping_pong_rate": 0.07741116751269035,
+              "post_warmup_outage_rate": 0.0006313131313131314,
+              "post_warmup_rt_drop_rate": 0.1511380380523418,
+              "post_warmup_rt_drop_cell_p95": 0.2599000579663667,
+              "post_warmup_rt_drop_cell_cvar05": 0.33769054359994094,
+              "post_warmup_rt_delivered_delay_ms": 20.82390600918387,
+              "post_warmup_effective_tput_mbps": 17.354602770751544,
+              "post_warmup_load_variance": 25.718400681403832,
+              "post_warmup_jain_fairness": 0.430384005416907
+            },
+            "triggers": 2246,
+            "changed_raw": 40,
+            "changed_match": 2,
+            "assignment_sha256": "eadc2a07d4caf10ba59f6ceb7c927151e2e11f6c86c32ada28e542464ee25af6",
+            "calibration": {
+              "samples": 906,
+              "horizon": 30,
+              "pinball": 0.11152778857819871,
+              "coverage80": 0.8300220750551877,
+              "coverage80_strict": 0.8300220750551877,
+              "mean_abs_error": 0.28347320347970173
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 770.0,
+              "ping_pong_rate": 0.07272727272727272,
+              "outage_rate": 0.000925925925925926,
+              "total_outage_cell_steps": 16.0,
+              "rt_drop_rate": 0.23006222456287623,
+              "rt_drop_cell_p95": 0.2733233192206915,
+              "rt_drop_cell_cvar05": 0.43096586781595875,
+              "rt_drop_step_cvar10": 0.3733997397360916,
+              "rt_delivered_delay_ms": 19.02825335413426,
+              "effective_tput_mbps": 17.87619799011809,
+              "load_variance": 28.104310425977165,
+              "jain_fairness": 0.44706487924963734,
+              "mean_sat_rho": 4.12650338421176,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 748.0,
+              "post_warmup_ping_pong_rate": 0.0748663101604278,
+              "post_warmup_outage_rate": 0.00101010101010101,
+              "post_warmup_rt_drop_rate": 0.22480194073406715,
+              "post_warmup_rt_drop_cell_p95": 0.2619484724785754,
+              "post_warmup_rt_drop_cell_cvar05": 0.41848520448328347,
+              "post_warmup_rt_delivered_delay_ms": 18.90417253324481,
+              "post_warmup_effective_tput_mbps": 18.13863757198929,
+              "post_warmup_load_variance": 26.92661287945803,
+              "post_warmup_jain_fairness": 0.44227452617492674
+            },
+            "triggers": 2449,
+            "changed_raw": 35,
+            "changed_match": 6,
+            "assignment_sha256": "14a28c7c2898b4c162df35665cca6bdd6162697dddc2502ce8e67bbd189c9f4f",
+            "calibration": {
+              "samples": 874,
+              "horizon": 30,
+              "pinball": 0.07279655467274397,
+              "coverage80": 0.8249427917620137,
+              "coverage80_strict": 0.8249427917620137,
+              "mean_abs_error": 0.18694167165633818
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 780.0,
+              "ping_pong_rate": 0.08846153846153847,
+              "outage_rate": 0.0007523148148148148,
+              "total_outage_cell_steps": 13.0,
+              "rt_drop_rate": 0.1659754514218383,
+              "rt_drop_cell_p95": 0.2244841667420011,
+              "rt_drop_cell_cvar05": 0.34492210297233805,
+              "rt_drop_step_cvar10": 0.2645226385101837,
+              "rt_delivered_delay_ms": 17.971865224400364,
+              "effective_tput_mbps": 19.690386347945736,
+              "load_variance": 15.82073401445222,
+              "jain_fairness": 0.48123856534161796,
+              "mean_sat_rho": 3.6074389473125095,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 748.0,
+              "post_warmup_ping_pong_rate": 0.07754010695187166,
+              "post_warmup_outage_rate": 0.000505050505050505,
+              "post_warmup_rt_drop_rate": 0.16287400918453593,
+              "post_warmup_rt_drop_cell_p95": 0.22684492078122365,
+              "post_warmup_rt_drop_cell_cvar05": 0.34069843896292973,
+              "post_warmup_rt_delivered_delay_ms": 17.800403402312863,
+              "post_warmup_effective_tput_mbps": 19.86584689685735,
+              "post_warmup_load_variance": 16.05942196457172,
+              "post_warmup_jain_fairness": 0.48200385279302205
+            },
+            "triggers": 2577,
+            "changed_raw": 44,
+            "changed_match": 10,
+            "assignment_sha256": "7f3ec0919cb6207a6a5108da8e62722ca2983efd250a4979c83f6beadb1a37fd",
+            "calibration": {
+              "samples": 1003,
+              "horizon": 30,
+              "pinball": 0.0656961783651495,
+              "coverage80": 0.8554336989032901,
+              "coverage80_strict": 0.8554336989032901,
+              "mean_abs_error": 0.16819172864260823
+            }
+          }
+        ]
+      }
+    },
+    "G": {
+      "standard": {
+        "mean": {
+          "rt_drop_rate": 0.20991363225403517,
+          "rt_drop_cell_p95": 0.23603557808075545,
+          "rt_drop_cell_cvar05": 0.4425149595270305,
+          "rt_drop_step_cvar10": 0.3009062336844655,
+          "effective_tput_mbps": 18.67861231676201,
+          "total_handovers": 2575.3333333333335,
+          "outage_rate": 0.00038194444444444446,
+          "ping_pong_rate": 0.11596762111105091,
+          "load_variance": 0.9770696173603864
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": -0.0031554996266729696,
+            "ci95": [
+              -0.010282033736569537,
+              0.003971034483223599
+            ],
+            "per_seed": [
+              -0.0063274377924032454,
+              -0.0007423596614064554,
+              -0.002396701426209208
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": -0.009520247547138214,
+            "ci95": [
+              -0.03264494981272621,
+              0.013604454718449786
+            ],
+            "per_seed": [
+              -0.01835890382112032,
+              0.00019672916912516492,
+              -0.010398567989419488
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": -0.005899945200944927,
+            "ci95": [
+              -0.01329933751970665,
+              0.0014994471178167972
+            ],
+            "per_seed": [
+              -0.007202994882628155,
+              -0.00249180301348495,
+              -0.008005037706721674
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": -0.00436320491456967,
+            "ci95": [
+              -0.013809431491016298,
+              0.005083021661876957
+            ],
+            "per_seed": [
+              -0.008345604914062832,
+              -0.000770358660995285,
+              -0.0039736511686508935
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": 0.054204213690051496,
+            "ci95": [
+              -0.1864662304747364,
+              0.2948746578548394
+            ],
+            "per_seed": [
+              0.14835033295763722,
+              0.059463513235890275,
+              -0.045201205123373
+            ]
+          },
+          "total_handovers": {
+            "mean": -18.666666666666668,
+            "ci95": [
+              -115.558652816487,
+              78.22531948315365
+            ],
+            "per_seed": [
+              -58.0,
+              20.0,
+              -18.0
+            ]
+          },
+          "outage_rate": {
+            "mean": 0.00013503086419753085,
+            "ci95": [
+              -0.0001881315940302551,
+              0.0004581933224253168
+            ],
+            "per_seed": [
+              0.0002777777777777778,
+              2.3148148148148117e-05,
+              0.00010416666666666669
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.012370185421057561,
+            "ci95": [
+              -0.0020069916444459893,
+              0.02674736248656111
+            ],
+            "per_seed": [
+              0.011562698031969396,
+              0.018519118522358546,
+              0.007028739708844739
+            ]
+          },
+          "load_variance": {
+            "mean": -0.0216384942974898,
+            "ci95": [
+              -0.1195176528042285,
+              0.0762406642092489
+            ],
+            "per_seed": [
+              -0.06656494256954248,
+              -0.005396345659309798,
+              0.007045805336382882
+            ]
+          }
+        },
+        "triggers": 39744,
+        "raw_change": 0.035854468599033816,
+        "match_change": 0.027777777777777776,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 2570.0,
+              "ping_pong_rate": 0.11011673151750972,
+              "outage_rate": 0.0004398148148148148,
+              "total_outage_cell_steps": 38.0,
+              "rt_drop_rate": 0.17682245611988132,
+              "rt_drop_cell_p95": 0.2980686574119944,
+              "rt_drop_cell_cvar05": 0.43041939604955215,
+              "rt_drop_step_cvar10": 0.2519638737423497,
+              "rt_delivered_delay_ms": 28.196968300428885,
+              "effective_tput_mbps": 17.986645933830786,
+              "load_variance": 1.0937760512913097,
+              "jain_fairness": 0.5809205067346915,
+              "mean_sat_rho": 1.201162720239694,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2552.0,
+              "post_warmup_ping_pong_rate": 0.11089341692789968,
+              "post_warmup_outage_rate": 0.0004472693032015066,
+              "post_warmup_rt_drop_rate": 0.17686607612861638,
+              "post_warmup_rt_drop_cell_p95": 0.2976777935884835,
+              "post_warmup_rt_drop_cell_cvar05": 0.43017983978732155,
+              "post_warmup_rt_delivered_delay_ms": 28.193496896642362,
+              "post_warmup_effective_tput_mbps": 17.972752363247977,
+              "post_warmup_load_variance": 1.1038360004898884,
+              "post_warmup_jain_fairness": 0.5785090394334669
+            },
+            "triggers": 12568,
+            "changed_raw": 466,
+            "changed_match": 413,
+            "assignment_sha256": "8aaddd95ee93383effa9397f2af48a5249c9696330768a303ad1160570ea17bf",
+            "calibration": {
+              "samples": 6429,
+              "horizon": 30,
+              "pinball": 0.030506836191827386,
+              "coverage80": 0.9091616114481257,
+              "coverage80_strict": 0.9091616114481257,
+              "mean_abs_error": 0.08821855234378846
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 2592.0,
+              "ping_pong_rate": 0.11844135802469136,
+              "outage_rate": 0.00032407407407407406,
+              "total_outage_cell_steps": 28.0,
+              "rt_drop_rate": 0.25368373490547336,
+              "rt_drop_cell_p95": 0.26034361203616896,
+              "rt_drop_cell_cvar05": 0.5027936282896288,
+              "rt_drop_step_cvar10": 0.36135629746566517,
+              "rt_delivered_delay_ms": 22.080112311958324,
+              "effective_tput_mbps": 18.687890596388456,
+              "load_variance": 0.9262887535441897,
+              "jain_fairness": 0.6126326636547388,
+              "mean_sat_rho": 1.180089253570479,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2570.0,
+              "post_warmup_ping_pong_rate": 0.11945525291828794,
+              "post_warmup_outage_rate": 0.0003295668549905838,
+              "post_warmup_rt_drop_rate": 0.2533292865226768,
+              "post_warmup_rt_drop_cell_p95": 0.26011829440340706,
+              "post_warmup_rt_drop_cell_cvar05": 0.5026761298497047,
+              "post_warmup_rt_delivered_delay_ms": 22.08954877790294,
+              "post_warmup_effective_tput_mbps": 18.680926433343224,
+              "post_warmup_load_variance": 0.9370598282062628,
+              "post_warmup_jain_fairness": 0.6094952013833691
+            },
+            "triggers": 13473,
+            "changed_raw": 426,
+            "changed_match": 283,
+            "assignment_sha256": "ab1b223427ab471a6c08436ea2492d46ad4d079159c51925f1b24df45bf08c34",
+            "calibration": {
+              "samples": 6268,
+              "horizon": 30,
+              "pinball": 0.016117454938965704,
+              "coverage80": 0.9460753031269943,
+              "coverage80_strict": 0.9460753031269943,
+              "mean_abs_error": 0.048883717203291356
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 2564.0,
+              "ping_pong_rate": 0.11934477379095164,
+              "outage_rate": 0.00038194444444444446,
+              "total_outage_cell_steps": 33.0,
+              "rt_drop_rate": 0.19923470573675084,
+              "rt_drop_cell_p95": 0.14969446479410298,
+              "rt_drop_cell_cvar05": 0.39433185424191064,
+              "rt_drop_step_cvar10": 0.28939852984538167,
+              "rt_delivered_delay_ms": 24.023591261963837,
+              "effective_tput_mbps": 19.36130042006678,
+              "load_variance": 0.9111440472456602,
+              "jain_fairness": 0.6293879962381029,
+              "mean_sat_rho": 1.2201490759081741,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2531.0,
+              "post_warmup_ping_pong_rate": 0.11457921770051363,
+              "post_warmup_outage_rate": 0.0003295668549905838,
+              "post_warmup_rt_drop_rate": 0.19912936498680808,
+              "post_warmup_rt_drop_cell_p95": 0.14993324647169654,
+              "post_warmup_rt_drop_cell_cvar05": 0.3943693423571582,
+              "post_warmup_rt_delivered_delay_ms": 23.99358622164965,
+              "post_warmup_effective_tput_mbps": 19.387186666155497,
+              "post_warmup_load_variance": 0.9118129120519926,
+              "post_warmup_jain_fairness": 0.6297355359268533
+            },
+            "triggers": 13703,
+            "changed_raw": 533,
+            "changed_match": 408,
+            "assignment_sha256": "41c601cc03830fa73aee243cf1f1b261043ff68775917b0decbf0d4876ad8f35",
+            "calibration": {
+              "samples": 6962,
+              "horizon": 30,
+              "pinball": 0.021147127707317442,
+              "coverage80": 0.8991669060614765,
+              "coverage80_strict": 0.8991669060614765,
+              "mean_abs_error": 0.06035041374459099
+            }
+          }
+        ]
+      },
+      "stress": {
+        "mean": {
+          "rt_drop_rate": 0.2701107441982804,
+          "rt_drop_cell_p95": 0.39424694718993347,
+          "rt_drop_cell_cvar05": 0.5302596744836514,
+          "rt_drop_step_cvar10": 0.38487662203592626,
+          "effective_tput_mbps": 18.233097440070818,
+          "total_handovers": 2977.3333333333335,
+          "outage_rate": 0.0003433641975308642,
+          "ping_pong_rate": 0.10354788412965453,
+          "load_variance": 2.4268199615961197
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": -0.004140729646320451,
+            "ci95": [
+              -0.013747959165361517,
+              0.005466499872720614
+            ],
+            "per_seed": [
+              -0.008602364353732461,
+              -0.002075378680430895,
+              -0.0017444459047979977
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": -0.0011934019497172506,
+            "ci95": [
+              -0.018966937044552552,
+              0.016580133145118053
+            ],
+            "per_seed": [
+              -0.009444693308792607,
+              0.0032906560862931977,
+              0.002573831373347657
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": -0.004839801402757564,
+            "ci95": [
+              -0.020554675277505482,
+              0.010875072471990353
+            ],
+            "per_seed": [
+              -0.011780990050320406,
+              -0.003340073650645259,
+              0.0006016594926929741
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": -0.006547790584727431,
+            "ci95": [
+              -0.013593226584793314,
+              0.0004976454153384534
+            ],
+            "per_seed": [
+              -0.008725718410817485,
+              -0.0033407305672971677,
+              -0.0075769227760676405
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": 0.059226449716264305,
+            "ci95": [
+              -0.08032550929905333,
+              0.19877840873158195
+            ],
+            "per_seed": [
+              0.11870409451930186,
+              0.007066928227196456,
+              0.05190832640229459
+            ]
+          },
+          "total_handovers": {
+            "mean": -81.0,
+            "ci95": [
+              -293.2884266001706,
+              131.28842660017062
+            ],
+            "per_seed": [
+              -179.0,
+              -22.0,
+              -42.0
+            ]
+          },
+          "outage_rate": {
+            "mean": -0.0001234567901234568,
+            "ci95": [
+              -0.00028180822179751713,
+              3.489464155060357e-05
+            ],
+            "per_seed": [
+              -0.0001851851851851852,
+              -0.0001273148148148148,
+              -5.7870370370370345e-05
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.00490396101079404,
+            "ci95": [
+              -0.006977255086409982,
+              0.016785177107998064
+            ],
+            "per_seed": [
+              0.01013937871394753,
+              0.000763657774006582,
+              0.0038088465444280073
+            ]
+          },
+          "load_variance": {
+            "mean": -0.26865950417958784,
+            "ci95": [
+              -1.028682869976552,
+              0.4913638616173762
+            ],
+            "per_seed": [
+              -0.3182165866227953,
+              0.0590444851938452,
+              -0.5468064111098134
+            ]
+          }
+        },
+        "triggers": 41648,
+        "raw_change": 0.04470802919708029,
+        "match_change": 0.03215040338071456,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 2957.0,
+              "ping_pong_rate": 0.09942509299966182,
+              "outage_rate": 0.0002314814814814815,
+              "total_outage_cell_steps": 20.0,
+              "rt_drop_rate": 0.2630601497257013,
+              "rt_drop_cell_p95": 0.47745637544322644,
+              "rt_drop_cell_cvar05": 0.5149446205090215,
+              "rt_drop_step_cvar10": 0.36743465609163156,
+              "rt_delivered_delay_ms": 29.946928659790323,
+              "effective_tput_mbps": 17.63513395161155,
+              "load_variance": 2.460133100167858,
+              "jain_fairness": 0.5881544441510322,
+              "mean_sat_rho": 1.8040763078734403,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2939.0,
+              "post_warmup_ping_pong_rate": 0.10003402517863219,
+              "post_warmup_outage_rate": 0.00023540489642184556,
+              "post_warmup_rt_drop_rate": 0.26411791087301895,
+              "post_warmup_rt_drop_cell_p95": 0.47886434015351886,
+              "post_warmup_rt_drop_cell_cvar05": 0.5160173117607502,
+              "post_warmup_rt_delivered_delay_ms": 29.979241277407052,
+              "post_warmup_effective_tput_mbps": 17.614546857056464,
+              "post_warmup_load_variance": 2.487526790000613,
+              "post_warmup_jain_fairness": 0.5854726131530104
+            },
+            "triggers": 13277,
+            "changed_raw": 672,
+            "changed_match": 528,
+            "assignment_sha256": "8d6f843d44cf91c51224bf23a2d02195cdbbf71c997e677b0d24b7da6d75c87f",
+            "calibration": {
+              "samples": 6910,
+              "horizon": 30,
+              "pinball": 0.03857868565308244,
+              "coverage80": 0.877424023154848,
+              "coverage80_strict": 0.877424023154848,
+              "mean_abs_error": 0.1103177938670497
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 3011.0,
+              "ping_pong_rate": 0.10528063766190635,
+              "outage_rate": 0.00024305555555555555,
+              "total_outage_cell_steps": 21.0,
+              "rt_drop_rate": 0.2595275315313653,
+              "rt_drop_cell_p95": 0.34393464227112064,
+              "rt_drop_cell_cvar05": 0.5309675478653726,
+              "rt_drop_step_cvar10": 0.3549983673845513,
+              "rt_delivered_delay_ms": 26.059165989981683,
+              "effective_tput_mbps": 18.242177627602572,
+              "load_variance": 2.527623676422938,
+              "jain_fairness": 0.6182308361925827,
+              "mean_sat_rho": 1.844510009471732,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2987.0,
+              "post_warmup_ping_pong_rate": 0.10612654837629729,
+              "post_warmup_outage_rate": 0.00024717514124293784,
+              "post_warmup_rt_drop_rate": 0.26017883135296455,
+              "post_warmup_rt_drop_cell_p95": 0.34437246548356076,
+              "post_warmup_rt_drop_cell_cvar05": 0.5311478849608068,
+              "post_warmup_rt_delivered_delay_ms": 26.10607278549054,
+              "post_warmup_effective_tput_mbps": 18.22419948181615,
+              "post_warmup_load_variance": 2.5576398867927366,
+              "post_warmup_jain_fairness": 0.6156217035638157
+            },
+            "triggers": 14109,
+            "changed_raw": 513,
+            "changed_match": 375,
+            "assignment_sha256": "bd6743a752c3e97b5b5ca2776ba531f66e31252b7af683e1224e4610c1f07715",
+            "calibration": {
+              "samples": 6927,
+              "horizon": 30,
+              "pinball": 0.030065400368955237,
+              "coverage80": 0.9106395264905442,
+              "coverage80_strict": 0.9106395264905442,
+              "mean_abs_error": 0.08847253945576172
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 2964.0,
+              "ping_pong_rate": 0.10593792172739541,
+              "outage_rate": 0.0005555555555555556,
+              "total_outage_cell_steps": 48.0,
+              "rt_drop_rate": 0.28774455133777455,
+              "rt_drop_cell_p95": 0.3613498238554533,
+              "rt_drop_cell_cvar05": 0.5448668550765603,
+              "rt_drop_step_cvar10": 0.43219684263159586,
+              "rt_delivered_delay_ms": 26.742672655700943,
+              "effective_tput_mbps": 18.821980740998324,
+              "load_variance": 2.2927031081975624,
+              "jain_fairness": 0.6374879363352624,
+              "mean_sat_rho": 1.897292321834248,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 2940.0,
+              "post_warmup_ping_pong_rate": 0.10340136054421768,
+              "post_warmup_outage_rate": 0.0003766478342749529,
+              "post_warmup_rt_drop_rate": 0.288287466664685,
+              "post_warmup_rt_drop_cell_p95": 0.36195516811409406,
+              "post_warmup_rt_drop_cell_cvar05": 0.5457706386398566,
+              "post_warmup_rt_delivered_delay_ms": 26.72282593625703,
+              "post_warmup_effective_tput_mbps": 18.84144041098776,
+              "post_warmup_load_variance": 2.308285642795462,
+              "post_warmup_jain_fairness": 0.637610675720879
+            },
+            "triggers": 14262,
+            "changed_raw": 677,
+            "changed_match": 436,
+            "assignment_sha256": "99358d41afc2def3e808e06a53be69368e8fcef55574d9d40ce7df782b58cc84",
+            "calibration": {
+              "samples": 7465,
+              "horizon": 30,
+              "pinball": 0.02997724106878079,
+              "coverage80": 0.8728734092431346,
+              "coverage80_strict": 0.8728734092431346,
+              "mean_abs_error": 0.08515508918040651
+            }
+          }
+        ]
+      },
+      "closed": {
+        "mean": {
+          "rt_drop_rate": 0.17367568439041414,
+          "rt_drop_cell_p95": 0.22710916117265736,
+          "rt_drop_cell_cvar05": 0.367500027585784,
+          "rt_drop_step_cvar10": 0.28626889411309525,
+          "effective_tput_mbps": 18.483212406882497,
+          "total_handovers": 761.3333333333334,
+          "outage_rate": 0.0005787037037037037,
+          "ping_pong_rate": 0.08222071864886767,
+          "load_variance": 17.986214813436685
+        },
+        "delta_vs_B": {
+          "rt_drop_rate": {
+            "mean": -0.008809173235897102,
+            "ci95": [
+              -0.01609784854166648,
+              -0.001520497930127723
+            ],
+            "per_seed": [
+              -0.011676632883758115,
+              -0.005812714751324111,
+              -0.00893817207260908
+            ]
+          },
+          "rt_drop_cell_p95": {
+            "mean": -0.022487224162387087,
+            "ci95": [
+              -0.0645574159714404,
+              0.019582967646666217
+            ],
+            "per_seed": [
+              -0.041901686400357574,
+              -0.014810069449573526,
+              -0.010749916637230156
+            ]
+          },
+          "rt_drop_cell_cvar05": {
+            "mean": -0.012572241945687901,
+            "ci95": [
+              -0.028958710677696696,
+              0.0038142267863208942
+            ],
+            "per_seed": [
+              -0.018572495234119857,
+              -0.013635458616904017,
+              -0.005508771986039829
+            ]
+          },
+          "rt_drop_step_cvar10": {
+            "mean": -0.008463250166729275,
+            "ci95": [
+              -0.034963646414778574,
+              0.018037146081320028
+            ],
+            "per_seed": [
+              -0.0026563509536064733,
+              -0.0019585724548347727,
+              -0.02077482709174658
+            ]
+          },
+          "effective_tput_mbps": {
+            "mean": 0.24745495648548518,
+            "ci95": [
+              -0.8132638809400908,
+              1.3081737939110611
+            ],
+            "per_seed": [
+              0.7141125778661781,
+              -0.123711657179701,
+              0.15196394876997843
+            ]
+          },
+          "total_handovers": {
+            "mean": 0.6666666666666666,
+            "ci95": [
+              -85.39833891158898,
+              86.73167224492232
+            ],
+            "per_seed": [
+              -3.0,
+              37.0,
+              -32.0
+            ]
+          },
+          "outage_rate": {
+            "mean": 0.00017361111111111114,
+            "ci95": [
+              -0.001340973079016515,
+              0.0016881953012387373
+            ],
+            "per_seed": [
+              -0.000462962962962963,
+              0.0007523148148148148,
+              0.00023148148148148154
+            ]
+          },
+          "ping_pong_rate": {
+            "mean": 0.007201194480451233,
+            "ci95": [
+              -0.03026054933683973,
+              0.0446629382977422
+            ],
+            "per_seed": [
+              -0.006130268199233721,
+              0.004165277696073624,
+              0.023568573944513796
+            ]
+          },
+          "load_variance": {
+            "mean": -3.97731673850358,
+            "ci95": [
+              -14.179750471456574,
+              6.225116994449413
+            ],
+            "per_seed": [
+              -7.51570428799382,
+              -4.942638311724469,
+              0.5263923842075489
+            ]
+          }
+        },
+        "triggers": 7401,
+        "raw_change": 0.03391433590055398,
+        "match_change": 0.019997297662478042,
+        "cases": [
+          {
+            "seed": 54001,
+            "metrics": {
+              "total_handovers": 780.0,
+              "ping_pong_rate": 0.06666666666666667,
+              "outage_rate": 0.0002314814814814815,
+              "total_outage_cell_steps": 4.0,
+              "rt_drop_rate": 0.14210042811450005,
+              "rt_drop_cell_p95": 0.2202363159942325,
+              "rt_drop_cell_cvar05": 0.32873927247996004,
+              "rt_drop_step_cvar10": 0.24787996074792915,
+              "rt_delivered_delay_ms": 20.885528594474412,
+              "effective_tput_mbps": 17.649173660617194,
+              "load_variance": 18.392424135511735,
+              "jain_fairness": 0.47329817349341263,
+              "mean_sat_rho": 3.930379258027522,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 763.0,
+              "post_warmup_ping_pong_rate": 0.06815203145478375,
+              "post_warmup_outage_rate": 0.00012626262626262626,
+              "post_warmup_rt_drop_rate": 0.1341693325010209,
+              "post_warmup_rt_drop_cell_p95": 0.2012845772027936,
+              "post_warmup_rt_drop_cell_cvar05": 0.3224070078357858,
+              "post_warmup_rt_delivered_delay_ms": 20.46822951415345,
+              "post_warmup_effective_tput_mbps": 17.97349786895083,
+              "post_warmup_load_variance": 18.348400777984352,
+              "post_warmup_jain_fairness": 0.4618944403671639
+            },
+            "triggers": 2309,
+            "changed_raw": 87,
+            "changed_match": 46,
+            "assignment_sha256": "f5622da9809cd97721782797c201ec7bba8502fce4aa2614c9b8e3f09745a206",
+            "calibration": {
+              "samples": 918,
+              "horizon": 30,
+              "pinball": 0.10489005332355976,
+              "coverage80": 0.8420479302832244,
+              "coverage80_strict": 0.8420479302832244,
+              "mean_abs_error": 0.2670344014857314
+            }
+          },
+          {
+            "seed": 54002,
+            "metrics": {
+              "total_handovers": 801.0,
+              "ping_pong_rate": 0.07615480649188515,
+              "outage_rate": 0.0008680555555555555,
+              "total_outage_cell_steps": 15.0,
+              "rt_drop_rate": 0.22586072846318778,
+              "rt_drop_cell_p95": 0.27085518434382505,
+              "rt_drop_cell_cvar05": 0.43703450194418714,
+              "rt_drop_step_cvar10": 0.3646506880081113,
+              "rt_delivered_delay_ms": 18.929005872768872,
+              "effective_tput_mbps": 17.890661683923966,
+              "load_variance": 21.425345562193062,
+              "jain_fairness": 0.4710660540868576,
+              "mean_sat_rho": 4.051638667252886,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 779.0,
+              "post_warmup_ping_pong_rate": 0.07830551989730423,
+              "post_warmup_outage_rate": 0.000946969696969697,
+              "post_warmup_rt_drop_rate": 0.22021630977229734,
+              "post_warmup_rt_drop_cell_p95": 0.2572274188028807,
+              "post_warmup_rt_drop_cell_cvar05": 0.4269139187469073,
+              "post_warmup_rt_delivered_delay_ms": 18.79736479607694,
+              "post_warmup_effective_tput_mbps": 18.15441614705024,
+              "post_warmup_load_variance": 19.640469391693532,
+              "post_warmup_jain_fairness": 0.468457625997349
+            },
+            "triggers": 2459,
+            "changed_raw": 72,
+            "changed_match": 37,
+            "assignment_sha256": "2af44669209ece64c3e78d09a7fbd2a16107c957a1ea49b54b0aa5635f89d574",
+            "calibration": {
+              "samples": 870,
+              "horizon": 30,
+              "pinball": 0.07419743467459544,
+              "coverage80": 0.8574712643678161,
+              "coverage80_strict": 0.8574712643678161,
+              "mean_abs_error": 0.18983697263420207
+            }
+          },
+          {
+            "seed": 54003,
+            "metrics": {
+              "total_handovers": 703.0,
+              "ping_pong_rate": 0.10384068278805121,
+              "outage_rate": 0.0006365740740740741,
+              "total_outage_cell_steps": 11.0,
+              "rt_drop_rate": 0.15306589659355457,
+              "rt_drop_cell_p95": 0.1902359831799146,
+              "rt_drop_cell_cvar05": 0.3367263083332047,
+              "rt_drop_step_cvar10": 0.24627603358324532,
+              "rt_delivered_delay_ms": 18.044901009863178,
+              "effective_tput_mbps": 19.909801876106332,
+              "load_variance": 14.140874742605261,
+              "jain_fairness": 0.503317481213223,
+              "mean_sat_rho": 3.4887454872908097,
+              "rejected_proactive": 0.0,
+              "rejected_mandatory": 0.0,
+              "post_warmup_handovers": 672.0,
+              "post_warmup_ping_pong_rate": 0.08928571428571429,
+              "post_warmup_outage_rate": 0.0003787878787878788,
+              "post_warmup_rt_drop_rate": 0.14867706509837103,
+              "post_warmup_rt_drop_cell_p95": 0.19193573083815377,
+              "post_warmup_rt_drop_cell_cvar05": 0.32680985419742037,
+              "post_warmup_rt_delivered_delay_ms": 17.882357630683778,
+              "post_warmup_effective_tput_mbps": 20.1093559854953,
+              "post_warmup_load_variance": 14.245678353474547,
+              "post_warmup_jain_fairness": 0.506147186248633
+            },
+            "triggers": 2633,
+            "changed_raw": 92,
+            "changed_match": 65,
+            "assignment_sha256": "51542c459b6a103cee8ebec437a5f8ca80bd281c04f0ef116b4d8a7cc13f0067",
+            "calibration": {
+              "samples": 1038,
+              "horizon": 30,
+              "pinball": 0.07277719339227046,
+              "coverage80": 0.8911368015414258,
+              "coverage80_strict": 0.8911368015414258,
+              "mean_abs_error": 0.1826890755433561
+            }
+          }
+        ]
+      }
+    }
+  },
+  "contrasts": {
+    "G minus D": {
+      "standard": {
+        "rt_drop_rate": {
+          "mean": 1.4871723808568271e-05,
+          "ci95": [
+            -0.00314948146511168,
+            0.0031792249127288166
+          ],
+          "per_seed": [
+            -3.686549749060131e-05,
+            0.001313775665283401,
+            -0.0012322949963670948
+          ]
+        },
+        "rt_drop_cell_p95": {
+          "mean": -0.004225972782302014,
+          "ci95": [
+            -0.027547207478502863,
+            0.019095261913898837
+          ],
+          "per_seed": [
+            -0.002291498357415489,
+            0.00404416155839149,
+            -0.014430581547882043
+          ]
+        },
+        "rt_drop_cell_cvar05": {
+          "mean": -0.001249984908844574,
+          "ci95": [
+            -0.006656580236005221,
+            0.004156610418316073
+          ],
+          "per_seed": [
+            -0.0012989556168232497,
+            0.0009505347161180566,
+            -0.003401533825828529
+          ]
+        },
+        "rt_drop_step_cvar10": {
+          "mean": -0.0014175034975799268,
+          "ci95": [
+            -0.009144015907322103,
+            0.00630900891216225
+          ],
+          "per_seed": [
+            -0.0035952936732802643,
+            0.0021446760815913013,
+            -0.0028018929010508176
+          ]
+        },
+        "effective_tput_mbps": {
+          "mean": -0.008382705123668899,
+          "ci95": [
+            -0.23266238993047944,
+            0.21589697968314164
+          ],
+          "per_seed": [
+            0.06498900906142069,
+            0.019070153446154592,
+            -0.10920727787858198
+          ]
+        },
+        "total_handovers": {
+          "mean": 7.0,
+          "ci95": [
+            -73.07250987453081,
+            87.07250987453081
+          ],
+          "per_seed": [
+            29.0,
+            22.0,
+            -30.0
+          ]
+        },
+        "outage_rate": {
+          "mean": 2.3148148148148154e-05,
+          "ci95": [
+            -0.0002050605535090889,
+            0.0002513568498053852
+          ],
+          "per_seed": [
+            0.0001273148148148148,
+            -4.629629629629629e-05,
+            -1.1574074074074058e-05
+          ]
+        },
+        "ping_pong_rate": {
+          "mean": 0.005034011874563732,
+          "ci95": [
+            -0.010456202957744916,
+            0.02052422670687238
+          ],
+          "per_seed": [
+            0.0018916232924015008,
+            0.01221567709083922,
+            0.0009947352404504756
+          ]
+        },
+        "load_variance": {
+          "mean": -0.02539721599578156,
+          "ci95": [
+            -0.15167307792213547,
+            0.10087864593057234
+          ],
+          "per_seed": [
+            -0.08127240463075869,
+            -0.013030545152451167,
+            0.018111301795865176
+          ]
+        }
+      },
+      "stress": {
+        "rt_drop_rate": {
+          "mean": 0.0004842413927805452,
+          "ci95": [
+            -0.004758056885227738,
+            0.005726539670788828
+          ],
+          "per_seed": [
+            -0.0012423085065970674,
+            -0.00014166912016494448,
+            0.0028367018051036474
+          ]
+        },
+        "rt_drop_cell_p95": {
+          "mean": 0.004039109962926797,
+          "ci95": [
+            -0.02301232714318668,
+            0.031090547069040273
+          ],
+          "per_seed": [
+            -0.0023671009369038987,
+            -0.002128229320894459,
+            0.01661266014657875
+          ]
+        },
+        "rt_drop_cell_cvar05": {
+          "mean": 0.001294824752838745,
+          "ci95": [
+            -0.004570758939412566,
+            0.007160408445090057
+          ],
+          "per_seed": [
+            0.001722368739567881,
+            -0.0012509510495163356,
+            0.0034130565684646896
+          ]
+        },
+        "rt_drop_step_cvar10": {
+          "mean": -0.0002025887544653456,
+          "ci95": [
+            -0.014065155612963301,
+            0.013659978104032609
+          ],
+          "per_seed": [
+            -0.004792471905837925,
+            -0.0018244027901149207,
+            0.006009108432556809
+          ]
+        },
+        "effective_tput_mbps": {
+          "mean": -0.020534930005500957,
+          "ci95": [
+            -0.21962897082382715,
+            0.17855911081282522
+          ],
+          "per_seed": [
+            0.0697510239822563,
+            -0.08327728552916014,
+            -0.048078528469599036
+          ]
+        },
+        "total_handovers": {
+          "mean": 25.333333333333332,
+          "ci95": [
+            -48.53931445438364,
+            99.2059811210503
+          ],
+          "per_seed": [
+            42.0,
+            43.0,
+            -9.0
+          ]
+        },
+        "outage_rate": {
+          "mean": -4.243827160493825e-05,
+          "ci95": [
+            -0.00030958581205479615,
+            0.00022470926884491965
+          ],
+          "per_seed": [
+            -1.1574074074074058e-05,
+            -0.00016203703703703703,
+            4.629629629629634e-05
+          ]
+        },
+        "ping_pong_rate": {
+          "mean": 0.003991310426040474,
+          "ci95": [
+            -0.013949848006098213,
+            0.021932468858179163
+          ],
+          "per_seed": [
+            0.0050854703581523775,
+            0.010604087796677236,
+            -0.003715626876708192
+          ]
+        },
+        "load_variance": {
+          "mean": -0.5513998327656813,
+          "ci95": [
+            -0.8081925983091829,
+            -0.29460706722217966
+          ],
+          "per_seed": [
+            -0.6634879736916877,
+            -0.4598147514944628,
+            -0.5308967731108933
+          ]
+        }
+      },
+      "closed": {
+        "rt_drop_rate": {
+          "mean": -0.007265897384936872,
+          "ci95": [
+            -0.01915240995214367,
+            0.004620615182269927
+          ],
+          "per_seed": [
+            -0.011308372320264687,
+            -0.001982806224734651,
+            -0.008506513609811278
+          ]
+        },
+        "rt_drop_cell_p95": {
+          "mean": -0.004104894133704656,
+          "ci95": [
+            -0.03847568345449091,
+            0.030265895187081594
+          ],
+          "per_seed": [
+            -0.01597816676439076,
+            0.011089541023502514,
+            -0.007426056660225722
+          ]
+        },
+        "rt_drop_cell_cvar05": {
+          "mean": -0.005512186030000736,
+          "ci95": [
+            -0.04215808623358303,
+            0.031133714173581562
+          ],
+          "per_seed": [
+            -0.02182738554778918,
+            0.006885817353701418,
+            -0.0015949898959144448
+          ]
+        },
+        "rt_drop_step_cvar10": {
+          "mean": -0.006124552268000886,
+          "ci95": [
+            -0.020145432196695692,
+            0.007896327660693921
+          ],
+          "per_seed": [
+            -0.01004532896510188,
+            0.00034440753705128335,
+            -0.008672735375952062
+          ]
+        },
+        "effective_tput_mbps": {
+          "mean": 0.19997816380599195,
+          "ci95": [
+            -0.2549710433812019,
+            0.6549273709931859
+          ],
+          "per_seed": [
+            0.38352821582187957,
+            0.017247562835102315,
+            0.19915871276099395
+          ]
+        },
+        "total_handovers": {
+          "mean": -5.0,
+          "ci95": [
+            -32.6621868476912,
+            22.662186847691206
+          ],
+          "per_seed": [
+            -3.0,
+            5.0,
+            -17.0
+          ]
+        },
+        "outage_rate": {
+          "mean": 0.00015432098765432098,
+          "ci95": [
+            -0.000924662142876987,
+            0.001233304118185629
+          ],
+          "per_seed": [
+            -0.00028935185185185184,
+            0.0005787037037037037,
+            0.00017361111111111114
+          ]
+        },
+        "ping_pong_rate": {
+          "mean": 0.0016668210210949257,
+          "ci95": [
+            -0.04055663264280751,
+            0.04389027468499736
+          ],
+          "per_seed": [
+            -0.012515964240102179,
+            -0.002990922151330927,
+            0.020507349454717883
+          ]
+        },
+        "load_variance": {
+          "mean": -1.1592612680615926,
+          "ci95": [
+            -3.0919393049487356,
+            0.7734167688255507
+          ],
+          "per_seed": [
+            -1.9486287890015639,
+            -1.136020672029641,
+            -0.393134343153573
+          ]
+        }
+      }
+    }
+  },
+  "selected": null,
+  "decision": "\u4ec5\u590d\u7528\u539f\u6743\u91cd\u8fdb\u884c\u5bf9\u7167\u3002\u5b8c\u6574\u5f00\u53d1\u96c6\u8bc4\u4f30\u540e\u7edf\u4e00\u7b5b\u9009\u3002",
+  "failures": {
+    "D": [],
+    "F": [
+      "standard \u541e\u5410",
+      "standard RT/C5",
+      "\u95ed\u73af RT",
+      "\u95ed\u73af \u5c16\u5cf0",
+      "\u95ed\u73af P95"
+    ],
+    "G": []
+  }
+}
