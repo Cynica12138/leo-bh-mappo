@@ -17,6 +17,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from handover.config import CLOSED_LOOP_NAMES, paper_results_dir
+
+
+def scheduler_title(data):
+    # Files predating the scheduler flag always used MAPPO-APG-Local.
+    return CLOSED_LOOP_NAMES[data.get("service_mode", "mappo_local")]
+
 
 # Clean IEEE-style visual configuration
 plt.rcParams.update(
@@ -575,7 +582,7 @@ def plot_fig6_closed_loop(out_dir: str, fig_dir: str) -> dict | None:
     dur_s = data.get("duration", 30)
     tag = "Closed-Loop Fine-Tuned DRL" if has_cl_ft else "Unified Zero-Shot Transfer"
     fig.suptitle(
-        f"Cross-Timescale Verification Coupled with Frozen Chapter 3 MAPPO-APG-Local "
+        f"Cross-Timescale Verification Coupled with Frozen Chapter 3 {scheduler_title(data)} "
         f"(2 ms, {slots_per_s} slots/s, {dur_s}s, {len(data['seeds'])} Seeds, {tag})",
         fontsize=11.5,
         fontweight="bold",
@@ -746,7 +753,7 @@ def write_markdown_summary(out_dir: str, d1, d2, d3, d4, d5, d6) -> None:
         s6_order += [k for k in d6["results"] if k not in s6_order and k not in ft_order]
         s6_order += [k for k in ft_order if k in d6["results"]]
         _table(
-            f"6a. Cross-Timescale Frozen Chapter 3 MAPPO-APG-Local Closed-Loop — Full Horizon ({d6['duration']}s, {slots_s6} slots/s = exact 1.0 s alignment, {len(d6['seeds'])} Seeds)",
+            f"6a. Cross-Timescale Frozen Chapter 3 {scheduler_title(d6)} Closed-Loop — Full Horizon ({d6['duration']}s, {slots_s6} slots/s = exact 1.0 s alignment, {len(d6['seeds'])} Seeds)",
             d6["results"],
             s6_order,
         )
@@ -947,7 +954,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate Chapter 4 paper figures and summary tables")
     parser.add_argument("--ckpt-dir", type=str, default="handover/checkpoints_paper")
     parser.add_argument("--ft-ckpt-dir", type=str, default=None, help="Optional CL-FT checkpoint dir for Fig 6c adaptation curves")
-    parser.add_argument("--results-dir", type=str, default="handover/results/paper")
+    parser.add_argument("--results-dir", type=str, default=paper_results_dir())
     args = parser.parse_args()
 
     fig_dir = os.path.join(args.results_dir, "figures")

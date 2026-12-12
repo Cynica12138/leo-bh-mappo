@@ -6,21 +6,26 @@ set -euo pipefail
 # OOD Physical Overload-Barrier CoordinatedValuePolicy (x0 = 2.5, lambda_d = 1.5, lambda_rho = 0.75):
 #   1) Suite 1-5 (600 s surrogate, all 11 methods + ablations)
 #   2) Suite 6 (120 s x 5 seeds [1001..1005], FULL 500 slots/s 2 ms MAPPO closed-loop, 5 workers)
-#   3) Regenerates all 12 publication figures + PAPER_SUMMARY.md into isolated handover/results/paper_review_<barrier>/
+#   3) Regenerates all 12 publication figures + PAPER_SUMMARY.md into isolated handover/results/paper_review_<barrier>_<scheduler>/
 #
 # Compatible with macOS default Bash 3.2 and supports full resumability (default OVERWRITE=0).
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+SCHEDULER="${SCHEDULER:-mappo_coop}"
+case "$SCHEDULER" in
+    mappo_coop|mappo_local) ;;
+    *) echo "Expected SCHEDULER=mappo_coop or mappo_local" >&2; exit 2 ;;
+esac
 PYTHON_BIN="${PYTHON_BIN:-.venv/bin/python}"
 if [ ! -x "$PYTHON_BIN" ]; then
     PYTHON_BIN="$(command -v python3)"
 fi
 
 CKPT_DIR="${CKPT_DIR:-handover/checkpoints_paper}"
-BARRIER="${BARRIER:-linear}"
-RESULTS_DIR="${RESULTS_DIR:-handover/results/paper_review_${BARRIER}}"
+BARRIER="${BARRIER:-adaptive}"
+RESULTS_DIR="${RESULTS_DIR:-handover/results/paper_review_${BARRIER}_${SCHEDULER}}"
 
 SURR_THREADS="${SURR_THREADS:-4}"
 CLOSED_LOOP_DURATION="${CLOSED_LOOP_DURATION:-120}"
@@ -45,7 +50,7 @@ echo " Checkpoints    : $CKPT_DIR (existing 600-ep V2 weights)"
 echo " Results Dir    : $RESULTS_DIR (isolated; handover/results/paper untouched)"
 echo " OOD Barrier    : ${BARRIER} x0=2.5 (smooth_load_norm breakpoint), w_d=1.5, w_rho=0.75"
 echo " Suite 1-5      : 600s surrogate (threads=${SURR_THREADS})"
-echo " Suite 6        : ${CLOSED_LOOP_DURATION}s x ${#CL_SEEDS_ARR[@]} seeds (${CLOSED_LOOP_SEEDS}), 500 slots/s, workers=${CLOSED_LOOP_WORKERS}"
+echo " Suite 6        : ${SCHEDULER} ${CLOSED_LOOP_DURATION}s x ${#CL_SEEDS_ARR[@]} seeds (${CLOSED_LOOP_SEEDS}), 500 slots/s, workers=${CLOSED_LOOP_WORKERS}"
 echo "========================================================================="
 
 echo "[Step 1/3] Running Suite 1-5 (600 s surrogate) ..."
@@ -66,7 +71,7 @@ export MKL_NUM_THREADS="$CLOSED_LOOP_THREADS"
 export VECLIB_MAXIMUM_THREADS="$CLOSED_LOOP_THREADS"
 "$PYTHON_BIN" -m handover.run_paper_experiments \
     --barrier "$BARRIER" \
-    --suites closed_loop \
+    --closed-loop-scheduler "$SCHEDULER" --suites closed_loop \
     --ckpt-dir "$CKPT_DIR" \
     --out-dir "$RESULTS_DIR" \
     --closed-loop-duration "$CLOSED_LOOP_DURATION" \

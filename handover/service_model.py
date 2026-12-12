@@ -11,7 +11,7 @@ import math
 import numpy as np
 
 import config as base_cfg
-from handover.config import HandoverConfig
+from handover.config import DEFAULT_CLOSED_LOOP_MODE, HandoverConfig
 from handover.geometry import GroundCellLayout, TopologySnapshot
 from handover.channel import DynamicChannelModel
 from handover.traffic import TrafficSnapshot
@@ -300,7 +300,7 @@ class MicroSlotServiceModel:
         cfg: HandoverConfig,
         layout: GroundCellLayout,
         channel: DynamicChannelModel,
-        scheduler_mode: str = "mappo_local",
+        scheduler_mode: str = DEFAULT_CLOSED_LOOP_MODE,
         ckpt_path: str | None = None,
     ):
         self.cfg = cfg
@@ -316,6 +316,10 @@ class MicroSlotServiceModel:
             self.policy = DynamicUSWGPAdapter()
         else:
             raise ValueError(f"Unknown MicroSlot scheduler_mode: {scheduler_mode}")
+
+        if isinstance(self.policy, DynamicMAPPOAdapter):
+            if self.policy.coop_power_gnn != (scheduler_mode == "mappo_coop"):
+                raise ValueError(f"{scheduler_mode} does not match checkpoint {self.policy.ckpt_path}")
 
         # Persistent user-level queues (never reset on handover!)
         self.U = 0

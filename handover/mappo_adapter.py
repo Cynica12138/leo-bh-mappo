@@ -94,6 +94,9 @@ class DynamicMAPPOAdapter:
         if n_act == 0:
             return np.zeros((0, j_dim), dtype=np.float32), np.zeros((0, j_dim), dtype=np.float32)
 
+        # A missing coupling matrix would silently route the actor to its local power head.
+        if self.coop_power_gnn and (E_mat is None or E_mat.shape != (n_act * j_dim, n_act * j_dim)):
+            raise ValueError("MAPPO-CoopGNN requires a full beam-to-beam coupling matrix E_mat")
         if F_rich.shape[-1] < self.node_dim:
             raise ValueError(
                 f"MAPPO checkpoint expects node_dim={self.node_dim}, but received F_rich with dim={F_rich.shape[-1]}. "

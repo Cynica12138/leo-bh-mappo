@@ -207,6 +207,7 @@ class TestPhase9ClosedLoopFineTuning(unittest.TestCase):
                 out_dir=res_dir,
                 overwrite=True,
                 ft_ckpt_dir=ft_dir,
+                service_mode="mappo_local",
                 duration_s=2,
                 seeds=[1001],
                 workers=2,

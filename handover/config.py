@@ -6,6 +6,15 @@ import math
 import config as base_cfg
 
 
+# Published Chapter 3 actor for the 2 ms loop. Keep the local actor for ablations.
+DEFAULT_CLOSED_LOOP_MODE = "mappo_coop"
+CLOSED_LOOP_NAMES = {"mappo_coop": "MAPPO-CoopGNN", "mappo_local": "MAPPO-APG-Local"}
+
+
+def paper_results_dir(mode=DEFAULT_CLOSED_LOOP_MODE):
+    return f"handover/results/paper_{mode}"
+
+
 # Physical constants
 EARTH_RADIUS_M = 6371.0e3
 EARTH_MU = 3.986004418e14          # m^3 / s^2

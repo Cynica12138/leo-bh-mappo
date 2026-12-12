@@ -7,7 +7,7 @@ Runs all 6 paper experiment suites under matched seeds and unified physical/admi
   3. load_sweep    : 600 s offered-rate sweep [20, 28, 36, 44] Mbps + hotspot-drift (3 seeds, 11 methods)
   4. robustness    : 600 s shadowing scale [0.67, 1.0, 1.5, 2.0] & tau_HO [0, 15, 30, 50] ms (3 seeds, 11 methods)
   5. constellation : 600 s constellation density generalization (tight_45n, standard_47n, dense_35n; 3 seeds, 11 methods)
-  6. closed_loop   : Mode B cross-timescale closed-loop coupled with frozen Chapter 3 MAPPO-APG-Local (FULL 500 slots/s, 5 seeds)
+  6. closed_loop   : Mode B cross-timescale closed-loop coupled with frozen Chapter 3 MAPPO-CoopGNN by default (FULL 500 slots/s, 5 seeds)
 """
 
 import argparse
@@ -17,7 +17,7 @@ import os
 import time
 import torch
 
-from handover.config import HandoverConfig
+from handover.config import CLOSED_LOOP_NAMES, DEFAULT_CLOSED_LOOP_MODE, HandoverConfig, paper_results_dir
 from handover.baselines import (
     MaxRVTPolicy,
     ISAHOPolicy,
@@ -26,7 +26,7 @@ from handover.baselines import (
     RHSTGPolicy,
 )
 from handover.coordination import CoordinatedValuePolicy, MCMFAtomicPolicy
-from handover.eval_cache import evaluation_record, matching_results
+from handover.eval_cache import evaluation_record, file_digest, matching_results
 from handover.evaluate import load_drl_agent as _load_drl_agent, run_policy_episodes
 
 
@@ -413,6 +413,7 @@ def _eval_closed_loop_worker(
     seeds: list[int],
     duration_s: int,
     threads: int,
+    service_mode: str,
 ) -> tuple[str, dict | None, float]:
     """Top-level spawn-safe worker evaluating one policy in the real 2 ms MAPPO closed-loop."""
     torch.set_num_threads(max(1, int(threads)))
@@ -421,14 +422,14 @@ def _eval_closed_loop_worker(
     pol, force_only, traffic_aware = _instantiate_closed_loop_policy(spec, cfg)
     if pol is None:
         return label, None, 0.0
-    record = evaluation_record(pol, cfg, seeds, duration_s, "mappo_local", force_only, traffic_aware)
+    record = evaluation_record(pol, cfg, seeds, duration_s, service_mode, force_only, traffic_aware)
     t0 = time.perf_counter()
     res = run_policy_episodes(
         pol,
         cfg,
         seeds=seeds,
         duration_s=duration_s,
-        service_mode="mappo_local",
+        service_mode=service_mode,
         force_only_trigger=force_only,
         traffic_aware_trigger=traffic_aware,
         micro_slots_override=None,
@@ -476,27 +477,33 @@ def run_suite_closed_loop(
     seeds: list[int] | None = None,
     workers: int = 1,
     threads: int = 1,
-    barrier: str = "linear",
+    barrier: str = "adaptive",
+    service_mode: str = DEFAULT_CLOSED_LOOP_MODE,
 ) -> None:
+    if service_mode not in CLOSED_LOOP_NAMES:
+        raise ValueError(f"Unsupported closed-loop scheduler {service_mode}")
     path = os.path.join(out_dir, "suite6_mappo_closed_loop.json")
     prev = _load_existing(path, overwrite)
     seeds = list(seeds) if seeds is not None else [1001, 1002, 1003, 1004, 1005]
     duration_s = int(duration_s)
-    micro_slots = 500  # Full 500 x 2ms slots = exact 1.0 s micro service per 1.0 s orbit step
     cfg_kwargs = dict(constellation_name="tight_45n", episode_duration_s=duration_s, num_users=200, input_rate_mbps=28.0)
 
     specs, order_s6 = _build_closed_loop_specs(ckpt_dir, ft_ckpt_dir, barrier)
     cfg = HandoverConfig(**cfg_kwargs)
+    micro_slots = cfg.slots_per_macro
+    scheduler_path = getattr(cfg, service_mode + "_ckpt")
+    scheduler_hash = file_digest(scheduler_path)
+    scheduler_name = CLOSED_LOOP_NAMES[service_mode]
     candidates = prev.get("results", {}) if prev else {}
     records = {}
     for sp in specs:
         if sp[0] in candidates:
             pol, force, traffic = _instantiate_closed_loop_policy(sp, cfg)
-            records[sp[0]] = evaluation_record(pol, cfg, seeds, duration_s, "mappo_local", force, traffic)
+            records[sp[0]] = evaluation_record(pol, cfg, seeds, duration_s, service_mode, force, traffic)
     existing = matching_results(candidates, records)
     pending = [sp for sp in specs if sp[0] not in existing]
     title = (
-        f"Suite 6: Frozen Chapter 3 MAPPO-APG-Local 2ms Closed-Loop "
+        f"Suite 6: Frozen Chapter 3 {scheduler_name} 2ms Closed-Loop "
         f"({len(seeds)} seeds, {duration_s}s, FULL {micro_slots} slots/s, workers={workers})"
     )
 
@@ -504,7 +511,10 @@ def run_suite_closed_loop(
         return {
             "suite": "closed_loop",
             "barrier": barrier,
-            "service_mode": "mappo_local",
+            "service_mode": service_mode,
+            "scheduler": scheduler_name,
+            "scheduler_checkpoint": scheduler_path,
+            "scheduler_sha256": scheduler_hash,
             "seeds": seeds,
             "duration": duration_s,
             "warmup_exclude_s": 10,
@@ -536,7 +546,7 @@ def run_suite_closed_loop(
         worker_threads = max(1, int(threads))
         with ProcessPoolExecutor(max_workers=int(workers)) as pool:
             futs = {
-                pool.submit(_eval_closed_loop_worker, sp, cfg_kwargs, seeds, duration_s, worker_threads): sp[0]
+                pool.submit(_eval_closed_loop_worker, sp, cfg_kwargs, seeds, duration_s, worker_threads, service_mode): sp[0]
                 for sp in pending
             }
             for fut in as_completed(futs):
@@ -547,7 +557,7 @@ def run_suite_closed_loop(
                     _save_json(path, _build_payload(out))
     else:
         for sp in pending:
-            label, res, elapsed = _eval_closed_loop_worker(sp, cfg_kwargs, seeds, duration_s, threads)
+            label, res, elapsed = _eval_closed_loop_worker(sp, cfg_kwargs, seeds, duration_s, threads, service_mode)
             if res is not None:
                 out[label] = res
                 _log_row(label, res, elapsed)
@@ -568,7 +578,7 @@ SUITE_MAP = {
 
 def main():
     parser = argparse.ArgumentParser(description="Run Chapter 4 paper evaluation suites")
-    parser.add_argument("--barrier", choices=["off", "linear", "smooth", "adaptive"], default="linear")
+    parser.add_argument("--barrier", choices=["off", "linear", "smooth", "adaptive"], default="adaptive")
     parser.add_argument("--suites", nargs="+", default=["all"], choices=["all"] + list(SUITE_MAP.keys()))
     parser.add_argument("--ckpt-dir", type=str, default="handover/checkpoints_paper")
     parser.add_argument(
@@ -577,15 +587,18 @@ def main():
         default=None,
         help="Optional closed-loop fine-tuned checkpoint directory evaluated alongside zero-shot models in Suite 6",
     )
+    parser.add_argument("--closed-loop-scheduler", choices=tuple(CLOSED_LOOP_NAMES), default=DEFAULT_CLOSED_LOOP_MODE,
+                        help="Frozen scheduler shared by every method in Suite 6 (default: mappo_coop)")
     parser.add_argument("--closed-loop-duration", type=int, default=120, help="Suite 6 episode duration in seconds (default: 120)")
     parser.add_argument("--closed-loop-seeds", nargs="+", type=int, default=[1001, 1002, 1003, 1004, 1005])
     parser.add_argument("--closed-loop-workers", type=int, default=1, help="Parallel worker processes for Suite 6 evaluation")
-    parser.add_argument("--out-dir", type=str, default="handover/results/paper")
+    parser.add_argument("--out-dir", type=str, default=None)
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args()
 
     torch.set_num_threads(max(1, args.threads))
+    args.out_dir = args.out_dir or paper_results_dir(args.closed_loop_scheduler)
     os.makedirs(args.out_dir, exist_ok=True)
     selected = list(SUITE_MAP.keys()) if "all" in args.suites else args.suites
     for s in selected:
@@ -599,6 +612,7 @@ def main():
                 seeds=args.closed_loop_seeds,
                 workers=args.closed_loop_workers,
                 threads=args.threads,
+                service_mode=args.closed_loop_scheduler,
                 barrier=args.barrier,
             )
         else:

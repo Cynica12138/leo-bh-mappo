@@ -7,6 +7,11 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+SCHEDULER="${SCHEDULER:-mappo_coop}"
+case "$SCHEDULER" in
+    mappo_coop|mappo_local) ;;
+    *) echo "Expected SCHEDULER=mappo_coop or mappo_local" >&2; exit 2 ;;
+esac
 PYTHON_BIN="${PYTHON_BIN:-.venv/bin/python}"
 if [ ! -x "$PYTHON_BIN" ]; then
     PYTHON_BIN="$(command -v python3)"
@@ -178,20 +183,20 @@ export MKL_NUM_THREADS="$EVAL_THREADS"
 export VECLIB_MAXIMUM_THREADS="$EVAL_THREADS"
 "$PYTHON_BIN" -m handover.run_paper_experiments \
     --ckpt-dir "$SAVE_DIR" \
-    --out-dir handover/results/paper \
-    --suites main ablation load_sweep robustness constellation closed_loop \
+    --out-dir "handover/results/paper_${SCHEDULER}" \
+    --closed-loop-scheduler "$SCHEDULER" --suites main ablation load_sweep robustness constellation closed_loop \
     --threads "$EVAL_THREADS" \
     --overwrite
 
 echo "[Plot] Regenerating all publication figures and PAPER_SUMMARY.md ..."
 "$PYTHON_BIN" -m handover.plot_results \
     --ckpt-dir "$SAVE_DIR" \
-    --results-dir handover/results/paper
+    --results-dir "handover/results/paper_${SCHEDULER}"
 
 echo "[Test] Running Chapter 4 unit test regression suite ..."
 "$PYTHON_BIN" -m unittest discover -s handover/tests -p "test_phase*.py" -v
 
 echo "====================================================================="
 echo " All 600-ep training, 6-suite evaluation, plots, and tests PASSED!"
-echo " Review handover/results/paper/PAPER_SUMMARY.md and fig1b_reward_curves.png"
+echo " Review handover/results/paper_${SCHEDULER}/PAPER_SUMMARY.md and fig1b_reward_curves.png"
 echo "====================================================================="

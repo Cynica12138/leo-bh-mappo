@@ -8,6 +8,11 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+SCHEDULER="${SCHEDULER:-mappo_coop}"
+case "$SCHEDULER" in
+    mappo_coop|mappo_local) ;;
+    *) echo "Expected SCHEDULER=mappo_coop or mappo_local" >&2; exit 2 ;;
+esac
 PYTHON_BIN="${PYTHON_BIN:-.venv/bin/python}"
 if [ ! -x "$PYTHON_BIN" ]; then
     PYTHON_BIN="$(command -v python3)"
@@ -15,7 +20,7 @@ fi
 
 BASE_CKPT_DIR="${BASE_CKPT_DIR:-handover/checkpoints_paper}"
 SAVE_DIR="${SAVE_DIR:-handover/checkpoints_paper_v2}"
-RESULTS_DIR="${RESULTS_DIR:-handover/results/paper_v2}"
+RESULTS_DIR="${RESULTS_DIR:-handover/results/paper_v2_${SCHEDULER}}"
 
 EPISODES="${EPISODES:-600}"
 TRAIN_DURATION="${TRAIN_DURATION:-120}"
@@ -205,7 +210,7 @@ export VECLIB_MAXIMUM_THREADS="$EVAL_THREADS"
 "$PYTHON_BIN" -m handover.run_paper_experiments \
     --ckpt-dir "$SAVE_DIR" \
     --out-dir "$RESULTS_DIR" \
-    --suites main ablation load_sweep robustness constellation closed_loop \
+    --closed-loop-scheduler "$SCHEDULER" --suites main ablation load_sweep robustness constellation closed_loop \
     --threads "$EVAL_THREADS" \
     --overwrite
 

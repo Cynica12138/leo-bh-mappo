@@ -4,7 +4,7 @@ set -euo pipefail
 # Turnkey Chapter 4 Suite 6 Closed-Loop Fine-Tuning & Evaluation Runner (Mac mini).
 # Implements Proposal A + C:
 #   - Proposal A: Matched-budget fine-tuning of TRA-HGDRL and all 4 DRL baselines
-#     directly inside the frozen Chapter 3 2 ms MAPPO-APG-Local closed-loop (500 slots/s),
+#     directly inside the frozen Chapter 3 2 ms MAPPO-CoopGNN closed-loop by default (500 slots/s),
 #     with 30% surrogate replay mixing (anti-forgetting), disjoint train/val/test seeds,
 #     and zero-shot ep=0 validation anchoring.
 #   - Proposal C: Upgraded Suite 6 protocol (120 s x 5 seeds [1001..1005]) reporting both
@@ -17,14 +17,19 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+SCHEDULER="${SCHEDULER:-mappo_coop}"
+case "$SCHEDULER" in
+    mappo_coop|mappo_local) ;;
+    *) echo "Expected SCHEDULER=mappo_coop or mappo_local" >&2; exit 2 ;;
+esac
 PYTHON_BIN="${PYTHON_BIN:-.venv/bin/python}"
 if [ ! -x "$PYTHON_BIN" ]; then
     PYTHON_BIN="$(command -v python3)"
 fi
 
 INIT_CKPT_DIR="${INIT_CKPT_DIR:-handover/checkpoints_paper}"
-FT_SAVE_DIR="${FT_SAVE_DIR:-handover/checkpoints_paper_cl}"
-RESULTS_DIR="${RESULTS_DIR:-handover/results/paper_cl}"
+FT_SAVE_DIR="${FT_SAVE_DIR:-handover/checkpoints_paper_cl_${SCHEDULER}}"
+RESULTS_DIR="${RESULTS_DIR:-handover/results/paper_cl_${SCHEDULER}}"
 
 # Closed-loop fine-tuning hyperparameters (identical budget for all 5 DRL models)
 EPISODES="${EPISODES:-100}"
@@ -76,7 +81,7 @@ echo " Init Ckpt Dir   : $INIT_CKPT_DIR (read-only V2 zero-shot checkpoints)"
 echo " FT Save Dir     : $FT_SAVE_DIR (isolated)"
 echo " Results Dir     : $RESULTS_DIR (isolated)"
 echo " Models (5)      : ${FT_ALGOS[*]}"
-echo " FT Budget       : ${EPISODES} eps x ${TRAIN_DURATION}s in full 500-slot/s mappo_local"
+echo " FT Budget       : ${EPISODES} eps x ${TRAIN_DURATION}s in full 500-slot/s ${SCHEDULER}"
 echo " FT Hyperparams  : lr=${LR}, eps=${EPS_START}->${EPS_END}, surr_mix=${SURROGATE_MIX_FRAC}, seed_off=${TRAIN_SEED_OFFSET}"
 echo " Val Protocol    : seeds=(${VAL_SEEDS}), dur=${VAL_DURATION}s, every=${VAL_EVERY} eps"
 echo " Suite 6 Eval    : dur=${EVAL_DURATION}s, seeds=(${EVAL_SEEDS}), workers=${EVAL_WORKERS}"
@@ -96,7 +101,7 @@ with open('$hist_file') as f:
     d = json.load(f)
 hist = d.get('history', [])
 max_ep = max((int(r.get('episode', 0)) for r in hist), default=-1)
-sys.exit(0 if max_ep >= int($EPISODES) else 1)
+sys.exit(0 if max_ep >= int($EPISODES) and d.get('service_mode') == '$SCHEDULER' else 1)
 "
 }
 
@@ -123,7 +128,7 @@ run_one_ft() {
     "$PYTHON_BIN" -m handover.train \
         --algos "$algo" \
         --preset tight_45n \
-        --service-mode mappo_local \
+        --service-mode "$SCHEDULER" \
         --init-ckpt-dir "$INIT_CKPT_DIR" \
         --train-seed-offset "$TRAIN_SEED_OFFSET" \
         --surrogate-mix-frac "$SURROGATE_MIX_FRAC" \
@@ -226,7 +231,7 @@ if [ "$OVERWRITE_EVAL" = "1" ]; then
 fi
 
 "$PYTHON_BIN" -m handover.run_paper_experiments \
-    --suites closed_loop \
+    --closed-loop-scheduler "$SCHEDULER" --suites closed_loop \
     --ckpt-dir "$INIT_CKPT_DIR" \
     --ft-ckpt-dir "$FT_SAVE_DIR" \
     --closed-loop-duration "$EVAL_DURATION" \

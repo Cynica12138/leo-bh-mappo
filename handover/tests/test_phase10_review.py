@@ -168,7 +168,7 @@ class ReviewTests(unittest.TestCase):
                 seen.append(spec[0])
                 return spec[0], None, 0.
             with patch("handover.run_paper_experiments._eval_closed_loop_worker", side_effect=skip):
-                run_suite_closed_loop(td, td, seeds=seeds)
+                run_suite_closed_loop(td, td, seeds=seeds, service_mode="mappo_local")
             self.assertNotIn("MCMF-HO", seen)
             self.assertIn("RA-HO", seen)
             self.assertEqual(list(json.loads(filename.read_text())["results"]), ["MCMF-HO"])
