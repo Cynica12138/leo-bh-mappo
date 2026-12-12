@@ -1,0 +1,17 @@
+{
+  "protocol": {
+    "gamma": 0.85,
+    "seed": 42,
+    "episodes": 120,
+    "duration": 120,
+    "updates": 32,
+    "batch": 128,
+    "learning_rate": 0.0003,
+    "micro_every": 0,
+    "validate_every": 15,
+    "base_sha256": "a204f1a2a037320089bf9dfee20bb987229ca24fbbd61c4d8f033720be073f0f",
+    "code_sha256": "f39066e55c6fd95f7a48f7bc62928c58e387532aec23bffdf541d6a20087ed92"
+  },
+  "best_epoch": 120,
+  "best_pinball": 0.03963139997611593
+}
