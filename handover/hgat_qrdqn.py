@@ -328,15 +328,18 @@ class TRAHGDRLNet(nn.Module):
         return v + (a - a_mean)
 
     def forward(self, batch: dict[str, torch.Tensor]) -> tuple[torch.Tensor, torch.Tensor | None]:
-        act_feat, h_self = self._encode_actions(batch)
+        return self.reward_quantiles(*self._encode_actions(batch), batch["action_mask"])
+
+    def reward_quantiles(self, act_feat, h_self, action_mask):
+        """Score already encoded actions so an optional cost head can reuse the same features."""
         q1 = self.q_head_1(act_feat)  # (B, 1 + C, N_q)
         if self.dueling and self.v_head_1 is not None:
-            q1 = self._combine_dueling(q1, self.v_head_1, h_self, batch["action_mask"])
+            q1 = self._combine_dueling(q1, self.v_head_1, h_self, action_mask)
         q2 = None
         if self.q_head_2 is not None:
             q2 = self.q_head_2(act_feat)
             if self.dueling and self.v_head_2 is not None:
-                q2 = self._combine_dueling(q2, self.v_head_2, h_self, batch["action_mask"])
+                q2 = self._combine_dueling(q2, self.v_head_2, h_self, action_mask)
         return q1, q2
 
 

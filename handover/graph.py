@@ -46,6 +46,9 @@ class CellGraphObs:
     rt_urg: float                # u_m^RT(t)
     is_mandatory: bool
 
+    # Decision-time scalar for the optional risk weight. No change to the encoder dimensions.
+    rt_drop: float = 0.0
+
     def copy(self) -> "CellGraphObs":
         return CellGraphObs(
             cell_id=self.cell_id,
@@ -66,6 +69,7 @@ class CellGraphObs:
             rt_frac=self.rt_frac,
             rt_urg=self.rt_urg,
             is_mandatory=self.is_mandatory,
+            rt_drop=self.rt_drop,
         )
 
 
@@ -299,6 +303,7 @@ def build_cell_graph_obs_batch(
                 rt_frac=float(env.traffic.cell_rt_frac[cell_id]),
                 rt_urg=float(env.cell_rt_urg[cell_id]),
                 is_mandatory=bool(trig.i_force[cell_id] > 0),
+                rt_drop=float(env.cell_recent_rt_drop[cell_id]) if traffic_aware else 0.0,
             )
         )
     return obs_list
@@ -334,4 +339,5 @@ def collate_cell_graphs(obs_list: list[CellGraphObs]) -> dict[str, np.ndarray]:
         "cur_sat_cand_pos": np.array([o.cur_sat_cand_pos for o in obs_list], dtype=np.int64),
         "rt_frac": np.array([o.rt_frac for o in obs_list], dtype=np.float32),
         "rt_urg": np.array([o.rt_urg for o in obs_list], dtype=np.float32),
+        "rt_drop": np.array([o.rt_drop for o in obs_list], dtype=np.float32),
     }

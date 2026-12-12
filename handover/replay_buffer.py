@@ -162,3 +162,70 @@ class StratifiedSMDPReplayBuffer:
 
     def sample(self, batch_size: int, rng: np.random.Generator) -> dict[str, np.ndarray]:
         return self.collate_transitions(self.sample_transitions(batch_size, rng))
+
+
+class FrozenCostReplay:
+    """Compact on-policy SMDP intervals for a *frozen* feature extractor.
+
+    Only executed, representable actions start/end intervals. A masked fallback
+    or outage still contributes to the previous action's elapsed time and cost.
+    Time-limit tails are discarded. No change to the legacy reward replay.
+    """
+
+    def __init__(self, cells: int, feature_dim: int, gamma: float, capacity: int = 32768):
+        self.gamma = gamma
+        self.features = np.empty((capacity, feature_dim), np.float32)
+        self.next_features = np.empty_like(self.features)
+        self.cost = np.empty(capacity, np.float32)
+        self.discount = np.empty(capacity, np.float32)
+        self.size = self.cursor = 0
+        self.pending = np.zeros((cells, feature_dim), np.float32)
+        self.valid = np.zeros(cells, bool)
+        self.returns = np.zeros(cells, np.float64)
+        self.steps = np.zeros(cells, np.int64)
+        self.observed = np.zeros(cells, bool)
+        self.reset_episode()
+
+    def reset_episode(self):
+        self.valid.fill(False)
+        self.returns.fill(0)
+        self.steps.fill(0)
+        self.observed.fill(False)
+        self.accepted = self.empty = self.unassigned = self.masked = 0
+
+    def step(self, executed, service, admission, triggered):
+        """Close old intervals before crediting the current second to the new decision."""
+        for m in triggered:
+            if m not in executed:
+                if admission.new_cell_sat_id[m] < 0:
+                    self.unassigned += 1
+                else:
+                    self.masked += 1
+        for m, feature in executed.items():
+            if self.valid[m] and self.observed[m]:
+                i = self.cursor
+                self.features[i] = self.pending[m]
+                self.next_features[i] = feature
+                self.cost[i] = self.returns[m]
+                self.discount[i] = self.gamma ** int(self.steps[m])
+                self.cursor = (i + 1) % len(self.cost)
+                self.size = min(self.size + 1, len(self.cost))
+                self.accepted += 1
+            elif self.valid[m]:
+                self.empty += 1
+            self.pending[m] = feature
+            self.valid[m] = True
+            self.observed[m] = False
+            self.returns[m] = 0.0
+            self.steps[m] = 0
+        exits = service.cell_served_rt_pkts + service.cell_expired_rt_pkts
+        measured = self.valid & (exits > 1e-9)
+        self.observed |= measured
+        self.returns[measured] += self.gamma ** self.steps[measured] * service.cell_rt_drop_rate[measured]
+        self.steps[self.valid] += 1
+
+    def sample(self, rng, batch_size):
+        if not self.size:
+            raise ValueError("No completed RT intervals")
+        i = rng.integers(0, self.size, size=batch_size)
+        return self.features[i], self.next_features[i], self.cost[i], self.discount[i]
