@@ -156,8 +156,13 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
     """Wraps any DRLHandoverAgent with the unified capacity-constrained atomic batch matcher.
 
     Uses the network's exact learned action values (expected Q for MA-HGDQN, adaptive CVaR-Q
-    for TRA-HGDRL) as edge utilities in solve_capacity_matching(), enabling a clean controlled
-    comparison against handcrafted MCMF-HO under identical hard-capacity coordination.
+    for TRA-HGDRL) as edge utilities in solve_capacity_matching(), augmented with an OOD
+    physical overload barrier aligned to smooth_load_norm's linear-to-log breakpoint x0 = 2.5:
+      - Inside the linear in-distribution regime (d_nm <= x0, rho_fix <= x0): barrier is
+        strictly zero, preserving pure learned HGAT + CVaR preferences and never penalizing Stay.
+      - Above x0 (extreme shadowing or exact 3D Bessel inter-satellite CCI spikes): linear
+        overload penalties compensate for logarithmic feature compression and Q-value saturation.
+    Traffic-blind ablations (agent.traffic_aware == False) automatically disable load barriers.
     """
 
     bypass_trigger_gate = False
@@ -168,13 +173,39 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
         agent: DRLHandoverAgent,
         name: str | None = None,
         sat_bal_tiebreak: float = 0.0,
+        ood_thresh: float = 2.5,
+        ood_d_weight: float = 1.5,
+        ood_rho_weight: float = 0.75,
     ):
         self.agent = agent
         self.name = name if name is not None else f"{agent.name}+Coord"
         self.sat_bal_tiebreak = float(sat_bal_tiebreak)
+        self.ood_thresh = float(ood_thresh)
+        self.ood_d_weight = float(ood_d_weight)
+        self.ood_rho_weight = float(ood_rho_weight)
 
     def reset(self) -> None:
         self.agent.reset()
+
+    def _use_ood_barrier(self) -> bool:
+        return bool(getattr(self.agent, "traffic_aware", True))
+
+    def _build_sat_cost_fn(self) -> Callable[[int, int, int, float], float] | None:
+        use_ood = self._use_ood_barrier() and (self.ood_rho_weight > 0.0)
+        use_tie = self.sat_bal_tiebreak > 0.0
+        if not (use_ood or use_tie):
+            return None
+        w_tie = self.sat_bal_tiebreak
+        w_rho = self.ood_rho_weight
+        x0 = self.ood_thresh
+
+        def _sat_cost(_n: int, kf: int, l: int, rf: float) -> float:
+            c = w_tie * float(kf + l) if use_tie else 0.0
+            if use_ood and rf > x0:
+                c += w_rho * (rf - x0)
+            return c
+
+        return _sat_cost
 
     def _build_edge_utilities(
         self,
@@ -189,6 +220,9 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
         snap = out.snap
         trig = out.trigger
         eps = float(getattr(self.agent, "epsilon", 0.0)) if rng is not None else 0.0
+        use_d_barrier = self._use_ood_barrier() and (self.ood_d_weight > 0.0)
+        w_d = self.ood_d_weight
+        x0 = self.ood_thresh
 
         edge_utilities: dict[int, dict[int, float]] = {}
         for idx, raw_m in enumerate(trig_cells):
@@ -201,7 +235,6 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
             valid_acts = [a for a in range(len(scores_m)) if obs_m.action_mask[a] > 0.5]
             valid_vals = [float(scores_m[a]) for a in valid_acts]
             min_valid = min(valid_vals) if valid_vals else -10.0
-            max_valid = max(valid_vals) if valid_vals else 0.0
 
             # Map valid learned actions (Stay -> cur_sat_local; 1..C -> cand_local_sats[c])
             if obs_m.action_mask[0] > 0.5 and obs_m.cur_sat_local >= 0 and snap.V_geo[obs_m.cur_sat_local, m] == 1:
@@ -211,13 +244,6 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
                 sat_loc = int(obs_m.cand_local_sats[c])
                 if sat_loc >= 0 and obs_m.action_mask[1 + c] > 0.5:
                     u_map[sat_loc] = float(scores_m[1 + c])
-
-            # Capacity-feasible epsilon-exploration: boost a random valid action before MCMF matching
-            if eps > 0.0 and rng is not None and len(valid_acts) > 1 and float(rng.random()) < eps:
-                a_rand = int(rng.choice(valid_acts))
-                sat_rand = int(obs_m.cur_sat_local) if a_rand == 0 else int(obs_m.cand_local_sats[a_rand - 1])
-                if sat_rand in u_map:
-                    u_map[sat_rand] = max_valid + 2.5
 
             # Assign strict fallback utility to remaining visible satellites (below all valid learned actions,
             # well above overflow -1000.0) so maximum connectivity is preserved without distorting learned preferences.
@@ -233,6 +259,20 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
                     else:
                         u_map[n] = min_valid - 15.0 + 0.5 * min(float(snap.rvt_s[n, m]) / 120.0, 1.0)
 
+            # OOD physical per-link overload barrier (strictly zero when d_nm <= x0 = 2.5)
+            if use_d_barrier:
+                for n in list(u_map.keys()):
+                    d_ex = float(out.d_nm[n, m]) - x0
+                    if d_ex > 0.0:
+                        u_map[n] -= w_d * d_ex
+
+            # Capacity-feasible epsilon-exploration: boost a random valid action before MCMF matching
+            if eps > 0.0 and rng is not None and len(valid_acts) > 1 and float(rng.random()) < eps:
+                a_rand = int(rng.choice(valid_acts))
+                sat_rand = int(obs_m.cur_sat_local) if a_rand == 0 else int(obs_m.cand_local_sats[a_rand - 1])
+                if sat_rand in u_map:
+                    u_map[sat_rand] = max(u_map.values()) + 2.5
+
             edge_utilities[m] = u_map
         return edge_utilities
 
@@ -245,11 +285,7 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
             return np.full(cfg.M, -1, dtype=np.int32), [[] for _ in range(cfg.M)]
 
         edge_utilities = self._build_edge_utilities(out, env, trig_cells, obs_list, masked_scores, rng=None)
-
-        sat_cost_fn = None
-        if self.sat_bal_tiebreak > 0.0:
-            w_tie = self.sat_bal_tiebreak
-            sat_cost_fn = lambda _n, kf, l, _rf: w_tie * float(kf + l)
+        sat_cost_fn = self._build_sat_cost_fn()
 
         return solve_capacity_matching(
             out=out,
@@ -272,10 +308,7 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
             return np.full(cfg.M, -1, dtype=np.int32), [[] for _ in range(cfg.M)], {}
 
         edge_utilities = self._build_edge_utilities(out, env, trig_cells, obs_list, masked_scores, rng=rng)
-        sat_cost_fn = None
-        if self.sat_bal_tiebreak > 0.0:
-            w_tie = self.sat_bal_tiebreak
-            sat_cost_fn = lambda _n, kf, l, _rf: w_tie * float(kf + l)
+        sat_cost_fn = self._build_sat_cost_fn()
 
         prop, fallbacks = solve_capacity_matching(
             out=out,

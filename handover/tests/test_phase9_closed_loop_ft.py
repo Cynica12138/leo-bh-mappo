@@ -84,6 +84,50 @@ class TestPhase9ClosedLoopFineTuning(unittest.TestCase):
             self.assertTrue(np.all(out.Z.sum(axis=1) <= cfg.J))
         self.assertGreater(n_decisions, 0)
 
+    def test_ood_overload_barrier_exact_activation_and_traffic_blind_guard(self):
+        cfg = HandoverConfig(constellation_name="tight_45n", episode_duration_s=15, num_users=160, input_rate_mbps=28.0)
+        ag_full, _ = build_agent("tra_hgdrl", cfg, twin=True, dueling=True, num_heads=4, use_trend_feats=True)
+        pol_bar = CoordinatedValuePolicy(ag_full, name="bar", ood_thresh=2.5, ood_d_weight=1.5, ood_rho_weight=0.75)
+        pol_zero = CoordinatedValuePolicy(ag_full, name="zero", ood_thresh=2.5, ood_d_weight=0.0, ood_rho_weight=0.0)
+
+        # Satellite sink-arc barrier: strictly zero <= 2.5, linear above 2.5
+        sat_fn = pol_bar._build_sat_cost_fn()
+        self.assertIsNotNone(sat_fn)
+        self.assertEqual(sat_fn(0, 5, 1, 2.5), 0.0)
+        self.assertEqual(sat_fn(0, 5, 1, 1.0), 0.0)
+        self.assertAlmostEqual(sat_fn(0, 5, 1, 8.0), 0.75 * (8.0 - 2.5), places=6)
+
+        # Edge-utility barrier: identical <= 2.5, exact -1.5*(d - 2.5) above 2.5
+        env = DynamicLEOHandoverEnv(cfg, service_mode="surrogate")
+        out = env.reset(seed=808, duration_s=15)
+        trig_cells, obs_list, masked_scores = ag_full.score_triggered_cells(out, env)
+        if len(trig_cells) == 0:
+            out.trigger.i_trig[0] = 1
+            trig_cells, obs_list, masked_scores = ag_full.score_triggered_cells(out, env)
+
+        # Force all d_nm <= 2.5 -> utilities must be bit-for-bit identical
+        out_id = out
+        out_id.d_nm = np.minimum(out.d_nm, 2.0)
+        u_bar_id = pol_bar._build_edge_utilities(out_id, env, trig_cells, obs_list, masked_scores, rng=None)
+        u_zero_id = pol_zero._build_edge_utilities(out_id, env, trig_cells, obs_list, masked_scores, rng=None)
+        m0 = int(trig_cells[0])
+        for n in u_zero_id[m0]:
+            self.assertAlmostEqual(u_bar_id[m0][n], u_zero_id[m0][n], places=6)
+
+        # Spike one link to d_nm = 10.0 -> exact -1.5 * 7.5 = -11.25 difference
+        n0 = next(iter(u_zero_id[m0].keys()))
+        out_ood = out
+        out_ood.d_nm = out_id.d_nm.copy()
+        out_ood.d_nm[n0, m0] = 10.0
+        u_bar_ood = pol_bar._build_edge_utilities(out_ood, env, trig_cells, obs_list, masked_scores, rng=None)
+        self.assertAlmostEqual(u_bar_ood[m0][n0], u_zero_id[m0][n0] - 1.5 * (10.0 - 2.5), places=6)
+
+        # Traffic-blind ablation (w/o Traffic) must automatically disable OOD load barriers
+        ag_notraf, _ = build_agent("wo_traffic", cfg, twin=True, dueling=True, num_heads=4, use_trend_feats=True)
+        pol_notraf = CoordinatedValuePolicy(ag_notraf, name="w/o Traffic")
+        self.assertFalse(pol_notraf._use_ood_barrier())
+        self.assertIsNone(pol_notraf._build_sat_cost_fn())
+
     def test_closed_loop_ft_smoke_tra_hgdrl_mappo_ho_and_plots(self):
         base_ckpt_dir = "handover/checkpoints_paper"
         tra_init = os.path.join(base_ckpt_dir, "tra_hgdrl.pt")

@@ -569,7 +569,7 @@ def plot_fig6_closed_loop(out_dir: str, fig_dir: str) -> dict | None:
         ax.set_title(title)
     slots_per_s = data.get("micro_slots_per_s", 500)
     dur_s = data.get("duration", 30)
-    tag = "Closed-Loop Fine-Tuned DRL" if has_cl_ft else "Zero-Shot DRL"
+    tag = "Closed-Loop Fine-Tuned DRL" if has_cl_ft else "Unified Zero-Shot Transfer"
     fig.suptitle(
         f"Cross-Timescale Verification Coupled with Frozen Chapter 3 MAPPO-APG-Local "
         f"(2 ms, {slots_per_s} slots/s, {dur_s}s, {len(data['seeds'])} Seeds, {tag})",
@@ -610,7 +610,7 @@ def plot_fig6_closed_loop(out_dir: str, fig_dir: str) -> dict | None:
                 ymax = max(all_hi)
                 ymin = 0.0 if key != "effective_tput_mbps" else max(0.0, min(all_lo) * 0.90)
                 span = max(ymax - ymin, 1e-6)
-                ax.set_ylim(ymin, ymax + span * 0.25)
+                ax.set_ylim(ymin, ymax + span * 0.40)
                 for bar, m, c in zip(list(b1) + list(b2), zs_m + ft_m, zs_c + ft_c):
                     ax.text(
                         bar.get_x() + bar.get_width() / 2.0,
@@ -624,7 +624,7 @@ def plot_fig6_closed_loop(out_dir: str, fig_dir: str) -> dict | None:
                 ax.set_xticks(xp)
                 ax.set_xticklabels(paired, rotation=24, ha="right")
                 ax.set_title(title)
-                ax.legend(loc="best", fontsize=7.6, frameon=True)
+                ax.legend(loc="upper right" if key != "effective_tput_mbps" else "upper left", fontsize=7.5, frameon=True)
             fig2.suptitle(
                 f"Sim-to-Real Closed-Loop Adaptation: Zero-Shot vs. CL-FT in 2 ms MAPPO Loop ({dur_s}s, {len(data['seeds'])} Seeds)",
                 fontsize=11.8,
