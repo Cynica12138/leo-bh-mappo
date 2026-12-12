@@ -375,6 +375,7 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         self.qr_loss_mode = qr_loss_mode
         self.twin_eval_mode = twin_eval_mode
         self.fixed_alpha = fixed_alpha
+        self.gated_risk = False  # Optional inference-only rule, no change to TD targets.
         self.device = torch.device(device)
         self.bypass_trigger_gate = False
         self.last_grad_norm = 0.0
@@ -420,6 +421,7 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         rt_frac: torch.Tensor,
         rt_urg: torch.Tensor,
         eval_mode: bool = False,
+        serving_trend: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Compute scalar decision scores (B, 1+C) via mean, fixed-alpha CVaR, or traffic-adaptive CVaR."""
         if self.distributional and self.fixed_alpha is not None:
@@ -431,6 +433,11 @@ class DRLHandoverAgent(BaseHandoverPolicy):
             alpha = compute_adaptive_alpha(
                 rt_frac, rt_urg, self.cfg.beta_rt_share, self.cfg.beta_rt_urg, self.cfg.alpha_min, self.cvar_blend
             )
+            if eval_mode and self.gated_risk and serving_trend is not None:
+                # Use the trigger's urgency and hysteresis scales (trend in dB per 1 s).
+                danger = (rt_urg >= self.cfg.rt_urg_th) | (serving_trend <= -self.cfg.sinr_hys_db)
+                stronger = (1.0 - 2.0 * (1.0 - alpha)).clamp(min=self.cfg.alpha_min)
+                alpha = torch.where(danger, stronger, torch.ones_like(alpha))
             s1 = compute_approx_cvar(q1, alpha)
             s2 = compute_approx_cvar(q2, alpha) if q2 is not None else None
             return self._combine_twin(s1, s2, eval_mode=eval_mode)
@@ -455,7 +462,16 @@ class DRLHandoverAgent(BaseHandoverPolicy):
         batch_t = self._to_tensors(collate_cell_graphs(obs_list))
         self.net.eval()
         q1, q2 = self.net(batch_t)
-        scores = self._action_scores(q1, q2, batch_t["rt_frac"], batch_t["rt_urg"], eval_mode=True)
+        trend = None
+        if self.gated_risk:
+            trend = batch_t["rt_urg"].new_tensor([
+                out.sinr_trend_db[o.cur_sat_local, m]
+                if out.sinr_trend_db is not None and o.cur_sat_local >= 0 else 0.0
+                for m, o in zip(trig_cells, obs_list)
+            ])
+        scores = self._action_scores(
+            q1, q2, batch_t["rt_frac"], batch_t["rt_urg"], eval_mode=True, serving_trend=trend
+        )
         mask = batch_t["action_mask"]
         masked_scores = scores.masked_fill(mask < 0.5, -1e9).cpu().numpy()
         return trig_cells, obs_list, masked_scores

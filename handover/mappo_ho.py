@@ -556,6 +556,9 @@ def train_mappo_ho(
 ) -> dict:
     """Train or closed-loop fine-tune MAPPO-HO with full-trajectory GAE and trigger-step Actor loss masking."""
     val_seed_set = {int(s) for s in val_seeds}
+    overlap = val_seed_set & RESERVED_TEST_SEEDS
+    if overlap:
+        raise ValueError(f"Validation seeds overlap reserved test seeds: {sorted(overlap)}")
     forbidden = RESERVED_TEST_SEEDS | val_seed_set
     planned_train_seeds = {int(train_seed_offset) + int(seed) * 100 + ep for ep in range(1, episodes + 1)}
     overlap = planned_train_seeds & forbidden

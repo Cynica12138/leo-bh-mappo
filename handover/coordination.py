@@ -13,8 +13,10 @@ from typing import Callable
 import networkx as nx
 import numpy as np
 
+from handover.admission import STAY, UNMATCHED
 from handover.baselines import BaseHandoverPolicy, MCMFHOPolicy
 from handover.dynamic_env import DynamicLEOHandoverEnv, EnvStepOutput
+from handover.graph import CellGraphObs
 from handover.hgat_qrdqn import DRLHandoverAgent
 
 
@@ -76,10 +78,11 @@ def solve_capacity_matching(
     n_act, m_cnt = snap.V_geo.shape
     j_cap = cfg.J
 
-    prop = np.full(m_cnt, -1, dtype=np.int32)
+    prop = np.full(m_cnt, STAY, dtype=np.int32)
     fallbacks: list[list[int]] = [[] for _ in range(m_cnt)]
 
     if len(trig_cells) == 0 or n_act == 0:
+        prop[trig_cells] = UNMATCHED
         return prop, fallbacks
 
     sat_id_to_local = {int(sid): i for i, sid in enumerate(snap.active_sat_ids)}
@@ -143,25 +146,30 @@ def solve_capacity_matching(
                 chosen_n = int(nbr[1])
                 break
         if chosen_n < 0:
-            prop[m] = -1
+            prop[m] = UNMATCHED
         elif chosen_n == int(cur_local[m]) and bool(trig.stay_allowed[m]):
-            prop[m] = -1
+            prop[m] = STAY
         else:
             prop[m] = chosen_n
 
     return prop, fallbacks
 
 
+def overload_cost(excess: float, width: float) -> float:
+    """One-sided Huber penalty with unit asymptotic slope (width zero gives ReLU)."""
+    if excess <= 0.0:
+        return 0.0
+    if excess < width:
+        return 0.5 * excess * excess / width
+    return excess - 0.5 * width
+
+
 class CoordinatedValuePolicy(BaseHandoverPolicy):
     """Wraps any DRLHandoverAgent with the unified capacity-constrained atomic batch matcher.
 
-    Uses the network's exact learned action values (expected Q for MA-HGDQN, adaptive CVaR-Q
-    for TRA-HGDRL) as edge utilities in solve_capacity_matching(), augmented with an OOD
-    physical overload barrier aligned to smooth_load_norm's linear-to-log breakpoint x0 = 2.5:
-      - Inside the linear in-distribution regime (d_nm <= x0, rho_fix <= x0): barrier is
-        strictly zero, preserving pure learned HGAT + CVaR preferences and never penalizing Stay.
-      - Above x0 (extreme shadowing or exact 3D Bessel inter-satellite CCI spikes): linear
-        overload penalties compensate for logarithmic feature compression and Q-value saturation.
+    The linear reference penalizes overload on all edges including Stay and fixed
+    load on receiving satellites. Smooth uses separate ramps. Adaptive scales both
+    linear terms by current mean satellite load, independent of the service simulator.
     Traffic-blind ablations (agent.traffic_aware == False) automatically disable load barriers.
     """
 
@@ -176,7 +184,19 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
         ood_thresh: float = 2.5,
         ood_d_weight: float = 1.5,
         ood_rho_weight: float = 0.75,
+        barrier: str = "linear",
+        d_ramp: float = 3.0,
+        rho_ramp: float = 1.5,
+        rho_thresh: float | None = None,
     ):
+        if barrier not in ("off", "linear", "smooth", "adaptive"):
+            raise ValueError(f"Unknown overload barrier {barrier}")
+        if min(d_ramp, rho_ramp) < 0:
+            raise ValueError("Ramp widths must be nonnegative")
+        self.barrier = barrier
+        self.d_ramp = d_ramp
+        self.rho_ramp = rho_ramp
+        self.rho_thresh = ood_thresh if rho_thresh is None else rho_thresh
         self.agent = agent
         self.name = name if name is not None else f"{agent.name}+Coord"
         self.sat_bal_tiebreak = float(sat_bal_tiebreak)
@@ -188,21 +208,33 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
         self.agent.reset()
 
     def _use_ood_barrier(self) -> bool:
-        return bool(getattr(self.agent, "traffic_aware", True))
+        return self.barrier != "off" and bool(getattr(self.agent, "traffic_aware", True))
 
-    def _build_sat_cost_fn(self) -> Callable[[int, int, int, float], float] | None:
-        use_ood = self._use_ood_barrier() and (self.ood_rho_weight > 0.0)
+    def _barrier_scale(self, out: EnvStepOutput, env: DynamicLEOHandoverEnv) -> float:
+        if not self._use_ood_barrier():
+            return 0.0
+        if self.barrier != "adaptive":
+            return 1.0
+        lo = env.cfg.rho_max_soft
+        if self.rho_thresh <= lo:
+            raise ValueError("Adaptive load threshold must exceed rho_max_soft")
+        load = float(np.mean(out.sat_rho)) if out.sat_rho.size else 0.0
+        z = min(1.0, max(0.0, (load - lo) / (self.rho_thresh - lo)))
+        return z * z * (3.0 - 2.0 * z)
+
+    def _build_sat_cost_fn(self, scale: float = 1.0) -> Callable[[int, int, int, float], float] | None:
+        use_ood = scale > 0 and self._use_ood_barrier() and (self.ood_rho_weight > 0.0)
         use_tie = self.sat_bal_tiebreak > 0.0
         if not (use_ood or use_tie):
             return None
         w_tie = self.sat_bal_tiebreak
-        w_rho = self.ood_rho_weight
-        x0 = self.ood_thresh
+        w_rho = scale * self.ood_rho_weight
+        x0 = self.rho_thresh
 
         def _sat_cost(_n: int, kf: int, l: int, rf: float) -> float:
             c = w_tie * float(kf + l) if use_tie else 0.0
             if use_ood and rf > x0:
-                c += w_rho * (rf - x0)
+                c += w_rho * overload_cost(rf - x0, self.rho_ramp if self.barrier == "smooth" else 0.0)
             return c
 
         return _sat_cost
@@ -221,7 +253,7 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
         trig = out.trigger
         eps = float(getattr(self.agent, "epsilon", 0.0)) if rng is not None else 0.0
         use_d_barrier = self._use_ood_barrier() and (self.ood_d_weight > 0.0)
-        w_d = self.ood_d_weight
+        w_d = self.ood_d_weight * self._barrier_scale(out, env)
         x0 = self.ood_thresh
 
         edge_utilities: dict[int, dict[int, float]] = {}
@@ -264,7 +296,7 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
                 for n in list(u_map.keys()):
                     d_ex = float(out.d_nm[n, m]) - x0
                     if d_ex > 0.0:
-                        u_map[n] -= w_d * d_ex
+                        u_map[n] -= w_d * overload_cost(d_ex, self.d_ramp if self.barrier == "smooth" else 0.0)
 
             # Capacity-feasible epsilon-exploration: boost a random valid action before MCMF matching
             if eps > 0.0 and rng is not None and len(valid_acts) > 1 and float(rng.random()) < eps:
@@ -279,36 +311,23 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
     def select_actions(
         self, out: EnvStepOutput, env: DynamicLEOHandoverEnv
     ) -> tuple[np.ndarray, list[list[int]] | None]:
-        cfg = env.cfg
-        trig_cells, obs_list, masked_scores = self.agent.score_triggered_cells(out, env)
-        if len(trig_cells) == 0:
-            return np.full(cfg.M, -1, dtype=np.int32), [[] for _ in range(cfg.M)]
+        prop, fallbacks, _ = self.propose_with_observations(out, env)
+        return prop, fallbacks
 
-        edge_utilities = self._build_edge_utilities(out, env, trig_cells, obs_list, masked_scores, rng=None)
-        sat_cost_fn = self._build_sat_cost_fn()
-
-        return solve_capacity_matching(
-            out=out,
-            env=env,
-            trig_cells=trig_cells,
-            edge_utilities=edge_utilities,
-            sat_arc_cost_fn=sat_cost_fn,
-        )
-
-    def select_actions_with_obs(
+    def propose_with_observations(
         self,
         out: EnvStepOutput,
         env: DynamicLEOHandoverEnv,
         rng: np.random.Generator | None = None,
-    ) -> tuple[np.ndarray, list[list[int]], dict[int, tuple]]:
-        """Coordinated rollout helper returning (prop, fallbacks, decisions) with exact matched discrete actions."""
+    ) -> tuple[np.ndarray, list[list[int]], dict[int, CellGraphObs]]:
+        """Retain every trigger, including overflow and out-of-mask proposals, until admission."""
         cfg = env.cfg
         trig_cells, obs_list, masked_scores = self.agent.score_triggered_cells(out, env)
         if len(trig_cells) == 0:
-            return np.full(cfg.M, -1, dtype=np.int32), [[] for _ in range(cfg.M)], {}
+            return np.full(cfg.M, STAY, dtype=np.int32), [[] for _ in range(cfg.M)], {}
 
         edge_utilities = self._build_edge_utilities(out, env, trig_cells, obs_list, masked_scores, rng=rng)
-        sat_cost_fn = self._build_sat_cost_fn()
+        sat_cost_fn = self._build_sat_cost_fn(self._barrier_scale(out, env))
 
         prop, fallbacks = solve_capacity_matching(
             out=out,
@@ -318,21 +337,37 @@ class CoordinatedValuePolicy(BaseHandoverPolicy):
             sat_arc_cost_fn=sat_cost_fn,
         )
 
-        decisions: dict[int, tuple] = {}
-        for idx, raw_m in enumerate(trig_cells):
-            m = int(raw_m)
-            obs_m = obs_list[idx]
-            chosen_sat = int(prop[m])
-            if chosen_sat < 0:
-                if obs_m.action_mask[0] > 0.5:
-                    decisions[m] = (obs_m, 0)
-            else:
-                matches = np.flatnonzero(obs_m.cand_local_sats == chosen_sat)
-                if len(matches) > 0:
-                    act = 1 + int(matches[0])
-                    if obs_m.action_mask[act] > 0.5:
-                        decisions[m] = (obs_m, act)
-        return prop, fallbacks, decisions
+        return prop, fallbacks, dict(zip(map(int, trig_cells), obs_list))
+
+    def select_actions_with_obs(self, out, env, rng=None):
+        """Proposals for diagnostics only. Replay must use the committed satellite IDs."""
+        prop, fallbacks, observations = self.propose_with_observations(out, env, rng)
+        targets = {m: obs.cur_sat_local if prop[m] == STAY else int(prop[m])
+                   for m, obs in observations.items()}
+        return prop, fallbacks, _masked_decisions(observations, targets)
+
+
+def _masked_decisions(observations, local_targets):
+    decisions = {}
+    for m, obs in observations.items():
+        target = local_targets[m]
+        if target < 0:
+            continue
+        if target == obs.cur_sat_local and obs.action_mask[0] > 0.5:
+            decisions[m] = (obs, 0)
+            continue
+        valid = (obs.cand_local_sats == target) & (obs.action_mask[1:] > 0.5)
+        matches = np.flatnonzero(valid)
+        if matches.size:
+            decisions[m] = (obs, int(matches[0]) + 1)
+    return decisions
+
+
+def admitted_decisions(observations, active_sat_ids, new_cell_sat_id):
+    """Resolve global IDs against the pre-step snapshot. Never label an outage as Stay."""
+    by_id = {int(sid): n for n, sid in enumerate(active_sat_ids)}
+    targets = {m: by_id.get(int(new_cell_sat_id[m]), -1) for m in observations}
+    return _masked_decisions(observations, targets)
 
 
 class MCMFAtomicPolicy(MCMFHOPolicy):

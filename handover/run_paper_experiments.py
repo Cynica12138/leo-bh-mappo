@@ -3,11 +3,11 @@
 
 Runs all 6 paper experiment suites under matched seeds and unified physical/admission rules:
   1. main          : 600 s primary benchmark (5 seeds, tight_45n, all 11 methods)
-  2. ablation      : 600 s ablation study (5 seeds, standard + hotspot-drift stress, TRA-HGDRL + 6 ablations incl. w/o Coord)
+  2. ablation      : 600 s ablation study (5 seeds, standard + hotspot-drift stress, matched controls and retrained ablations)
   3. load_sweep    : 600 s offered-rate sweep [20, 28, 36, 44] Mbps + hotspot-drift (3 seeds, 11 methods)
   4. robustness    : 600 s shadowing scale [0.67, 1.0, 1.5, 2.0] & tau_HO [0, 15, 30, 50] ms (3 seeds, 11 methods)
   5. constellation : 600 s constellation density generalization (tight_45n, standard_47n, dense_35n; 3 seeds, 11 methods)
-  6. closed_loop   : Mode B cross-timescale closed-loop coupled with frozen Chapter 3 MAPPO-APG-Local (FULL 500 slots/s, 3 seeds)
+  6. closed_loop   : Mode B cross-timescale closed-loop coupled with frozen Chapter 3 MAPPO-APG-Local (FULL 500 slots/s, 5 seeds)
 """
 
 import argparse
@@ -26,9 +26,8 @@ from handover.baselines import (
     RHSTGPolicy,
 )
 from handover.coordination import CoordinatedValuePolicy, MCMFAtomicPolicy
-from handover.evaluate import run_policy_episodes
-from handover.mappo_ho import MAPPOHOAgent
-from handover.train import build_agent
+from handover.eval_cache import evaluation_record, matching_results
+from handover.evaluate import load_drl_agent as _load_drl_agent, run_policy_episodes
 
 
 ALL_MAIN_ORDER = [
@@ -45,38 +44,32 @@ ALL_MAIN_ORDER = [
     "TRA-HGDRL",
 ]
 MAIN_DRL_KEYS = ["mappo_ho", "hyst_madqn", "cell_rl", "ma_hgdqn", "tra_hgdrl"]
-ABLATION_ORDER = ["TRA-HGDRL", "w/o Coord", "w/o Risk", "w/o DistRL", "w/o HGAT", "w/o Traffic", "w/o Trigger"]
+# Same weights and Twin mean for all inference controls. Compare independent
+# to no-barrier, then no-barrier to full, to isolate the two execution changes.
+CONTROLS = [
+    ("Linear barrier", "tra_hgdrl", "linear", "original"),
+    ("w/o Barrier", "tra_hgdrl", "off", "original"),
+    ("w/o Coord", "tra_hgdrl", None, "original"),
+    ("w/o Risk (inference)", "tra_hgdrl", "configured", "neutral"),
+    ("Gated CVaR", "tra_hgdrl", "configured", "gated"),
+    ("w/o Risk", "wo_risk", "configured", "original"),
+    ("w/o DistRL", "wo_distrl", "configured", "original"),
+]
+ABLATION_ORDER = ["TRA-HGDRL"] + [c[0] for c in CONTROLS] + ["w/o HGAT", "w/o Traffic", "w/o Trigger"]
 
 
-def _load_drl_agent(ckpt_dir: str, cfg: HandoverConfig, key: str, twin_eval_mode: str = "min"):
-    ckpt_path = os.path.join(ckpt_dir, f"{key}.pt")
-    if not os.path.exists(ckpt_path) and key == "wo_distrl":
-        alt = os.path.join(ckpt_dir, "ma_hgdqn.pt")
-        if os.path.exists(alt):
-            ckpt_path = alt
-    if not os.path.exists(ckpt_path):
-        print(f"[Warn] Missing checkpoint for {key}: {ckpt_path} (skipping)", flush=True)
-        return None, None
-    if key == "mappo_ho":
-        agent = MAPPOHOAgent(cfg=cfg)
-        agent.load(ckpt_path)
-        return agent, {"display": "MAPPO-HO", "force_only": False, "traffic_aware": True}
-    meta = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    agent, spec = build_agent(
-        key,
-        cfg,
-        twin=bool(meta.get("twin", True)),
-        dueling=bool(meta.get("dueling", False)),
-        num_heads=int(meta.get("num_heads", 1)),
-        use_trend_feats=bool(meta.get("use_trend_feats", False)),
-    )
-    agent.load(ckpt_path)
-    agent.epsilon = 0.0
-    agent.twin_eval_mode = twin_eval_mode
-    return agent, spec
+def _execution(agent, label, barrier, risk):
+    agent.name = label
+    if risk == "neutral":
+        agent.fixed_alpha = 1.0
+    elif risk == "gated":
+        agent.gated_risk = True
+    if barrier is None:
+        return agent
+    return CoordinatedValuePolicy(agent, name=label, barrier=barrier)
 
 
-def _build_main_entries(ckpt_dir: str, cfg: HandoverConfig) -> list[tuple[str, object, bool, bool]]:
+def _build_main_entries(ckpt_dir: str, cfg: HandoverConfig, barrier="linear") -> list[tuple[str, object, bool, bool]]:
     mcmf = MCMFAtomicPolicy()
     mcmf.name = "MCMF-HO"
     entries: list[tuple[str, object, bool, bool]] = [
@@ -93,37 +86,28 @@ def _build_main_entries(ckpt_dir: str, cfg: HandoverConfig) -> list[tuple[str, o
         if agent is None:
             continue
         if key == "tra_hgdrl":
-            pol = CoordinatedValuePolicy(agent, name="TRA-HGDRL")
+            pol = _execution(agent, "TRA-HGDRL", barrier, "original")
             entries.append(("TRA-HGDRL", pol, False, True))
         else:
             entries.append((spec["display"], agent, spec["force_only"], spec["traffic_aware"]))
     return entries
 
 
-def _build_ablation_entries(ckpt_dir: str, cfg: HandoverConfig) -> list[tuple[str, object, bool, bool]]:
-    entries: list[tuple[str, object, bool, bool]] = []
-    # 1. Full TRA-HGDRL (HGAT + QR-DQN + Adaptive CVaR + Value-Guided Capacity Coord)
-    ag_full, sp_full = _load_drl_agent(ckpt_dir, cfg, "tra_hgdrl", twin_eval_mode="mean")
-    if ag_full is not None:
-        entries.append(("TRA-HGDRL", CoordinatedValuePolicy(ag_full, name="TRA-HGDRL"), sp_full["force_only"], sp_full["traffic_aware"]))
-
-    # 2. w/o Coord (Independent distributed selection on the exact same TRA-HGDRL weights)
-    ag_ind, sp_ind = _load_drl_agent(ckpt_dir, cfg, "tra_hgdrl", twin_eval_mode="min")
-    if ag_ind is not None:
-        ag_ind.name = "w/o Coord"
-        entries.append(("w/o Coord", ag_ind, sp_ind["force_only"], sp_ind["traffic_aware"]))
-
-    # 3..7 Single-component ablations under unified CoordinatedValuePolicy
-    for key, label in [
-        ("wo_risk", "w/o Risk"),
-        ("wo_distrl", "w/o DistRL"),
-        ("wo_hgat", "w/o HGAT"),
-        ("wo_traffic", "w/o Traffic"),
-        ("wo_trigger", "w/o Trigger"),
+def _build_ablation_entries(ckpt_dir: str, cfg: HandoverConfig, barrier="linear"):
+    entries = []
+    for label, key, mode, risk in [
+        ("TRA-HGDRL", "tra_hgdrl", "configured", "original"),
+        *CONTROLS,
+        ("w/o HGAT", "wo_hgat", "configured", "original"),
+        ("w/o Traffic", "wo_traffic", "configured", "original"),
+        ("w/o Trigger", "wo_trigger", "configured", "original"),
     ]:
-        ag, sp = _load_drl_agent(ckpt_dir, cfg, key, twin_eval_mode="mean")
-        if ag is not None:
-            entries.append((label, CoordinatedValuePolicy(ag, name=label), sp["force_only"], sp["traffic_aware"]))
+        if mode == barrier:
+            continue  # No duplicate control if this is already the configured barrier.
+        agent, spec = _load_drl_agent(ckpt_dir, cfg, key, twin_eval_mode="mean")
+        if agent is not None:
+            policy = _execution(agent, label, barrier if mode == "configured" else mode, risk)
+            entries.append((label, policy, spec["force_only"], spec["traffic_aware"]))
     return entries
 
 
@@ -152,7 +136,11 @@ def _eval_entries(
     overwrite: bool = False,
     canonical_order: list[str] | None = None,
 ) -> dict:
-    out = dict(existing) if (existing is not None and not overwrite) else {}
+    records = {
+        label: evaluation_record(pol, cfg, seeds, duration_s, service_mode, force, traffic, micro_slots_override)
+        for label, pol, force, traffic in entries
+    }
+    out = matching_results(existing, records) if not overwrite else {}
     pending = [e for e in entries if e[0] not in out]
     if not pending:
         if title:
@@ -172,6 +160,7 @@ def _eval_entries(
             traffic_aware_trigger=traffic_aware,
             micro_slots_override=micro_slots_override,
         )
+        res["evaluation"] = records[label]
         out[label] = res
         m = res["mean"]
         print(
@@ -201,12 +190,12 @@ def _save_json(path: str, payload: dict) -> None:
     print(f"Saved -> {path}", flush=True)
 
 
-def run_suite_main(ckpt_dir: str, out_dir: str, overwrite: bool = False) -> None:
+def run_suite_main(ckpt_dir: str, out_dir: str, overwrite: bool = False, barrier: str = "linear") -> None:
     path = os.path.join(out_dir, "suite1_main_600s.json")
     prev = _load_existing(path, overwrite)
     cfg = HandoverConfig(constellation_name="tight_45n", episode_duration_s=600, num_users=200, input_rate_mbps=28.0)
     seeds = [1001, 1002, 1003, 1004, 1005]
-    entries = _build_main_entries(ckpt_dir, cfg)
+    entries = _build_main_entries(ckpt_dir, cfg, barrier)
     res = _eval_entries(
         entries,
         cfg,
@@ -220,12 +209,12 @@ def run_suite_main(ckpt_dir: str, out_dir: str, overwrite: bool = False) -> None
     _save_json(path, {"suite": "main", "seeds": seeds, "duration": 600, "preset": "tight_45n", "num_users": 200, "rate": 28.0, "results": res})
 
 
-def run_suite_ablation(ckpt_dir: str, out_dir: str, overwrite: bool = False) -> None:
+def run_suite_ablation(ckpt_dir: str, out_dir: str, overwrite: bool = False, barrier: str = "linear") -> None:
     path = os.path.join(out_dir, "suite2_ablation_600s.json")
     prev = _load_existing(path, overwrite)
     seeds = [1001, 1002, 1003, 1004, 1005]
     cfg_std = HandoverConfig(constellation_name="tight_45n", episode_duration_s=600, num_users=200, input_rate_mbps=28.0)
-    entries_std = _build_ablation_entries(ckpt_dir, cfg_std)
+    entries_std = _build_ablation_entries(ckpt_dir, cfg_std, barrier)
     res_std = _eval_entries(
         entries_std,
         cfg_std,
@@ -245,7 +234,7 @@ def run_suite_ablation(ckpt_dir: str, out_dir: str, overwrite: bool = False) -> 
         shadow_sigma_scale=1.5,
         enable_hotspot_drift=True,
     )
-    entries_str = _build_ablation_entries(ckpt_dir, cfg_str)
+    entries_str = _build_ablation_entries(ckpt_dir, cfg_str, barrier)
     res_str = _eval_entries(
         entries_str,
         cfg_str,
@@ -259,7 +248,7 @@ def run_suite_ablation(ckpt_dir: str, out_dir: str, overwrite: bool = False) -> 
     _save_json(path, {"suite": "ablation", "seeds": seeds, "standard": res_std, "stress": res_str})
 
 
-def run_suite_load_sweep(ckpt_dir: str, out_dir: str, overwrite: bool = False) -> None:
+def run_suite_load_sweep(ckpt_dir: str, out_dir: str, overwrite: bool = False, barrier: str = "linear") -> None:
     path = os.path.join(out_dir, "suite3_load_drift_600s.json")
     prev = _load_existing(path, overwrite)
     seeds = [1001, 1002, 1003]
@@ -269,7 +258,7 @@ def run_suite_load_sweep(ckpt_dir: str, out_dir: str, overwrite: bool = False) -
     for r in rates:
         r_key = str(int(r))
         cfg = HandoverConfig(constellation_name="tight_45n", episode_duration_s=600, num_users=200, input_rate_mbps=r)
-        entries = _build_main_entries(ckpt_dir, cfg)
+        entries = _build_main_entries(ckpt_dir, cfg, barrier)
         by_rate[r_key] = _eval_entries(
             entries,
             cfg,
@@ -288,7 +277,7 @@ def run_suite_load_sweep(ckpt_dir: str, out_dir: str, overwrite: bool = False) -
         input_rate_mbps=32.0,
         enable_hotspot_drift=True,
     )
-    entries_d = _build_main_entries(ckpt_dir, cfg_drift)
+    entries_d = _build_main_entries(ckpt_dir, cfg_drift, barrier)
     res_drift = _eval_entries(
         entries_d,
         cfg_drift,
@@ -302,7 +291,7 @@ def run_suite_load_sweep(ckpt_dir: str, out_dir: str, overwrite: bool = False) -
     _save_json(path, {"suite": "load_sweep", "seeds": seeds, "rates": rates, "by_rate": by_rate, "hotspot_drift": res_drift})
 
 
-def run_suite_robustness(ckpt_dir: str, out_dir: str, overwrite: bool = False) -> None:
+def run_suite_robustness(ckpt_dir: str, out_dir: str, overwrite: bool = False, barrier: str = "linear") -> None:
     path = os.path.join(out_dir, "suite4_robustness_600s.json")
     prev = _load_existing(path, overwrite)
     seeds = [1001, 1002, 1003]
@@ -318,7 +307,7 @@ def run_suite_robustness(ckpt_dir: str, out_dir: str, overwrite: bool = False) -
             input_rate_mbps=28.0,
             shadow_sigma_scale=sc,
         )
-        entries = _build_main_entries(ckpt_dir, cfg)
+        entries = _build_main_entries(ckpt_dir, cfg, barrier)
         by_shadow[sc_key] = _eval_entries(
             entries,
             cfg,
@@ -342,7 +331,7 @@ def run_suite_robustness(ckpt_dir: str, out_dir: str, overwrite: bool = False) -
             input_rate_mbps=28.0,
             tau_ho_ms=tau,
         )
-        entries = _build_main_entries(ckpt_dir, cfg)
+        entries = _build_main_entries(ckpt_dir, cfg, barrier)
         by_tau[t_key] = _eval_entries(
             entries,
             cfg,
@@ -367,7 +356,7 @@ def run_suite_robustness(ckpt_dir: str, out_dir: str, overwrite: bool = False) -
     )
 
 
-def run_suite_constellation(ckpt_dir: str, out_dir: str, overwrite: bool = False) -> None:
+def run_suite_constellation(ckpt_dir: str, out_dir: str, overwrite: bool = False, barrier: str = "linear") -> None:
     path = os.path.join(out_dir, "suite5_constellation_600s.json")
     prev = _load_existing(path, overwrite)
     seeds = [1001, 1002, 1003]
@@ -376,7 +365,7 @@ def run_suite_constellation(ckpt_dir: str, out_dir: str, overwrite: bool = False
     prev_pr = prev.get("by_preset", {}) if prev else {}
     for pr in presets:
         cfg = HandoverConfig(constellation_name=pr, episode_duration_s=600, num_users=200, input_rate_mbps=28.0)
-        entries = _build_main_entries(ckpt_dir, cfg)
+        entries = _build_main_entries(ckpt_dir, cfg, barrier)
         by_preset[pr] = _eval_entries(
             entries,
             cfg,
@@ -392,7 +381,7 @@ def run_suite_constellation(ckpt_dir: str, out_dir: str, overwrite: bool = False
 
 def _instantiate_closed_loop_policy(spec: tuple, cfg: HandoverConfig):
     """Instantiate a closed-loop policy from a pickle-safe worker spec."""
-    label, kind, src_dir, key, twin_mode, wrap_coord, force_only, traffic_aware = spec
+    label, kind, src_dir, key, twin_mode, barrier, force_only, traffic_aware, risk = spec
     if kind == "trad":
         if key == "Max-RVT":
             pol = MaxRVTPolicy()
@@ -414,11 +403,7 @@ def _instantiate_closed_loop_policy(spec: tuple, cfg: HandoverConfig):
     agent, _ = _load_drl_agent(src_dir, cfg, key, twin_eval_mode=twin_mode)
     if agent is None:
         return None, force_only, traffic_aware
-    if wrap_coord:
-        pol = CoordinatedValuePolicy(agent, name=label)
-    else:
-        agent.name = label
-        pol = agent
+    pol = _execution(agent, label, barrier, risk)
     return pol, force_only, traffic_aware
 
 
@@ -436,6 +421,7 @@ def _eval_closed_loop_worker(
     pol, force_only, traffic_aware = _instantiate_closed_loop_policy(spec, cfg)
     if pol is None:
         return label, None, 0.0
+    record = evaluation_record(pol, cfg, seeds, duration_s, "mappo_local", force_only, traffic_aware)
     t0 = time.perf_counter()
     res = run_policy_episodes(
         pol,
@@ -447,50 +433,38 @@ def _eval_closed_loop_worker(
         traffic_aware_trigger=traffic_aware,
         micro_slots_override=None,
     )
+    res["evaluation"] = record
     return label, res, time.perf_counter() - t0
 
 
-def _build_closed_loop_specs(ckpt_dir: str, ft_ckpt_dir: str | None = None) -> tuple[list[tuple], list[str]]:
-    """Build pickle-safe policy specs and canonical ordering for Suite 6 (zero-shot + optional CL-FT)."""
-    specs: list[tuple] = [
-        ("Max-RVT", "trad", "", "Max-RVT", "min", False, False, True),
-        ("ISA-HO", "trad", "", "ISA-HO", "min", False, False, True),
-        ("Swap-HO", "trad", "", "Swap-HO", "min", False, False, True),
-        ("RA-HO", "trad", "", "RA-HO", "min", False, False, True),
-        ("MCMF-HO", "trad", "", "MCMF-HO", "min", False, False, True),
-        ("RH-STG", "trad", "", "RH-STG", "min", False, False, True),
+def _build_closed_loop_specs(ckpt_dir: str, ft_ckpt_dir: str | None = None, barrier: str = "linear"):
+    """Worker specs include explicit barrier and risk settings, also used for cache checks."""
+    specs = [(key, "trad", "", key, "min", None, False, True, "original") for key in ALL_MAIN_ORDER[:6]]
+    main = [
+        ("MAPPO-HO", "mappo_ho", "min", None),
+        ("Hyst-MADQN", "hyst_madqn", "min", None),
+        ("Cell-RL", "cell_rl", "min", None),
+        ("MA-HGDQN", "ma_hgdqn", "min", None),
+        ("TRA-HGDRL", "tra_hgdrl", "mean", barrier),
+        ("MA-HGDQN+Coord", "ma_hgdqn", "min", barrier),
     ]
-    drl_defs = [
-        ("MAPPO-HO", "mappo_ho", "min", False),
-        ("Hyst-MADQN", "hyst_madqn", "min", False),
-        ("Cell-RL", "cell_rl", "min", False),
-        ("MA-HGDQN", "ma_hgdqn", "min", False),
-        ("TRA-HGDRL", "tra_hgdrl", "mean", True),
-        ("MA-HGDQN+Coord", "ma_hgdqn", "min", True),
-        ("TRA-HGDRL(w/o Coord)", "tra_hgdrl", "min", False),
-    ]
-    for label, key, tw, wrap_c in drl_defs:
-        if os.path.exists(os.path.join(ckpt_dir, f"{key}.pt")):
-            specs.append((label, "drl", ckpt_dir, key, tw, wrap_c, False, True))
 
-    order_s6 = ALL_MAIN_ORDER + ["MA-HGDQN+Coord", "TRA-HGDRL(w/o Coord)"]
+    def add(directory, label, key, twin, mode, risk="original"):
+        if os.path.exists(os.path.join(directory, f"{key}.pt")):
+            specs.append((label, "drl", directory, key, twin, mode, False, True, risk))
 
+    for label, key, twin, mode in main:
+        add(ckpt_dir, label, key, twin, mode)
+    for label, key, mode, risk in CONTROLS:
+        if mode == barrier:
+            continue
+        name = "TRA-HGDRL(w/o Coord)" if label == "w/o Coord" else label
+        add(ckpt_dir, name, key, "mean", barrier if mode == "configured" else mode, risk)
     if ft_ckpt_dir:
-        ft_defs = [
-            ("MAPPO-HO (CL-FT)", "mappo_ho", "min", False),
-            ("Hyst-MADQN (CL-FT)", "hyst_madqn", "min", False),
-            ("Cell-RL (CL-FT)", "cell_rl", "min", False),
-            ("MA-HGDQN (CL-FT)", "ma_hgdqn", "min", False),
-            ("TRA-HGDRL (CL-FT)", "tra_hgdrl", "mean", True),
-            ("MA-HGDQN+Coord (CL-FT)", "ma_hgdqn", "min", True),
-            ("TRA-HGDRL(w/o Coord, CL-FT)", "tra_hgdrl", "min", False),
-        ]
-        for label, key, tw, wrap_c in ft_defs:
-            if os.path.exists(os.path.join(ft_ckpt_dir, f"{key}.pt")):
-                specs.append((label, "drl", ft_ckpt_dir, key, tw, wrap_c, False, True))
-                order_s6.append(label)
-
-    return specs, order_s6
+        for label, key, twin, mode in main:
+            add(ft_ckpt_dir, label + " (CL-FT)", key, twin, mode)
+        add(ft_ckpt_dir, "TRA-HGDRL(w/o Coord, CL-FT)", "tra_hgdrl", "mean", None)
+    return specs, [sp[0] for sp in specs]
 
 
 def run_suite_closed_loop(
@@ -502,6 +476,7 @@ def run_suite_closed_loop(
     seeds: list[int] | None = None,
     workers: int = 1,
     threads: int = 1,
+    barrier: str = "linear",
 ) -> None:
     path = os.path.join(out_dir, "suite6_mappo_closed_loop.json")
     prev = _load_existing(path, overwrite)
@@ -510,19 +485,15 @@ def run_suite_closed_loop(
     micro_slots = 500  # Full 500 x 2ms slots = exact 1.0 s micro service per 1.0 s orbit step
     cfg_kwargs = dict(constellation_name="tight_45n", episode_duration_s=duration_s, num_users=200, input_rate_mbps=28.0)
 
-    # Guard against mixing cached results from an older duration or seed set
-    existing: dict = {}
-    if prev and not overwrite:
-        if prev.get("duration") == duration_s and prev.get("seeds") == seeds:
-            existing = dict(prev.get("results", {}))
-        else:
-            print(
-                f"[Suite 6] Protocol changed (prev dur={prev.get('duration')} seeds={prev.get('seeds')} -> "
-                f"new dur={duration_s} seeds={seeds}); recomputing all entries cleanly.",
-                flush=True,
-            )
-
-    specs, order_s6 = _build_closed_loop_specs(ckpt_dir, ft_ckpt_dir=ft_ckpt_dir)
+    specs, order_s6 = _build_closed_loop_specs(ckpt_dir, ft_ckpt_dir, barrier)
+    cfg = HandoverConfig(**cfg_kwargs)
+    candidates = prev.get("results", {}) if prev else {}
+    records = {}
+    for sp in specs:
+        if sp[0] in candidates:
+            pol, force, traffic = _instantiate_closed_loop_policy(sp, cfg)
+            records[sp[0]] = evaluation_record(pol, cfg, seeds, duration_s, "mappo_local", force, traffic)
+    existing = matching_results(candidates, records)
     pending = [sp for sp in specs if sp[0] not in existing]
     title = (
         f"Suite 6: Frozen Chapter 3 MAPPO-APG-Local 2ms Closed-Loop "
@@ -532,6 +503,7 @@ def run_suite_closed_loop(
     def _build_payload(cur_res: dict) -> dict:
         return {
             "suite": "closed_loop",
+            "barrier": barrier,
             "service_mode": "mappo_local",
             "seeds": seeds,
             "duration": duration_s,
@@ -596,6 +568,7 @@ SUITE_MAP = {
 
 def main():
     parser = argparse.ArgumentParser(description="Run Chapter 4 paper evaluation suites")
+    parser.add_argument("--barrier", choices=["off", "linear", "smooth", "adaptive"], default="linear")
     parser.add_argument("--suites", nargs="+", default=["all"], choices=["all"] + list(SUITE_MAP.keys()))
     parser.add_argument("--ckpt-dir", type=str, default="handover/checkpoints_paper")
     parser.add_argument(
@@ -626,9 +599,10 @@ def main():
                 seeds=args.closed_loop_seeds,
                 workers=args.closed_loop_workers,
                 threads=args.threads,
+                barrier=args.barrier,
             )
         else:
-            SUITE_MAP[s](args.ckpt_dir, args.out_dir, overwrite=args.overwrite)
+            SUITE_MAP[s](args.ckpt_dir, args.out_dir, overwrite=args.overwrite, barrier=args.barrier)
 
 
 if __name__ == "__main__":

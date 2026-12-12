@@ -13,7 +13,7 @@ import math
 import networkx as nx
 import numpy as np
 
-from handover.admission import solve_isa_feasible
+from handover.admission import STAY, UNMATCHED, solve_isa_feasible
 from handover.dynamic_env import DynamicLEOHandoverEnv, EnvStepOutput
 
 
@@ -513,11 +513,13 @@ class MCMFHOPolicy(BaseHandoverPolicy):
         n_act, m_cnt = snap.V_geo.shape
         j_cap = cfg.J
 
-        prop = np.full(m_cnt, -1, dtype=np.int32)
+        prop = np.full(m_cnt, STAY, dtype=np.int32)
         fallbacks: list[list[int]] = [[] for _ in range(m_cnt)]
 
         trig_cells = np.flatnonzero(trig.i_trig > 0)
         if len(trig_cells) == 0 or n_act == 0:
+            if self.use_atomic_batch:
+                prop[trig_cells] = UNMATCHED
             return prop, fallbacks
 
         sat_id_to_local = {int(sid): i for i, sid in enumerate(snap.active_sat_ids)}
@@ -608,13 +610,13 @@ class MCMFHOPolicy(BaseHandoverPolicy):
 
             old_n = int(cur_local[m])
             if chosen_n < 0:
-                prop[m] = -1
+                prop[m] = UNMATCHED if self.use_atomic_batch else STAY
             elif (
                 chosen_n == old_n
                 and bool(trig.stay_allowed[m])
                 and not (trig.i_force[m] == 1 and snap.rvt_s[chosen_n, m] <= cfg.T_cov_s and has_healthy_map[m])
             ):
-                prop[m] = -1
+                prop[m] = STAY
             else:
                 prop[m] = chosen_n
 

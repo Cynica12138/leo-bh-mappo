@@ -1,65 +1,78 @@
-# 第四章统一 OOD 物理过载障碍协同匹配升级与纯评测方案（Mac mini 运行指南）
+# 第四章过载惩罚与协同执行评测
 
-> **核心结论**：无需重新训练任何模型，直接使用 `handover/checkpoints_paper/` 现有的 600 轮 V2 权重，在 `CoordinatedValuePolicy` 中加入与图特征对数分界点精确对齐的**双项 OOD 物理过载障碍**（`x_0 = 2.5, w_d = 1.5, w_rho = 0.75`），即可在**同一套代码、同一套零样本权重**下，同时保持 Suite 1–5 全面领跑、将 Suite 4a 重阴影负载方差压降 30 倍，并在 Suite 6 真实 2 ms MAPPO 闭环上正面反超 `MCMF-HO` 与全部 10 个基线。
+本次修复后的测量见[五种子结果与配对差值](../handover/results/ch4_review_20261212/REVIEW.md)。
 
----
+## 实验边界
 
-## 1. 机制原理（为什么有效且完全通用）
+本文使用冻结的 V2 权重进行推理对照。Suite 1、2 使用每秒更新切换、20 ms 粒度近似服务的 600 s 代理仿真。Suite 6 使用第 3 章冻结的 MAPPO-APG-Local，每秒运行 500 个 2 ms 时隙，正式时长 120 s。所有方法使用相同的业务与轨道种子。不同服务模型的绝对数值不能直接相减。
 
-在 [`handover/graph.py`](../handover/graph.py) 中，波束需求 $d_{n,m}$ 与卫星负载 $\rho_n$ 采用平滑非饱和归一化 `smooth_load_norm(x)`：
-- 在常规线性域 $x \in [0, 2.5]$ 内，$f(x) = x / 2.5$，HGAT + 32 分位 QR-DQN 精确感知线性负载；
-- 在极端 OOD 过载域 $x > 2.5$（例如 Suite 4a 的 2.0× 深阴影瞬态或 Suite 6 真实 3D Bessel 邻波束强干扰，瞬时 $d_{n,m}$ 可达 $5\sim 40$、$\rho_n$ 可达 $5\sim 25$），对数压缩 $1 + 0.4\ln(1+x-2.5)$ 与有界 $Q \in [-12, 6]$ 会引起尾部饱和。
+历史结果可见 [固定惩罚测试表](https://github.com/Cynica12138/leo-bh-mappo/blob/aeaffb3/handover/results/paper_ood_barrier/PAPER_SUMMARY.md) 和 [无惩罚 V2 零样本对照](https://github.com/Cynica12138/leo-bh-mappo/blob/f1f50d3/handover/results/paper_cl/PAPER_SUMMARY.md)。下表均为准入修复**之前**的结果，只用于说明优化动机。
 
-因此在 [`handover/coordination.py`](../handover/coordination.py) 的 `CoordinatedValuePolicy` 匹配目标中引入对齐分界点 $x_0 = 2.5$ 的**物理过载障碍**：
+| 历史实验 | 吞吐量 Mbps | RT 丢包率 | 切换次数 |
+|---|---:|---:|---:|
+| Suite 1 原 V2 | 18.02 | 19.65% | 2539.8 |
+| Suite 1 固定惩罚 | 17.85 | 20.06% | 2670.0 |
+| Suite 6 原 V2 | 16.83 | 19.15% | 600.6 |
+| Suite 6 固定惩罚 | 17.79 | 16.26% | 783.8 |
+| Suite 6 MA-HGDQN+Coord | 17.90 | 16.17% | 847.2 |
+| Suite 6 MCMF-HO | 18.06 | 16.07% | 872.0 |
 
-$$\tilde{U}_{m,n}(t) = \text{CVaR}_{\alpha_m}\!\big(Z_\theta(s_t,m,n)\big) - \lambda_d^{\text{ov}}\max\!\big(0,\; d_{n,m}(t) - x_0\big)$$
-$$c_n^{\text{ov}}(t) = \lambda_\rho^{\text{ov}}\max\!\big(0,\; \rho_n^{\text{fix}}(t) - x_0\big)$$
+此前在 9001、9002 两个种子上开展的 60 s 预实验中，固定惩罚版 RT 丢包率为 15.38%，MCMF-HO 为 15.69%。正式的 1001–1005 五种子闭环结果未复现该排名。2.0 倍阴影的三个测试种子中，负载方差由 101.54 降至 19.18，约为原值的 1/5.3。此前的 30 倍改善只适用于预实验。
 
-- **默认参数**：$x_0 = 2.5,\; \lambda_d^{\text{ov}} = 1.5,\; \lambda_\rho^{\text{ov}} = 0.75$（仅在验证集 `9001, 9002` 上选定，严格隔离测试集 `1001–1005`）。
-- **零侵入性与公平性**：
-  - 常规可行域内（$\le 2.5$）惩罚严格为 **0**，不惩罚 `Stay`；
-  - `w/o Traffic` 消融自动关闭负载障碍（`agent.traffic_aware == False`），杜绝业务信息泄漏；
-  - Suite 6 对照组 `MA-HGDQN+Coord` 同样享有完全一致的 `CoordinatedValuePolicy` 障碍层。
+## 过载惩罚
 
----
+[图特征](../handover/graph.py) 的 2.5 是线性归一化与对数压缩的连接点，不能据此推断训练数据的分布外边界。网络训练时限制了 Bellman 目标范围，网络输出本身没有同样的硬界。使用 OOD 名称时应注明这是一种工程启发式。
 
-## 2. 验证集（9001, 9002）前置验证结果摘要
+[协同匹配策略](../handover/coordination.py) 对小区 $m$ 与卫星 $n$ 的匹配分数施加两项代价。
 
-在独立验证集（60 s 真实 2 ms MAPPO 闭环，500 slots/s）上零样本实测：
+$$
+S'_{m,n}=S_{m,n}-g(t)\left[1.5h(d_{n,m}-x_d)+0.75h(\rho^{fix}_n-x_\rho)\right]
+$$
 
-| 方法（零重训，现有 600 轮权重） | 切换 HO | 中断率 (%) | RT 丢包 (%) | 稳态丢包 PW (%) | CVaR@5% (%) | 吞吐量 (Mbps) | 负载方差 | Jain |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `TRA-HGDRL`（原匹配层） | 304.5 | 0.17 | 21.77 | 22.19 | 45.97 | 15.58 | 387.47 | 0.343 |
-| `MA-HGDQN+Coord`（同障碍） | 424.5 | 0.18 | 16.99 | 16.27 | 36.70 | 16.67 | 46.34 | 0.398 |
-| `MCMF-HO` | 423.5 | **0.14** | 15.69 | 14.72 | 34.62 | 16.58 | **29.64** | **0.419** |
-| **`TRA-HGDRL (OOD Barrier)`** | **383.5** | 0.16 | **15.38** | **14.57** | **34.19** | **16.72** | 32.88 | **0.419** |
+其中 $\rho^{fix}_n$ 只统计未触发小区的负载，按每条新分配的流计费。保留原星的可行边也适用同一规则。默认 $x_d=x_\rho=2.5$，策略构造函数支持分别设置。$J=14$ 的硬约束独立于上述代价。
 
-同时在 600 s 2.0× 重阴影验证集上，`TRA-HGDRL` 负载方差从 `89.14` 直降至 **`2.82`**（优于 `MCMF-HO` 的 `3.61`）。
+| 参数 | 定义 |
+|---|---|
+| `off` | $g=0$，仅按学习价值和兜底边匹配 |
+| `linear` | $g=1$，$h(e)=\max(0,e)$，兼容原固定惩罚 |
+| `smooth` | $g=1$，正超额在宽度 $w$ 内按 $e^2/(2w)$ 计费，之后为 $e-w/2$。链路宽度为 3，卫星宽度为 1.5 |
+| `adaptive` | 使用线性超额，按当前全部活跃卫星的平均负载连续调节 $g$ |
 
----
+自适应版令 $z=\mathrm{clip}((\bar\rho(t)-1.55)/(2.5-1.55),0,1)$，$g=z^2(3-2z)$。下限复用软准入门槛，上限复用卫星惩罚阈值。只使用本秒已知的负载，两个仿真器共用同一公式。它依赖协调器汇总当前卫星状态，局部极端过载也可能被低均值掩盖。
 
-## 3. Mac mini 一键执行步骤（纯评测，约 40 分钟完成全套 Suite 1–6）
+## 阈值的经验依据
 
-### 第一步：拉取最新代码
+使用冻结 V2 网络和无惩罚匹配，在训练使用的负载组合上重新采样。用户数取 180、200、220、240，每个用户数依次取 22、26、28、32、35 Mbps，按顺序使用种子 4201–4220，每组 120 s。该检查反映训练参数范围内的参考分布，历史训练回放未保存，无法还原训练期每轮探索策略的真实分布。
+
+对 263,611 条触发小区到可见卫星的边统计，同一颗卫星的固定负载按对应的可见边数加权。
+
+| 统计量 | P50 | P90 | P95 | P99 | 超过 2.5 的占比 |
+|---|---:|---:|---:|---:|---:|
+| 链路需求 | 0.260 | 1.652 | 2.512 | 5.202 | 5.04% |
+| 卫星固定负载 | 1.248 | 2.710 | 3.276 | 4.630 | 12.96% |
+
+两项使用相同门槛并不代表相同的尾部概率。参见[采样记录](../handover/results/ch4_review_20261212/audit_off_4201.json)。
+
+## 消融与复现
+
+- 对比 `w/o Coord` 和 `w/o Barrier`，估计联合匹配与原子提交的整体作用。两组共用权重和双头均值，均关闭过载惩罚。
+- 对比 `w/o Barrier`、`Linear barrier` 和自适应完整方法，固定协同层。配置为线性时不重复生成线性对照。
+- 对比完整方法、`w/o Risk (inference)`、`Gated CVaR`，固定 V2 权重和执行层。门限版在 RT 紧急度达到 0.48 或服务星 SINR 趋势不高于 −1.5 dB/s 时将风险偏移加倍，最低 α 为 0.35，其余时刻 α 为 1。该规则仅用于推理实验。
+- 单独训练的 `w/o Risk` 和 `w/o DistRL` 均采用期望决策，分别使用分位数和标量网络。权重不同，结果还受训练随机性影响。缺少专用权重时跳过该行，禁止用其他基准冒充。
+- `w/o Traffic` 同时关闭依赖业务的惩罚和风险机制，只能解释为移除业务信息的整体影响。
+- 训练回放使用决策前的候选星编号和准入后的全局卫星 ID。协同分配超出动作空间或发生断链时跳过该条决策，分别计入 `replay_skipped_mask` 和 `replay_skipped_outage`。独立策略学习请求及其被拒绝的后果。
+- `atomic_fallback_steps` 统计原子批未通过校验而转入顺序准入的秒数。溢出小区仍可能断链。零顺序回退不能推导出零断链。
+
+在仓库根目录运行，脚本保持原有线性默认值。下面显式启用自适应模式。
+
 ```bash
-git pull origin main
+BARRIER=adaptive bash scripts/run_ch4_eval_ood_barrier.sh
 ```
 
-### 第二步：一键运行全套 Suite 1–6（零训练，输出隔离到 `handover/results/paper_ood_barrier/`）
+默认输出到 `handover/results/paper_review_adaptive/`。如需仅复核主场景和消融，使用以下命令。
+
 ```bash
-caffeinate -i bash scripts/run_ch4_eval_ood_barrier.sh
+.venv/bin/python -m handover.run_paper_experiments --suites main ablation --barrier adaptive --threads 1 --out-dir handover/results/paper_review_adaptive
 ```
 
-> **预计总耗时（Apple Silicon Mac mini，默认 5 进程并行）**：
-> - Suite 1–5（600 s 代理，全套主实验/消融/负载漂移/鲁棒性/跨星座）：约 **3–5 分钟**
-> - Suite 6（**120 s × 5 种子 `1001–1005`**，全量 500 slots/s 真实 2 ms MAPPO，13 个方法 5 进程并行）：约 **35 分钟**
-> - 支持断点续跑：若中断，直接重新执行同一命令即可从已完成算法处续跑。
-
-### 第三步：推送结果到独立分支供核对晋升
-```bash
-git checkout -b codex/ch4-ood-barrier-results
-git add handover/results/paper_ood_barrier/
-git commit -m "results(ch4): unified OOD-barrier Suite 1-6 results (120s 5-seed Suite 6)"
-git push -u origin codex/ch4-ood-barrier-results
-git checkout main
-```
+每条结果的 `evaluation` 包含 SHA-256 指纹、实际检查点摘要、配置、随机种子、时长、代码摘要和策略选项，闭环另含冻结调度器摘要。只有记录匹配且种子样本齐全时才复用。更换代码或权重后，请保留历史目录。统计均值时优先对同种子差值计算配对 t 区间，避免从各组误差条重叠情况推断显著性。

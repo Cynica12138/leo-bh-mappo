@@ -9,6 +9,11 @@ from handover.config import HandoverConfig
 from handover.geometry import TopologySnapshot
 
 
+# Proposal codes only. A negative global satellite ID in the result always means outage.
+STAY = -1
+UNMATCHED = -2
+
+
 @dataclass
 class AdmissionResult:
     """Outcome of unified satellite-side concurrent handover admission."""
@@ -21,6 +26,7 @@ class AdmissionResult:
     rejected_mandatory_flags: np.ndarray # (M,) int32 {0, 1} mandatory primary choice rejected by admission
     rejected_proactive: int
     rejected_mandatory: int
+    atomic_committed: bool = False
 
 
 def solve_isa_feasible(
@@ -211,6 +217,12 @@ class UnifiedAdmissionController:
                         break
                     cand_local[m] = prop
                     cand_counts[prop] += 1
+                elif prop == UNMATCHED:
+                    # Overflow does not reserve a slot. Recovery below can use spare slots only.
+                    continue
+                elif prop != STAY:
+                    batch_valid = False
+                    break
                 elif prev_vis[m]:
                     loc = int(prev_local[m])
                     cand_local[m] = loc
@@ -253,6 +265,7 @@ class UnifiedAdmissionController:
                     rejected_mandatory_flags=zeros.copy(),
                     rejected_proactive=0,
                     rejected_mandatory=0,
+                    atomic_committed=True,
                 )
 
         # Step 1 (Make-Before-Break): Hold existing visible connections until switched

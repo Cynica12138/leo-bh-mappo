@@ -9,6 +9,7 @@ import time
 import numpy as np
 import torch
 
+from handover.coordination import admitted_decisions
 from handover.config import HandoverConfig
 from handover.dynamic_env import DynamicLEOHandoverEnv
 from handover.graph import build_cell_graph_obs_batch
@@ -145,13 +146,24 @@ def _collect_episode_into_replay(
     out = env.reset(seed=ep_seed, duration_s=duration_s, num_users=ep_users, input_rate_mbps=ep_rate)
     tracker.reset()
     ep_rew_sum = 0.0
+    skipped_outage = skipped_mask = 0
     while not out.done:
         prev_out = out
-        prop, fb, decisions = rollout_policy.select_actions_with_obs(out, env, rng=rng)
+        if use_atomic:
+            prop, fb, observations = rollout_policy.propose_with_observations(out, env, rng=rng)
+        else:
+            # Independent Q learns a request, including its rejection probability.
+            prop, fb, decisions = rollout_policy.select_actions_with_obs(out, env, rng=rng)
+        out = env.step(prop, fallback_rankings=fb, atomic_batch=use_atomic)
+        if use_atomic:
+            admitted = out.admission.new_cell_sat_id
+            decisions = admitted_decisions(observations, prev_out.snap.active_sat_ids, admitted)
+            outages = sum(int(admitted[m] < 0) for m in observations)
+            skipped_outage += outages
+            skipped_mask += len(observations) - len(decisions) - outages
         for m, (obs_m, act_m) in decisions.items():
             tracker.record_decision(m, obs_m, act_m)
 
-        out = env.step(prop, fallback_rankings=fb, atomic_batch=use_atomic)
         r_tot, _, _ = compute_step_rewards(prev_out, out, env)
         ep_rew_sum += float(r_tot.mean())
         tracker.accumulate_step_rewards(r_tot)
@@ -169,7 +181,10 @@ def _collect_episode_into_replay(
                 tr = tracker.finalize(m, next_obs_m, out.done)
                 if tr is not None:
                     replay.push(tr)
-    return ep_rew_sum, env.get_episode_summary()
+    summary = env.get_episode_summary()
+    if use_atomic:
+        summary.update(replay_skipped_outage=skipped_outage, replay_skipped_mask=skipped_mask)
+    return ep_rew_sum, summary
 
 
 def train_algo(
@@ -207,6 +222,9 @@ def train_algo(
 ) -> dict:
     """Train or closed-loop fine-tune a DRL handover algorithm with event-to-event SMDP replay."""
     val_seed_set = {int(s) for s in val_seeds}
+    overlap = val_seed_set & RESERVED_TEST_SEEDS
+    if overlap:
+        raise ValueError(f"Validation seeds overlap reserved test seeds: {sorted(overlap)}")
     forbidden = RESERVED_TEST_SEEDS | val_seed_set
     planned_train_seeds = {int(train_seed_offset) + int(seed) * 100 + ep for ep in range(1, episodes + 1)}
     overlap = planned_train_seeds & forbidden
@@ -485,6 +503,7 @@ def train_algo(
             "epsilon": agent.epsilon,
             "cvar_blend": agent.cvar_blend,
             "buffer_size": len(replay),
+            **{k: v for k, v in ep_sum.items() if k.startswith("replay_skipped_")},
             "ho": ep_sum["total_handovers"],
             "outage": ep_sum["outage_rate"],
             "rt_drop": ep_sum["rt_drop_rate"],

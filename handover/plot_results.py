@@ -81,9 +81,13 @@ ALGO_MARKERS = {
     "TRA-HGDRL": "o",
 }
 
-ABL_ORDER = ["TRA-HGDRL", "w/o Coord", "w/o Risk", "w/o DistRL", "w/o HGAT", "w/o Traffic", "w/o Trigger"]
+ABL_ORDER = ["TRA-HGDRL", "Linear barrier", "w/o Barrier", "w/o Coord", "w/o Risk (inference)", "Gated CVaR", "w/o Risk", "w/o DistRL", "w/o HGAT", "w/o Traffic", "w/o Trigger"]
 ABL_COLORS = {
     "TRA-HGDRL": "#D62728",
+    "Linear barrier": "#637939",
+    "w/o Barrier": "#A6761D",
+    "w/o Risk (inference)": "#6A3D9A",
+    "Gated CVaR": "#008B8B",
     "w/o Coord": "#FF7F0E",
     "w/o Risk": "#E377C2",
     "w/o DistRL": "#9467BD",
@@ -333,7 +337,7 @@ def plot_fig3_ablation(out_dir: str, fig_dir: str) -> dict | None:
     with open(p) as f:
         data = json.load(f)
 
-    fig, axes = plt.subplots(2, 3, figsize=(14.4, 7.8))
+    fig, axes = plt.subplots(2, 3, figsize=(17.8, 9.8))
     scenarios = [("standard", "Standard (U=200, 28 Mbps)"), ("stress", "Drift + 1.5x Shadowing (U=220, 32 Mbps)")]
     metrics = [
         ("outage_rate", "Outage Rate (%)", 100.0, "{:.2f}%"),
@@ -356,7 +360,7 @@ def plot_fig3_ablation(out_dir: str, fig_dir: str) -> dict | None:
             for bar, m, c in zip(bars, means, cis):
                 ax.text(bar.get_x() + bar.get_width() / 2.0, m + c + (ymax - ymin) * 0.025, fmt.format(m), ha="center", va="bottom", fontsize=7.2)
             ax.set_xticks(x)
-            ax.set_xticklabels(abls, rotation=26, ha="right")
+            ax.set_xticklabels(abls, rotation=42, ha="right", fontsize=7.5)
             ax.set_title(f"{sc_title}\n{m_title}", fontsize=9.8)
     fig.suptitle("Ablation Study of TRA-HGDRL Components (600 s, 5 Seeds, 95% CI)", fontsize=13, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.96])
@@ -738,7 +742,9 @@ def write_markdown_summary(out_dir: str, d1, d2, d3, d4, d5, d6) -> None:
             "MA-HGDQN+Coord (CL-FT)",
             "TRA-HGDRL(w/o Coord, CL-FT)",
         ]
-        s6_order = ALL_11_ORDER + ["MA-HGDQN+Coord", "TRA-HGDRL(w/o Coord)"] + [k for k in ft_order if k in d6["results"]]
+        s6_order = ALL_11_ORDER + ["MA-HGDQN+Coord", "TRA-HGDRL(w/o Coord)"]
+        s6_order += [k for k in d6["results"] if k not in s6_order and k not in ft_order]
+        s6_order += [k for k in ft_order if k in d6["results"]]
         _table(
             f"6a. Cross-Timescale Frozen Chapter 3 MAPPO-APG-Local Closed-Loop — Full Horizon ({d6['duration']}s, {slots_s6} slots/s = exact 1.0 s alignment, {len(d6['seeds'])} Seeds)",
             d6["results"],
@@ -776,7 +782,7 @@ def write_markdown_summary(out_dir: str, d1, d2, d3, d4, d5, d6) -> None:
     print(f"Saved summary report -> {out_md}")
 
 
-def plot_fig7_quantile_cvar_mechanism(ckpt_dir: str, fig_dir: str) -> None:
+def plot_fig7_quantile_cvar_mechanism(ckpt_dir: str, fig_dir: str, barrier: str = "linear") -> None:
     """Plot micro-level 32-quantile return distributions & traffic-adaptive CVaR risk mechanism."""
     ckpt_path = os.path.join(ckpt_dir, "tra_hgdrl.pt")
     if not os.path.exists(ckpt_path):
@@ -789,7 +795,7 @@ def plot_fig7_quantile_cvar_mechanism(ckpt_dir: str, fig_dir: str) -> None:
     from handover.dynamic_env import DynamicLEOHandoverEnv
     from handover.graph import build_cell_graph_obs_batch, collate_cell_graphs
     from handover.hgat_qrdqn import compute_adaptive_alpha, compute_approx_cvar
-    from handover.train import build_agent
+    from handover.evaluate import load_drl_agent
 
     cfg = HandoverConfig(
         constellation_name="tight_45n",
@@ -798,19 +804,9 @@ def plot_fig7_quantile_cvar_mechanism(ckpt_dir: str, fig_dir: str) -> None:
         input_rate_mbps=32.0,
         shadow_sigma_scale=1.5,
     )
-    meta = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    agent, _ = build_agent(
-        "tra_hgdrl",
-        cfg,
-        twin=bool(meta.get("twin", True)),
-        dueling=bool(meta.get("dueling", False)),
-        num_heads=int(meta.get("num_heads", 1)),
-        use_trend_feats=bool(meta.get("use_trend_feats", False)),
-    )
-    agent.load(ckpt_path)
-    agent.epsilon = 0.0
-    agent.twin_eval_mode = "mean"
-    pol = CoordinatedValuePolicy(agent, name="TRA-HGDRL")
+    agent, _ = load_drl_agent(ckpt_dir, cfg, "tra_hgdrl", twin_eval_mode="mean")
+    agent.net.eval()
+    pol = CoordinatedValuePolicy(agent, name="TRA-HGDRL", barrier=barrier)
 
     env = DynamicLEOHandoverEnv(cfg, service_mode="surrogate")
     out = env.reset(seed=1001, duration_s=180)
@@ -826,10 +822,12 @@ def plot_fig7_quantile_cvar_mechanism(ckpt_dir: str, fig_dir: str) -> None:
             batch_t = agent._to_tensors(collate_cell_graphs(obs_list))
             with torch.no_grad():
                 q1, q2 = agent.net(batch_t)
-                q_avg = 0.5 * (q1 + q2) if q2 is not None else q1
-                q_sorted, _ = torch.sort(q_avg, dim=-1)
+                # CVaR is linear in sorted ranks. Average after sorting each head.
+                q_sorted = torch.sort(q1, dim=-1).values
+                if q2 is not None:
+                    q_sorted = 0.5 * (q_sorted + torch.sort(q2, dim=-1).values)
                 alpha_t = compute_adaptive_alpha(
-                    batch_t["rt_frac"], batch_t["rt_urg"], cfg.beta_rt_share, cfg.beta_rt_urg, cfg.alpha_min, 1.0
+                    batch_t["rt_frac"], batch_t["rt_urg"], cfg.beta_rt_share, cfg.beta_rt_urg, cfg.alpha_min, agent.cvar_blend
                 )
                 mean_s = q_sorted.mean(dim=-1)
                 cvar_s = compute_approx_cvar(q_sorted, alpha_t)
@@ -902,7 +900,7 @@ def plot_fig7_quantile_cvar_mechanism(ckpt_dir: str, fig_dir: str) -> None:
         elif a == a_mean and a != a_cvar:
             tag = " [Mean Choice]"
         elif a == a_cvar:
-            tag = " [Optimal]"
+            tag = " [Both]"
         lbl = f"{_act_label(a)}{tag}\n(E={m_val:.2f}, CVaR={cv_val:.2f})"
         lw = 2.4 if a == a_cvar else 1.75
         ax1.plot(taus, qs, color=palette[idx_p], marker=markers[idx_p], markersize=3.8, markevery=3, linewidth=lw, label=lbl)
@@ -940,7 +938,7 @@ def plot_fig7_quantile_cvar_mechanism(ckpt_dir: str, fig_dir: str) -> None:
     ax2.legend(loc="upper right", fontsize=8.0, frameon=True)
     ax2.grid(False)
 
-    fig.suptitle("Micro-Level Distributional Quantile Prediction & Traffic-Adaptive CVaR Mechanism", fontsize=13, fontweight="bold", y=1.01)
+    fig.suptitle("Local Action Scores Before Capacity Matching and Overload Penalties", fontsize=13, fontweight="bold", y=1.01)
     fig.tight_layout()
     _save_fig(fig, fig_dir, "fig7_quantile_cvar_mechanism")
 
@@ -961,7 +959,11 @@ def main():
     d4, d5 = plot_fig5_robustness_constellation(args.results_dir, fig_dir)
     d6 = plot_fig6_closed_loop(args.results_dir, fig_dir)
     plot_fig6c_cl_ft_convergence(args.ft_ckpt_dir, fig_dir)
-    plot_fig7_quantile_cvar_mechanism(args.ckpt_dir, fig_dir)
+    if d1:
+        barrier = d1["results"].get("TRA-HGDRL", {}).get("evaluation", {}).get("options", {}).get("barrier", "linear")
+    else:
+        barrier = d6.get("barrier", "linear") if d6 else "linear"
+    plot_fig7_quantile_cvar_mechanism(args.ckpt_dir, fig_dir, barrier)
     write_markdown_summary(args.results_dir, d1, d2, d3, d4, d5, d6)
 
 

@@ -4,9 +4,9 @@ set -euo pipefail
 # Turnkey Evaluation-Only Runner for Chapter 4 Unified OOD-Barrier TRA-HGDRL (NO Retraining!).
 # Reuses existing 600-ep V2 checkpoints in handover/checkpoints_paper/ with the unified
 # OOD Physical Overload-Barrier CoordinatedValuePolicy (x0 = 2.5, lambda_d = 1.5, lambda_rho = 0.75):
-#   1) Suite 1-5 (600 s surrogate, all 11 methods + 6 ablations): ~3-4 minutes
-#   2) Suite 6 (120 s x 5 seeds [1001..1005], FULL 500 slots/s 2 ms MAPPO closed-loop, 5 workers): ~35 minutes
-#   3) Regenerates all 12 publication figures + PAPER_SUMMARY.md into isolated handover/results/paper_ood_barrier/
+#   1) Suite 1-5 (600 s surrogate, all 11 methods + ablations)
+#   2) Suite 6 (120 s x 5 seeds [1001..1005], FULL 500 slots/s 2 ms MAPPO closed-loop, 5 workers)
+#   3) Regenerates all 12 publication figures + PAPER_SUMMARY.md into isolated handover/results/paper_review_<barrier>/
 #
 # Compatible with macOS default Bash 3.2 and supports full resumability (default OVERWRITE=0).
 
@@ -19,7 +19,8 @@ if [ ! -x "$PYTHON_BIN" ]; then
 fi
 
 CKPT_DIR="${CKPT_DIR:-handover/checkpoints_paper}"
-RESULTS_DIR="${RESULTS_DIR:-handover/results/paper_ood_barrier}"
+BARRIER="${BARRIER:-linear}"
+RESULTS_DIR="${RESULTS_DIR:-handover/results/paper_review_${BARRIER}}"
 
 SURR_THREADS="${SURR_THREADS:-4}"
 CLOSED_LOOP_DURATION="${CLOSED_LOOP_DURATION:-120}"
@@ -42,7 +43,7 @@ echo " Chapter 4 Unified OOD-Barrier Evaluation (Eval-Only, Zero Retraining!)"
 echo " Python         : $PYTHON_BIN"
 echo " Checkpoints    : $CKPT_DIR (existing 600-ep V2 weights)"
 echo " Results Dir    : $RESULTS_DIR (isolated; handover/results/paper untouched)"
-echo " OOD Barrier    : x0=2.5 (smooth_load_norm breakpoint), w_d=1.5, w_rho=0.75"
+echo " OOD Barrier    : ${BARRIER} x0=2.5 (smooth_load_norm breakpoint), w_d=1.5, w_rho=0.75"
 echo " Suite 1-5      : 600s surrogate (threads=${SURR_THREADS})"
 echo " Suite 6        : ${CLOSED_LOOP_DURATION}s x ${#CL_SEEDS_ARR[@]} seeds (${CLOSED_LOOP_SEEDS}), 500 slots/s, workers=${CLOSED_LOOP_WORKERS}"
 echo "========================================================================="
@@ -52,6 +53,7 @@ export OMP_NUM_THREADS="$SURR_THREADS"
 export MKL_NUM_THREADS="$SURR_THREADS"
 export VECLIB_MAXIMUM_THREADS="$SURR_THREADS"
 "$PYTHON_BIN" -m handover.run_paper_experiments \
+    --barrier "$BARRIER" \
     --suites main ablation load_sweep robustness constellation \
     --ckpt-dir "$CKPT_DIR" \
     --out-dir "$RESULTS_DIR" \
@@ -63,6 +65,7 @@ export OMP_NUM_THREADS="$CLOSED_LOOP_THREADS"
 export MKL_NUM_THREADS="$CLOSED_LOOP_THREADS"
 export VECLIB_MAXIMUM_THREADS="$CLOSED_LOOP_THREADS"
 "$PYTHON_BIN" -m handover.run_paper_experiments \
+    --barrier "$BARRIER" \
     --suites closed_loop \
     --ckpt-dir "$CKPT_DIR" \
     --out-dir "$RESULTS_DIR" \
@@ -119,9 +122,9 @@ if os.path.exists(p4):
 p6 = os.path.join(rdir, "suite6_mappo_closed_loop.json")
 if os.path.exists(p6):
     _show(
-        "Suite 6: Real 2ms MAPPO Closed-Loop (120s, 5 seeds)",
+        "Suite 6: Real 2ms MAPPO Closed-Loop",
         json.load(open(p6))["results"],
-        main_keys + ["MA-HGDQN+Coord", "TRA-HGDRL(w/o Coord)"],
+        main_keys + ["MA-HGDQN+Coord", "Linear barrier", "w/o Barrier", "TRA-HGDRL(w/o Coord)", "w/o Risk (inference)", "Gated CVaR", "w/o Risk", "w/o DistRL"],
         show_pw=True,
     )
 PY
